@@ -114,8 +114,7 @@
   .c-iu__back,
   .c-contact__info > :not(.c-contact__documents):not(.c-contact__places),
   .c-contact__places > *,
-  .c-contact__documents > :not(.c-contact__documents-grid),
-  .c-contact__documents-grid > *,
+  .c-contact__documents > *,
   .c-footer__content,
   .c-footer__note {
     animation: soft-descend 1300ms var(--calm-ease) var(--soft-delay, 0ms) backwards;
@@ -135,7 +134,6 @@
 @media (prefers-reduced-motion: no-preference) {
   .c-card,
   .c-proof__card,
-  .c-contact__document,
   .c-explore__item,
   .c-experience__current {
     transition:
@@ -145,8 +143,7 @@
       color 0.9s ease;
   }
   .c-card:active,
-  .c-explore__item:active,
-  .c-contact__document:active {
+  .c-explore__item:active {
     transform: translateY(-1px) scale(0.99);
   }
   .c-btn,
@@ -206,7 +203,6 @@
   @media (hover: hover) and (pointer: fine) {
     .c-card:hover,
     .c-proof__card:hover,
-    .c-contact__document:hover,
     .c-explore__item:hover {
       transform: translateY(-4px);
       box-shadow: var(--shadow-lift);
@@ -249,7 +245,6 @@
   }
   .c-card,
   .c-proof__card,
-  .c-contact__document,
   .c-explore__item,
   .c-experience__current,
   .c-btn,

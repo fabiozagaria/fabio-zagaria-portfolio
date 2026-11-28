@@ -15,39 +15,21 @@
           "
         ></p>
 
-        <div class="c-contact__actions">
-          <a class="c-btn c-btn--primary" [href]="'mailto:' + email">{{
-            'Scrivimi una email' | translate
-          }}</a>
-          <a
-            class="c-btn c-btn--secondary"
-            [href]="cv.view"
-            [attr.hreflang]="cv.language"
-            target="_blank"
-            rel="noopener noreferrer"
-            [attr.aria-label]="'Apri il CV in PDF (si apre in una nuova scheda)' | translate"
-          >
-            {{ 'Apri il CV' | translate }}
-          </a>
-        </div>
-
-        <p class="c-contact__cv-note">
-          {{ 'CV aggiornato il' | translate }}
-          <time [attr.datetime]="cv.updatedAt">{{
-            cv.updatedAt | portfolioDate: cv.updatedLabel
-          }}</time>
-        </p>
-
         <div class="c-contact__email">
           <span class="c-contact__address" #address>{{ email }}</span>
-          <button
-            type="button"
-            class="c-btn c-btn--secondary"
-            (click)="copyEmail()"
-            [attr.aria-label]="'Copia l\'indirizzo email negli appunti' | translate"
-          >
-            {{ 'Copia' | translate }}
-          </button>
+          <div class="c-contact__actions">
+            <a class="c-btn c-btn--primary" [href]="'mailto:' + email">{{
+              'Scrivimi una email' | translate
+            }}</a>
+            <button
+              type="button"
+              class="c-btn c-btn--secondary"
+              (click)="copyEmail()"
+              [attr.aria-label]="'Copia l\'indirizzo email negli appunti' | translate"
+            >
+              {{ 'Copia' | translate }}
+            </button>
+          </div>
           <span class="c-contact__status" role="status">{{ copyMessage() | translate }}</span>
         </div>
 
@@ -60,9 +42,17 @@
         <div class="c-contact__documents">
           <h2 class="c-contact__heading">{{ 'Documenti professionali' | translate }}</h2>
 
-          <div class="c-contact__documents-grid">
-            <article class="c-contact__document">
-              <p class="c-contact__document-title">{{ 'Curriculum vitae' | translate }}</p>
+          <ul class="c-contact__docs">
+            <li class="c-contact__doc">
+              <div class="c-contact__doc-text">
+                <p class="c-contact__document-title">{{ 'Curriculum vitae' | translate }}</p>
+                <p class="c-contact__cv-note">
+                  {{ 'CV aggiornato il' | translate }}
+                  <time [attr.datetime]="cv.updatedAt">{{
+                    cv.updatedAt | portfolioDate: cv.updatedLabel
+                  }}</time>
+                </p>
+              </div>
               <div
                 class="c-contact__document-actions"
                 role="group"
@@ -88,12 +78,14 @@
                   {{ 'Scarica' | translate }}
                 </a>
               </div>
-            </article>
+            </li>
 
-            <article class="c-contact__document">
-              <p class="c-contact__document-title">
-                {{ 'Attestato Full Stack Developer - LabForWeb, 650 ore' | translate }}
-              </p>
+            <li class="c-contact__doc">
+              <div class="c-contact__doc-text">
+                <p class="c-contact__document-title">
+                  {{ 'Attestato Full Stack Developer - LabForWeb, 650 ore' | translate }}
+                </p>
+              </div>
               <div
                 class="c-contact__document-actions"
                 role="group"
@@ -120,14 +112,16 @@
                   {{ 'Scarica' | translate }}
                 </a>
               </div>
-            </article>
+            </li>
 
-            <article class="c-contact__document">
-              <p class="c-contact__document-title">
-                {{
-                  'Attestato di frequenza Master Java & Android - P.C. Academy, 2020' | translate
-                }}
-              </p>
+            <li class="c-contact__doc">
+              <div class="c-contact__doc-text">
+                <p class="c-contact__document-title">
+                  {{
+                    'Attestato di frequenza Master Java & Android - P.C. Academy, 2020' | translate
+                  }}
+                </p>
+              </div>
               <div
                 class="c-contact__document-actions"
                 role="group"
@@ -147,8 +141,8 @@
                   {{ 'Apri' | translate }}
                 </a>
               </div>
-            </article>
-          </div>
+            </li>
+          </ul>
         </div>
 
         <app-linkedin-posts />

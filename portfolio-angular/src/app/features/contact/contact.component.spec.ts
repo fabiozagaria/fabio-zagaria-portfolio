@@ -52,23 +52,33 @@ describe('ContactComponent', () => {
     expect(element.querySelector('h1')?.textContent?.trim()).toBe('Contatti');
   });
 
-  it('puts the two main actions first: write an email and open the CV', () => {
-    const [write, cv] = Array.from(
-      element.querySelectorAll<HTMLAnchorElement>('.c-contact__actions a'),
+  it('puts the address and its two gestures first: write an email and copy it', () => {
+    const card = element.querySelector('.c-contact__email') as HTMLElement;
+    const [write, copy] = Array.from(
+      card.querySelectorAll<HTMLElement>('.c-contact__actions > a, .c-contact__actions > button'),
     );
 
+    expect(card.querySelector('.c-contact__address')?.textContent).toBe(
+      'zagariafabio1999@gmail.com',
+    );
     expect(write.textContent?.trim()).toBe('Scrivimi una email');
     expect(write.getAttribute('href')).toBe('mailto:zagariafabio1999@gmail.com');
-    expect(cv.textContent?.trim()).toBe('Apri il CV');
-    expect(cv.getAttribute('href')).toBe(CV_VIEW_URL);
+    expect(write.classList.contains('c-btn--primary')).toBe(true);
+    expect(copy.textContent?.trim()).toBe('Copia');
+    expect(card.compareDocumentPosition(element.querySelector('.c-contact__places') as Node)).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING,
+    );
   });
 
-  it('says when the CV was last updated, right under the main actions', () => {
-    const note = element.querySelector('.c-contact__cv-note');
+  it('shows the CV once, with its update date next to it', () => {
+    const cvLinks = element.querySelectorAll(`a[href="${CV_VIEW_URL}"]`);
+    const row = element.querySelector('.c-contact__doc') as HTMLElement;
+    const note = row.querySelector('.c-contact__cv-note');
 
+    expect(cvLinks).toHaveLength(1);
+    expect(row.contains(cvLinks[0])).toBe(true);
     expect(note?.textContent).toContain(`CV aggiornato il ${cvUpdatedLabel()}`);
     expect(note?.querySelector('time')?.getAttribute('datetime')).toBe(CV.updatedAt);
-    expect(note?.previousElementSibling?.classList.contains('c-contact__actions')).toBe(true);
   });
 
   it('shows each channel once, and before the documents', () => {
@@ -83,11 +93,12 @@ describe('ContactComponent', () => {
     ).toBeTruthy();
   });
 
-  it('puts the tall LinkedIn post last, so nobody scrolls past it to reach the CV', () => {
+  it('puts the tall LinkedIn post last, closed until the visitor opens it', () => {
     const documents = element.querySelector('.c-contact__documents') as HTMLElement;
     const posts = element.querySelector('app-linkedin-posts') as HTMLElement;
 
     expect(posts.querySelector('iframe')).not.toBeNull();
+    expect(posts.querySelector('details')?.open).toBe(false);
     expect(
       documents.compareDocumentPosition(posts) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
@@ -105,7 +116,7 @@ describe('ContactComponent', () => {
       hrefsByName.set(name, hrefs);
     }
 
-    // Lo stesso nome può comparire più volte solo se porta allo stesso posto (il CV in due punti).
+    // Lo stesso nome può comparire più volte solo se porta allo stesso posto (un link ripetuto).
     for (const [name, hrefs] of hrefsByName) {
       expect(hrefs.size, `«${name}» porta a destinazioni diverse`).toBe(1);
     }
