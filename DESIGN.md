@@ -56,7 +56,7 @@ Token `--calm-*` del Calm theme (repository `fabiozagaria/turni-elisa`, `docs/ca
 Solo Nunito variabile, servito in locale da `@fontsource-variable/nunito`. Titoli h1/h2 in peso 300 con tracking negativo, h3/h4 in 650, corpo a 400. Il nome nell'hero diventa lentamente più corposo al passaggio del mouse. Niente testo trasformato in maiuscolo; monospace solo per codice e versioni.
 
 ## Layout
-Container massimo 1248px e padding clamp(1.25rem, 4vw, 4rem). Navigazione sospesa a pillola, staccata dai bordi, semitrasparente con sfocatura. Breakpoint 60em, 56em per il menu, 48em, 30em e 860px per l'hero. La griglia dei progetti usa `minmax(0, 1fr)`. Smartphone e desktop hanno gli stessi effetti; cambia solo la disposizione.
+Container massimo 1248px e padding clamp(1.25rem, 4vw, 4rem). Navigazione sospesa a pillola, staccata dai bordi, semitrasparente con sfocatura; le voci del menu desktop hanno una pillola (voce attiva e passaggio del mouse) con 0,5rem di padding laterale compensato da margine negativo, così la barra non si allarga. Breakpoint 60em, 56em per il menu, 48em, 30em e 860px per l'hero. La griglia dei progetti usa `minmax(0, 1fr)`. Smartphone e desktop hanno gli stessi effetti; cambia solo la disposizione.
 
 La pagina Progetti offre un indice delle quattro sezioni curate in un pannello flessibile con link a pillola. Un link fisso in basso a destra riporta all’indice; usa i token tema, rispetta l’area sicura dello schermo e compare solo in questa pagina. Gli ancoraggi usano i fragment di Angular e hanno margine rispetto alla navigazione superiore.
 

@@ -2,6 +2,8 @@
 
 ## Pagina del gioco Idle Project Blackhole — 2026-11-28
 
+- Menu desktop (richiesta di Fabio): le pillole delle voci, attiva e al passaggio del mouse, avevano il testo attaccato al bordo. Aggiunto padding laterale compensato da margine negativo e sfondo al hover (`styles.css`); verificata la riga unica da 1280 px in su, 146 test e Prettier. Il ritorno a capo delle voci sotto i 1100 px circa c'era già prima e non è stato toccato. Non verificato: telefono reale. Modifica non committata.
+
 - Nuova rotta `/gioco`, componente `GiocoComponent`, voce di menu «Idle Project Blackhole» (il «nome provvisorio» è dichiarato nella pagina e nel titolo della scheda, non nel menu), sitemap aggiornata. Stile 8/16 bit isolato nella pagina; italiano e inglese. Il repository del gioco è privato e non è citato. Design: `docs/superpowers/specs/2026-11-28-pagina-gioco-design.md`; piano: `docs/superpowers/plans/2026-11-28-pagina-gioco.md`.
 - Verificato: test Angular, build, formato (vedi report di sessione). Non verificato: telefono reale, screen reader, Lighthouse, preview online (da fare prima del merge).
 - Revisione del 28 novembre su richiesta di Fabio: racconto più basico (niente fasi né elenco dei finali, solo «diversi finali»), costruzione con il sostegno dell’IA, uscita per ora soltanto su Android senza data, nessuna versione iOS, loghi di Godot e Android in pixel art forniti da lui, con le attribuzioni delle licenze.

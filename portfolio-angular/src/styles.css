@@ -1518,8 +1518,22 @@ h4 {
   .c-nav__menu {
     gap: 1rem;
   }
+  /* Padding laterale compensato dal margine negativo: la pillola (voce attiva e passaggio del mouse) tiene il testo lontano dal bordo senza allargare la barra. */
+  .c-nav__link {
+    margin-inline: -0.5rem;
+    padding-inline: 0.5rem;
+  }
   .c-nav__link--game {
     white-space: nowrap;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .c-nav__link:hover {
+    background: var(--calm-surface-hover);
+    text-decoration: none;
+  }
+  .c-nav__link.active:hover {
+    background: var(--calm-accent-soft);
   }
 }
 .theme-toggle,
