@@ -32,6 +32,12 @@
 
 Questo repository contiene il codice sorgente del mio portfolio professionale. È anche un esempio concreto del mio modo di organizzare un progetto Angular: componenti standalone, routing lazy, dati tipizzati, test automatici e attenzione ad accessibilità, SEO e performance.
 
+## English overview
+
+Fabio Zagaria’s Angular portfolio showcases Java, Spring Boot, and full-stack projects. The source demonstrates standalone components, typed project data, and lazy routing.
+
+[Live portfolio](https://fabio-zagaria-portfolio.vercel.app/) · [Selected projects](#progetti-in-evidenza) · [Local setup](#avvio-locale)
+
 ## Profilo in 30 secondi
 
 |                            |                                                                                                                                                   |
