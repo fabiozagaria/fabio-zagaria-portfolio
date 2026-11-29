@@ -21,7 +21,7 @@ describe('IntelligenzaUmanaComponent', () => {
     }).compileComponents();
   });
 
-  it('presents current foundation and organization details with canonical project links', () => {
+  it('presents current foundation and organization details without duplicating its project catalog', () => {
     const fixture = TestBed.createComponent(IntelligenzaUmanaComponent);
     fixture.detectChanges();
     const element = fixture.nativeElement as HTMLElement;
@@ -36,14 +36,14 @@ describe('IntelligenzaUmanaComponent', () => {
     expect(element.textContent).not.toContain('Lancio editoriale');
     expect(element.textContent).toContain('modelli condivisi per issue e pull request');
     expect(element.textContent).toContain('sono state trasferite dall’account personale');
-    const lifecycle = element.querySelector('.c-iu__list a[href$="/iu-project-lifecycle-skill"]');
-    expect(lifecycle?.textContent?.trim()).toBe('Project Lifecycle Skill v0.3.0');
-    expect(lifecycle?.closest('li')?.textContent).toContain('ha verificato i test');
-    expect(lifecycle?.closest('li')?.textContent).toContain('confermato il funzionamento');
-    const modelRouter = element.querySelector('.c-iu__list a[href$="/iu-model-router"]');
-    expect(modelRouter?.textContent?.trim()).toBe('Model Router v0.1.0');
-    for (const description of element.querySelectorAll('.c-iu__list li > span')) {
-      expect(description.textContent?.trim()).toMatch(/^\p{Lu}/u);
+    expect(element.querySelector('.c-iu__list')).toBeNull();
+    for (const projectName of [
+      'Learning Ledger',
+      'Spring Security Advisor',
+      'Project Lifecycle Skill',
+      'Model Router',
+    ]) {
+      expect(element.textContent).not.toContain(projectName);
     }
     expect(
       Array.from(element.querySelectorAll('h2'), (title) => title.textContent?.trim()),
@@ -52,7 +52,6 @@ describe('IntelligenzaUmanaComponent', () => {
       'A Cosa Serve',
       'Perché Esiste',
       'Come Funziona',
-      'Repository e Progetti',
       'A Che Punto È',
       'Community Discord',
       'Perché Ha una Pagina Sua',
@@ -61,10 +60,6 @@ describe('IntelligenzaUmanaComponent', () => {
       element.querySelectorAll<HTMLAnchorElement>('a[href^="https://"]'),
     );
     expect(externalLinks.map((link) => link.getAttribute('href'))).toEqual([
-      'https://github.com/Intelligenza-Umana/iu-learning-ledger',
-      'https://github.com/Intelligenza-Umana/iu-spring-security-advisor',
-      'https://github.com/Intelligenza-Umana/iu-project-lifecycle-skill',
-      'https://github.com/Intelligenza-Umana/iu-model-router',
       'https://github.com/Intelligenza-Umana',
       'https://github.com/Intelligenza-Umana/.github/blob/main/profile/README.md',
       'https://github.com/Intelligenza-Umana/intelligenza-umana',

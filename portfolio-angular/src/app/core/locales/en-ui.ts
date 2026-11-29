@@ -140,20 +140,9 @@ export const enUi: Readonly<Record<string, string>> = {
     'We start with a {b}real problem{/b}, study alternatives, and explain our choices. Code, including AI-assisted code, calls for understanding and {b}human review{/b}. Reproducible checks and transparency about limitations support human judgment.',
   "{b}Gli ambiti prioritari{/b} comprendono backend, sicurezza, integrità dei dati, algoritmi, sistemi distribuiti e affidabilità dell'IA.":
     '{b}Priority areas{/b} include backend development, security, data integrity, algorithms, distributed systems, and AI reliability.',
-  'Repository e Progetti': 'Repositories and Projects',
-  'Il registro ufficiale associa all’iniziativa quattro strumenti. I nomi portano ai repository canonici, tutti pubblici e con licenza MIT:':
-    'The official registry lists four tools. Each name links to its canonical repository. All four are public and MIT-licensed.',
-  'Registro locale delle evidenze per l’apprendimento assistito. I test Python sono automatizzati; installazione e compatibilità con Claude Code restano da verificare.':
-    'Local evidence ledger for assisted learning. Python tests are automated. Installation and Claude Code compatibility are still to be verified.',
-  'Assistente per la revisione di sicurezza di applicazioni Spring Boot; il punteggio non è una certificazione di sicurezza. I test Python sono automatizzati; installazione e compatibilità con Claude Code restano da verificare.':
-    'Assistant for security reviews of Spring Boot applications. Its score does not certify security. Python tests are automated. Installation and Claude Code compatibility are still to be verified.',
-  'Guida alla gestione del contesto e dei passaggi di consegne tra sessioni di lavoro. Fabio ha verificato i test e confermato il funzionamento della skill.':
-    'Guide to preserving context and handing off work between sessions. Fabio verified the tests and confirmed that the skill works.',
-  'Skill iniziale per instradare le richieste degli agenti di codice in base al compito; il comportamento negli assistenti non è ancora verificato.':
-    'Early skill for routing coding-agent requests based on the task. Behavior in different assistants is still to be verified.',
   'A Che Punto È': 'Current Status',
-  'La foundation documentale e i quattro strumenti elencati sono pubblici nell’organizzazione GitHub Intelligenza Umana; le repository sono state trasferite dall’account personale il 26 novembre 2026. La foundation è distribuita con licenza MIT. L’organizzazione ha un profilo pubblico e modelli condivisi per issue e pull request. La foundation è mantenuta dal fondatore e accoglie contributi; la scelta del progetto principale è ancora aperta.':
-    'The documentation foundation and the four tools listed here are public in the Intelligenza Umana GitHub organization. The repositories moved from my personal account on November 26, 2026. The foundation uses the MIT license. The organization has a public profile and shared issue and pull request templates. The founder maintains the foundation, welcomes contributions, and has yet to choose the lead project.',
+  'La foundation documentale e i quattro strumenti sono pubblici nell’organizzazione GitHub Intelligenza Umana; le repository sono state trasferite dall’account personale il 26 novembre 2026. Per consultare i progetti e le relative informazioni aggiornate, visita il sito ufficiale di Intelligenza Umana. La foundation è distribuita con licenza MIT. L’organizzazione ha un profilo pubblico e modelli condivisi per issue e pull request. La foundation è mantenuta dal fondatore e accoglie contributi; la scelta del progetto principale è ancora aperta.':
+    'The documentation foundation and four tools are public in the Intelligenza Umana GitHub organization. The repositories moved from my personal account on November 26, 2026. Visit the official Intelligenza Umana site for the project showcase and current information. The foundation uses the MIT license. The organization has a public profile and shared issue and pull request templates. The founder maintains the foundation, welcomes contributions, and has yet to choose the lead project.',
   'Profilo GitHub dell’organizzazione': 'Organization GitHub profile',
   'Profilo pubblico e contributi': 'Public profile and contributions',
   'Repository della foundation': 'Foundation repository',

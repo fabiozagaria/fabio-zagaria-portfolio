@@ -1,3 +1,10 @@
+## Pagina Intelligenza Umana — elenco progetti rimosso (2026-11-29)
+
+- Su richiesta di Fabio, rimossi dalla pagina del portfolio l’intestazione «Repository e Progetti» e l’elenco dei quattro strumenti.
+- La presentazione dei progetti è demandata al sito ufficiale di Intelligenza Umana. Il portfolio mantiene i collegamenti alla foundation, al profilo e registro GitHub, al sito e al server Discord.
+- Allineati il riepilogo pubblico, contesto, regole, struttura, prodotto, design, decisioni, traduzione inglese e test del componente.
+- Nessun aggiornamento del CV: la modifica riguarda dove viene mostrata la vetrina dei progetti IU, non i contenuti professionali o le competenze dichiarate.
+
 ## CV inglese e pagina Intelligenza Umana — 2026-11-26
 
 ## Pagina del gioco Idle Project Blackhole — 2026-11-28
