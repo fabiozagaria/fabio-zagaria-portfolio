@@ -177,12 +177,50 @@ describe('App', () => {
 
     expect(document.title).toBe('Progetti | Fabio Zagaria');
     expect(document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href).toBe(
-      'https://fabio-zagaria-portfolio.vercel.app/projects',
+      'https://fabiozagaria.com/projects',
     );
-    expect(meta.getTag("property='og:url'")?.content).toBe(
-      'https://fabio-zagaria-portfolio.vercel.app/projects',
-    );
+    expect(meta.getTag("property='og:url'")?.content).toBe('https://fabiozagaria.com/projects');
     expect(meta.getTag("name='description'")?.content).toContain('Expense Tracker');
+    expect(meta.getTag("property='og:image:alt'")?.content).toBe('Fabio Zagaria');
+    expect(meta.getTag("name='twitter:image'")?.content).toBe(
+      'https://fabiozagaria.com/assets/img/io-640.webp',
+    );
+  });
+
+  it('updates the SEO description when the visitor switches the page to English', async () => {
+    const fixture = TestBed.createComponent(App);
+    const router = TestBed.inject(Router);
+    const meta = TestBed.inject(Meta);
+    const element = fixture.nativeElement as HTMLElement;
+    await router.navigateByUrl('/about');
+    await fixture.whenStable();
+
+    try {
+      element.querySelector<HTMLButtonElement>('button[lang="en"]')!.click();
+      await fixture.whenStable();
+
+      expect(meta.getTag("name='description'")?.content).toBe(
+        'Professional profile, skills and goals of Fabio Zagaria, a Junior Backend Developer with a full-stack perspective.',
+      );
+    } finally {
+      localStorage.removeItem('portfolio-language');
+      document.documentElement.lang = 'it';
+    }
+  });
+
+  it('moves focus to the new page heading after in-app navigation', async () => {
+    const fixture = TestBed.createComponent(App);
+    const router = TestBed.inject(Router);
+    fixture.detectChanges();
+    await router.navigateByUrl('/');
+    await fixture.whenStable();
+    await router.navigateByUrl('/about');
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    const heading = fixture.nativeElement.querySelector('main h1');
+    expect(heading?.getAttribute('tabindex')).toBe('-1');
+    expect(document.activeElement).toBe(heading);
   });
   it('returns focus to the mobile disclosure button when Escape closes it', () => {
     const fixture = TestBed.createComponent(App);

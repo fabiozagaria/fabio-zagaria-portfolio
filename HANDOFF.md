@@ -1,3 +1,18 @@
+## Handoff — SEO e accessibilità — 2026-12-01
+
+- Branch locale `feat/seo-accessibility`, basata sul merge `175924b` in `master`. Modifiche non pubblicate.
+- Metadati description localizzati per le route principali; Open Graph/Twitter Card completi con immagine e testo alternativo.
+- Dopo le navigazioni SPA complete il focus va all’H1, con scroll invariato e gestione dei fragment preservata. Gerarchia dei titoli dei dettagli progetto corretta.
+- `npm run test:ci`: 149 test superati. `npm run build`: superata. Prettier eseguito sui file modificati; controllo selettivo dei file passato. Il controllo completo di formato è già segnalato come non pulito su file preesistenti.
+- Non verificati manualmente screen reader, dispositivo mobile reale o Lighthouse. Notion da allineare. Nessun aggiornamento del CV richiesto/eseguito. Nessun commit, push o merge.
+
+## Pagina Intelligenza Umana — elenco progetti rimosso (2026-11-29)
+
+- Su richiesta di Fabio, rimossi dalla pagina del portfolio l’intestazione «Repository e Progetti» e l’elenco dei quattro strumenti.
+- La presentazione dei progetti è demandata al sito ufficiale di Intelligenza Umana. Il portfolio mantiene i collegamenti alla foundation, al profilo e registro GitHub, al sito e al server Discord.
+- Allineati il riepilogo pubblico, contesto, regole, struttura, prodotto, design, decisioni, traduzione inglese e test del componente.
+- Nessun aggiornamento del CV: la modifica riguarda dove viene mostrata la vetrina dei progetti IU, non i contenuti professionali o le competenze dichiarate.
+
 ## CV inglese e pagina Intelligenza Umana — 2026-11-26
 
 ## Pagina del gioco Idle Project Blackhole — 2026-11-28
@@ -10,7 +25,6 @@
 - Seconda revisione del 28 novembre su richiesta di Fabio: testi in paragrafi discorsivi e ordinati, nuova sezione «Come funziona» con le meccaniche del gioco già presenti nel codice (nessun finale nominato o contato, nessuna funzione segreta o pianificata), spazi più ampi tra tag, titolo e riquadri.
 - Sfondo universo in pixel art (galassie, nebulose, stelle) aggiunto su richiesta di Fabio, generato da `portfolio-angular/scripts/generate-gioco-background.py`; contrasto del testo misurato nel browser (≥5,3:1 nel 99,5% dell'area dietro il testo, qualche stella da un pixel può coprire una lettera). Merge di Fabio dopo aver visto la preview.
 - Aperto per Fabio: conferma palette viola e oro, eventuali screenshot reali del gioco, scheda Notion del portfolio non aggiornata, domanda sul CV.
-
 
 - Career Ops 1.40.0 al commit `dee72e0` installato nel cloud e in `portfolio-angular/.career-ops`. Il comando ripetibile è `npm run cv:install` da `portfolio-angular`. Le dipendenze del tool restano nella sua cartella locale.
 - Il CV inglese (`CV-en.pdf`, SHA-256 breve `4a0446d5`) traduce il CV italiano del 21 novembre. Home e Contatti collegano il PDF e la data della lingua attiva. PDF inglese e copia archiviata coincidono nel checkout del repository curriculum.
@@ -26,7 +40,9 @@
 - Aggiornati `README.md`, `docs/CONTEXT.md`, `structure-repo.md`, `PRODUCT.md`, `DESIGN.md`, `AGENTS.md`, la mappa documentale e il registro decisioni. Le fonti delle immagini sono in `docs/ASSET-SOURCES.md`. Il riepilogo resta nel repository su scelta di Fabio. Modifiche nella copia di lavoro, in attesa di pubblicazione.
 
 # Handoff — 2026-11-25
+
 Portfolio professionale concluso dal 21 novembre, salvo aggiornamenti significativi richiesti dal proprietario. Angular 21, routing lazy, Vitest, CI e deploy Vercel documentati. Rotte verificate nel sorgente: /, /about, /experience, /projects, /intelligenza-umana, /contact; alias /home. La pagina IU è già presente. Nessuna modifica applicativa in questa sessione.
+
 ## Handoff conversazione — 2026-11-26
 
 ### Stato del lavoro
@@ -61,9 +77,11 @@ Portfolio professionale concluso dal 21 novembre, salvo aggiornamenti significat
 Integrato metodo di integrità documentale in AGENTS, mappa, definition of done e registro decisioni; CLAUDE importa AGENTS e resta invariato. README, CONTEXT, PRODUCT, DESIGN e structure-repo non richiedono cambi di contenuto applicativo per questa integrazione; verifiche complete di PRODUCT, DESIGN e structure-repo ancora da effettuare prima di interventi pertinenti. Nessuna copia integrale della skill privata. Nessun test software eseguito. Prossimo passo facoltativo: concordare etichette di navigazione, preservando URL, design e contenuti. Nessuna modifica CV.
 
 ## Navigazione
+
 Aggiornate solo le tre etichette del menu; URL, titoli SEO, CSS, contenuti e CV invariati. Aggiunto test di regressione per etichette e destinazioni, non eseguito. PRODUCT e DESIGN consultati: vincoli preservati, da verificare resa responsive con etichette più lunghe. structure-repo invariato (classificazione progetti immutata). README e CONTEXT aggiornati con distinzione etichette/route. Sincronizzazione Notion non effettuata; da verificare CI e deploy.
 
 ## Aggiornamento — 2026-11-26
+
 La pagina Intelligenza Umana e la descrizione SEO sono state allineate alla foundation v0.2.0, senza modificare layout, route o animazioni. La pubblicazione delle modifiche deve essere verificata. Build e suite `npm run test:ci` eseguite; la foundation è aperta ai contributi e le verifiche dei prodotti restano aperte. Il sito collegato potrebbe mostrare ancora la pagina precedente fino al rilascio del nuovo portale.
 
 2026-11-26: Aggiornato il numero e l’elenco dei progetti Intelligenza Umana per includere Model Router. Test della pagina eseguito; il CV non è stato modificato.
@@ -94,4 +112,4 @@ La pagina Intelligenza Umana e la descrizione SEO sono state allineate alla foun
 
 2026-11-28 (brand): la pagina Intelligenza Umana usa il nuovo wordmark ufficiale (`img/intelligenza-umana-wordmark.svg`, da `assets/brand/` della repo madre) su riquadro bianco al posto del vecchio logo con monogramma; alt tradotto aggiornato; fonte registrata in `docs/ASSET-SOURCES.md`. DESIGN e AGENTS aggiornati; README, CONTEXT, PRODUCT e structure-repo invariati (nessun cambio di contenuti o struttura). CV non toccato: ritocco minore.
 
-- 2026-11-28 (richiesta di Fabio): pagina Contatti riordinata (riquadro email con «Copia», documenti a righe in un solo riquadro, CV una sola volta, post LinkedIn in un riquadro chiuso). Modifiche non ancora committate; test e build verdi in locale. Da fare: scheda Notion del portfolio; decisione di Fabio su «Vuoi aggiornare anche il CV?» (probabilmente no: nessun dato cambia).
+- 2026-11-28 (richiesta di Fabio): pagina Contatti riordinata (riquadro email con «Copia», documenti a righe in un solo riquadro, CV una sola volta; i post LinkedIn sono stati tolti dalla pagina su `master`). PR #107, conflitto con `master` risolto il 2026-11-30. Da fare: scheda Notion del portfolio; decisione di Fabio su «Vuoi aggiornare anche il CV?» (probabilmente no: nessun dato cambia).

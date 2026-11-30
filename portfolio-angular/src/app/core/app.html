@@ -189,7 +189,7 @@
     {{ 'Impossibile aprire la pagina. Riprova dal menu di navigazione.' | translate }}
   </p>
 }
-<main id="main-content" tabindex="-1" [attr.aria-busy]="!!router.currentNavigation()">
+<main #mainContent id="main-content" tabindex="-1" [attr.aria-busy]="!!router.currentNavigation()">
   <router-outlet></router-outlet>
 </main>
 
@@ -210,6 +210,7 @@
         <a href="https://linkedin.com/in/fabiozagaria" target="_blank" rel="noopener noreferrer"
           >LinkedIn</a
         >
+        <a href="/assets/privacy.html">Privacy</a>
         <a routerLink="/contact">{{ 'Contatti e CV' | translate }}</a>
       </div>
     </div>

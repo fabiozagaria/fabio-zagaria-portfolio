@@ -27,16 +27,17 @@ describe('ProjectsComponent', () => {
   }
 
   function timeAtUpdateAge(datetime: string, days: number): string {
-    const date = new Intl.DateTimeFormat('en-CA', {
+    const parts = new Intl.DateTimeFormat('en-US', {
       timeZone: 'Europe/Rome',
       year: 'numeric',
       month: '2-digit',
       day: '2-digit',
-    })
-      .format(new Date(datetime))
-      .split('-')
-      .map(Number);
-    return new Date(Date.UTC(date[0], date[1] - 1, date[2] + days, 12)).toISOString();
+    }).formatToParts(new Date(datetime));
+    const part = (type: Intl.DateTimeFormatPartTypes) =>
+      Number(parts.find((item) => item.type === type)?.value);
+    return new Date(
+      Date.UTC(part('year'), part('month') - 1, part('day') + days, 12),
+    ).toISOString();
   }
 
   function timeAtRepositoryAge(repository: string, days: number): string {
@@ -77,7 +78,7 @@ describe('ProjectsComponent', () => {
   it('removes the new badge once the update is older than three days', () => {
     const element = render(timeAtRepositoryAge('job-flow', 4));
 
-    expect(element.querySelectorAll('.c-badge-new')).toHaveLength(0);
+    expect(element.querySelector('#jobflow .c-badge-new')).toBeNull();
   });
 
   it('keeps the badge until the third day after the latest commit', () => {

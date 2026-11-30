@@ -6,8 +6,9 @@ import { ActivatedRouteSnapshot, RouterStateSnapshot, TitleStrategy } from '@ang
 import { plainText } from '../shared/rich-text/rich-text.pipe';
 import { LanguageService } from './language.service';
 
-const SITE_ORIGIN = 'https://fabio-zagaria-portfolio.vercel.app';
+const SITE_ORIGIN = 'https://fabiozagaria.com';
 const DEFAULT_TITLE = 'Fabio Zagaria | Junior Backend Developer';
+const SOCIAL_IMAGE = `${SITE_ORIGIN}/assets/img/io-640.webp`;
 
 export interface PortfolioSeoData {
   readonly description: string;
@@ -57,8 +58,14 @@ export class PortfolioSeoStrategy extends TitleStrategy {
     this.meta.updateTag({ property: 'og:title', content: pageTitle });
     this.meta.updateTag({ property: 'og:description', content: description });
     this.meta.updateTag({ property: 'og:url', content: canonicalUrl });
+    this.meta.updateTag({ property: 'og:site_name', content: 'Fabio Zagaria' });
+    this.meta.updateTag({ property: 'og:image', content: SOCIAL_IMAGE });
+    this.meta.updateTag({ property: 'og:image:alt', content: 'Fabio Zagaria' });
     this.meta.updateTag({ name: 'twitter:title', content: pageTitle });
     this.meta.updateTag({ name: 'twitter:description', content: description });
+    this.meta.updateTag({ name: 'twitter:card', content: 'summary_large_image' });
+    this.meta.updateTag({ name: 'twitter:image', content: SOCIAL_IMAGE });
+    this.meta.updateTag({ name: 'twitter:image:alt', content: 'Fabio Zagaria' });
     this.updateCanonical(canonicalUrl);
   }
 

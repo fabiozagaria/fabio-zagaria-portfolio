@@ -36,12 +36,10 @@ interface EmbeddedPost {
 }
 
 /**
- * Post di LinkedIn incorporati con il codice ufficiale «Incorpora questo post» (un iframe), dentro
- * un riquadro che si apre a richiesta («Post in evidenza»): un post è alto più di una schermata e
- * non deve dominare la pagina Contatti. L'iframe punta a una pagina vuota finché il post non sta per
- * entrare nella finestra: da chiuso il contenuto non è visibile, quindi chi non apre il riquadro non
- * contatta LinkedIn. (`loading="lazy"` non basta: su una pagina corta come Contatti parte subito.)
- * L'indirizzo dell'iframe è dichiarato sicuro solo dopo aver
+ * Post di LinkedIn incorporati con il codice ufficiale «Incorpora questo post» (un iframe). Sono
+ * sempre visibili, ma l'iframe punta a una pagina vuota finché il post non sta per entrare nella
+ * finestra: chi non scorre fin lì non contatta LinkedIn. (`loading="lazy"` non basta: su una pagina
+ * corta come Contatti parte subito.) L'indirizzo dell'iframe è dichiarato sicuro solo dopo aver
  * verificato che l'identificativo sia davvero un post di LinkedIn; un valore sbagliato nei dati
  * non produce nulla.
  */
@@ -52,8 +50,8 @@ interface EmbeddedPost {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (posts.length) {
-      <details class="c-posts">
-        <summary class="c-posts__summary">{{ 'Post in evidenza' | translate }}</summary>
+      <section class="c-posts" aria-labelledby="posts-title">
+        <h2 id="posts-title" class="c-contact__heading">{{ 'Post in evidenza' | translate }}</h2>
         @for (post of posts; track post.urn) {
           <div class="c-posts__item" [attr.data-urn]="post.urn">
             <iframe
@@ -71,7 +69,7 @@ interface EmbeddedPost {
             </a>
           </div>
         }
-      </details>
+      </section>
     }
   `,
 })

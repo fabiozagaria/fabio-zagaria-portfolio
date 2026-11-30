@@ -20,6 +20,7 @@
             "browser": "src/main.ts",
             "tsConfig": "tsconfig.app.json",
             "assets": [
+              { "glob": "privacy.html", "input": "src/assets", "output": "/assets" },
               {
                 "glob": "favicon.ico",
                 "input": "src/assets/icons",

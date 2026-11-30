@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://fabio-zagaria-portfolio.vercel.app/"><strong>Portfolio live</strong></a>
+  <a href="https://fabiozagaria.com/"><strong>Portfolio live</strong></a>
   ·
   <a href="./portfolio-angular/src/assets/documents/CV.pdf">CV italiano</a> · <a href="./portfolio-angular/src/assets/documents/CV-en.pdf">English CV</a>
   ·
@@ -31,6 +31,12 @@
 </p>
 
 Questo repository contiene il codice sorgente del mio portfolio professionale. È anche un esempio concreto del mio modo di organizzare un progetto Angular: componenti standalone, routing lazy, dati tipizzati, test automatici e attenzione ad accessibilità, SEO e performance.
+
+## English overview
+
+Fabio Zagaria’s Angular portfolio showcases Java, Spring Boot, and full-stack projects. The source demonstrates standalone components, typed project data, and lazy routing.
+
+[Live portfolio](https://fabiozagaria.com/) · [Selected projects](#progetti-in-evidenza) · [Local setup](#avvio-locale)
 
 ## Profilo in 30 secondi
 
@@ -91,14 +97,14 @@ costruire comprensione e autonomia.
 
 ## Cosa dimostra questa repository
 
-| Area                     | Implementazione                                                                                                                           |
-| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| **Architettura Angular** | Componenti standalone, route caricate in modo lazy e dati dei progetti centralizzati e tipizzati                                          |
-| **Qualità del codice**   | TypeScript strict, `ChangeDetectionStrategy.OnPush`, Prettier e test Vitest                                                               |
-| **Accessibilità**        | HTML semantico, gerarchia dei titoli, focus visibile, skip link e menu mobile accessibile da tastiera                                     |
-| **Performance**          | Immagini WebP, copia selettiva degli asset e bundle iniziale stimato in circa 83 kB trasferiti (JS/CSS iniziali; font e immagini esclusi) |
-| **SEO**                  | Metadati e canonical specifici per route, Open Graph e dati strutturati Schema.org                                                        |
-| **Delivery**             | CI su GitHub Actions e deploy automatico su Vercel                                                                                        |
+| Area                     | Implementazione                                                                                                                               |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Architettura Angular** | Componenti standalone, route caricate in modo lazy e dati dei progetti centralizzati e tipizzati                                              |
+| **Qualità del codice**   | TypeScript strict, `ChangeDetectionStrategy.OnPush`, Prettier e test Vitest                                                                   |
+| **Accessibilità**        | HTML semantico, gerarchia dei titoli, skip link, focus visibile e focus sull’intestazione dopo il cambio pagina; navigazione da tastiera      |
+| **Performance**          | Immagini WebP, copia selettiva degli asset e bundle iniziale stimato in circa 83 kB trasferiti (JS/CSS iniziali; font e immagini esclusi)     |
+| **SEO**                  | Metadati localizzati per route, canonical, Open Graph e Twitter Card con testo alternativo, dati strutturati Schema.org, sitemap e robots.txt |
+| **Delivery**             | CI su GitHub Actions e deploy automatico su Vercel                                                                                            |
 
 ## Scelte tecniche principali
 
@@ -180,7 +186,7 @@ Il CV elenca Expense Tracker, JobFlow, AccessDesk e MedTransit (quest'ultimo dic
 
 ## Stato del portfolio
 
-Il portfolio è **concluso dal 21 novembre 2026**: stile, sezioni e animazioni sono definitivi, per scelta del proprietario. Si modifica soltanto per cambiamenti importanti, come un nuovo progetto o un dato che cambia. La sua scheda nella pagina Progetti riporta lo stato «Concluso» e, a differenza dei progetti principali, non ha storico dei commit. Dal 25 novembre 2026 il menu ha anche la voce «Intelligenza Umana», una pagina dedicata al laboratorio tecnologico indipendente, orientato a software, ricerca applicata e collaborazione. Dal 26 novembre foundation e quattro repository di strumenti risultano trasferiti nell’organizzazione [Intelligenza-Umana](https://github.com/Intelligenza-Umana); la pagina li collega ai repository aggiornati, al sito ufficiale e al [server Discord](https://discord.gg/Zt85ZYEXAA), con il simbolo ufficiale Discord. Fabio ha verificato i test di Project Lifecycle Skill e ne ha confermato il funzionamento. [Sito di Intelligenza Umana](https://intelligenza-umana-web.vercel.app/)
+Il portfolio è **concluso dal 21 novembre 2026**: stile, sezioni e animazioni sono definitivi, per scelta del proprietario. Si modifica soltanto per cambiamenti importanti, come un nuovo progetto o un dato che cambia. La sua scheda nella pagina Progetti riporta lo stato «Concluso» e, a differenza dei progetti principali, non ha storico dei commit. Dal 25 novembre 2026 il menu ha anche la voce «Intelligenza Umana», una pagina dedicata al laboratorio tecnologico indipendente, orientato a software, ricerca applicata e collaborazione. Dal 26 novembre foundation e quattro repository di strumenti risultano trasferiti nell’organizzazione [Intelligenza-Umana](https://github.com/Intelligenza-Umana). Dal 29 novembre la pagina del portfolio non ripete l’elenco degli strumenti: la loro presentazione e le informazioni aggiornate sono sul [sito di Intelligenza Umana](https://intelligenza-umana-web.vercel.app/). La pagina del portfolio mantiene i link alla foundation, all’organizzazione e al [server Discord](https://discord.gg/Zt85ZYEXAA), con il simbolo ufficiale Discord. Fabio ha verificato i test di Project Lifecycle Skill e ne ha confermato il funzionamento.
 
 ## Curriculum aggiornato — 29 ottobre 2026
 

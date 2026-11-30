@@ -69,14 +69,6 @@ describe('LinkedinPostsComponent', () => {
     expect(frame.getAttribute('src')).toBe(EMBED);
   });
 
-  it('keeps the posts in a disclosure that is closed by default', async () => {
-    const { element } = await render();
-    const details = element.querySelector('details') as HTMLDetailsElement;
-
-    expect(details.open).toBe(false);
-    expect(details.querySelector('summary')?.textContent?.trim()).toBe('Post in evidenza');
-  });
-
   it('loads the post straight away where the browser cannot tell when it is visible', async () => {
     vi.unstubAllGlobals();
     Reflect.deleteProperty(window, 'IntersectionObserver');

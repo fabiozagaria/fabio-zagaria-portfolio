@@ -93,15 +93,8 @@ describe('ContactComponent', () => {
     ).toBeTruthy();
   });
 
-  it('puts the tall LinkedIn post last, closed until the visitor opens it', () => {
-    const documents = element.querySelector('.c-contact__documents') as HTMLElement;
-    const posts = element.querySelector('app-linkedin-posts') as HTMLElement;
-
-    expect(posts.querySelector('iframe')).not.toBeNull();
-    expect(posts.querySelector('details')?.open).toBe(false);
-    expect(
-      documents.compareDocumentPosition(posts) & Node.DOCUMENT_POSITION_FOLLOWING,
-    ).toBeTruthy();
+  it('does not load an embedded frame', () => {
+    expect(element.querySelector('iframe')).toBeNull();
   });
 
   it('gives every link a name that identifies its destination', () => {

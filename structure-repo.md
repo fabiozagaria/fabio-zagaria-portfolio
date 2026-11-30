@@ -1,6 +1,6 @@
 # Struttura dei repository del portfolio
 
-Aggiornato: 26 novembre 2026.
+Aggiornato: 29 novembre 2026.
 
 Il repository `curriculum-vitae-fabio-zagaria` va aggiornato con ogni nuova versione del CV (vedi `docs/CV-DA-RIGENERARE.md`).
 
@@ -52,7 +52,7 @@ Il portfolio è concluso dal 21 novembre 2026: la sua scheda dichiara lo stato �
 | Project Lifecycle Skill  | [iu-project-lifecycle-skill](https://github.com/Intelligenza-Umana/iu-project-lifecycle-skill)             | Pubblico, MIT, v0.3.0. Test e funzionamento confermati da Fabio                           |
 | Model Router          | [iu-model-router](https://github.com/Intelligenza-Umana/iu-model-router)                                   | Pubblico, MIT, v0.1.0; comportamento negli host da verificare                    |
 
-La foundation è [pubblica e MIT](https://github.com/Intelligenza-Umana/intelligenza-umana). La foundation e le quattro repository di strumenti sono state trasferite nell’organizzazione GitHub [Intelligenza-Umana](https://github.com/Intelligenza-Umana), che ha un profilo pubblico e modelli condivisi per issue e pull request. La pagina del portfolio include anche il collegamento al [server Discord](https://discord.gg/Zt85ZYEXAA) e il widget ufficiale del server incorporato in un iframe (`portfolio-angular/src/app/shared/discord-widget/`). Il [registro ufficiale](https://github.com/Intelligenza-Umana/intelligenza-umana/blob/main/docs/PROJECT_REGISTRY.md) e il profilo pubblico riportano ancora link con il vecchio owner `fabiozagaria`; GitHub li reindirizza, ma le fonti vanno riallineate. Il repository del sito è privato e non viene collegato.
+La foundation è [pubblica e MIT](https://github.com/Intelligenza-Umana/intelligenza-umana). La foundation e le quattro repository di strumenti sono state trasferite nell’organizzazione GitHub [Intelligenza-Umana](https://github.com/Intelligenza-Umana), che ha un profilo pubblico e modelli condivisi per issue e pull request. I repository restano in questo catalogo di riferimento, ma non sono più elencati nella pagina del portfolio: la loro presentazione è affidata al [sito ufficiale di Intelligenza Umana](https://intelligenza-umana-web.vercel.app/). La pagina del portfolio include anche il collegamento al [server Discord](https://discord.gg/Zt85ZYEXAA) e il widget ufficiale del server incorporato in un iframe (`portfolio-angular/src/app/shared/discord-widget/`). Il [registro ufficiale](https://github.com/Intelligenza-Umana/intelligenza-umana/blob/main/docs/PROJECT_REGISTRY.md) e il profilo pubblico riportano ancora link con il vecchio owner `fabiozagaria`; GitHub li reindirizza, ma le fonti vanno riallineate. Il repository del sito è privato e non viene collegato.
 
 ## Sperimentale con AI
 
