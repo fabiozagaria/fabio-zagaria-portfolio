@@ -1163,44 +1163,41 @@ app-recent-badge {
   color: var(--clr-white-subtle);
 }
 
-/* Pagina Contatti: i due gesti principali in alto, i canali una volta sola, i documenti in coda. */
+/* Pagina Contatti: l'indirizzo con i suoi due gesti in un solo riquadro, i profili, poi i documenti a righe. */
 .c-contact__lead {
   max-width: 65ch;
   margin-bottom: 2rem;
   color: var(--clr-white-subtle);
+}
+.c-contact__email {
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+  padding: 2rem;
+  background: var(--card);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-soft);
+}
+.c-contact__address {
+  font-size: clamp(1.05rem, 4.6vw, var(--fs-600));
+  font-weight: 700;
+  overflow-wrap: anywhere;
 }
 .c-contact__actions {
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
 }
-.c-contact__cv-note {
-  margin: 0.75rem 0 0;
-  color: var(--clr-white-subtle);
-  font-size: var(--fs-300);
-}
-.c-contact__email {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem 1rem;
-  margin-top: 1.25rem;
-}
-.c-contact__address {
-  font-weight: 600;
-  overflow-wrap: anywhere;
-}
 .c-contact__status {
-  min-height: 1.5em;
   color: var(--clr-white-subtle);
   font-size: var(--fs-300);
+}
+.c-contact__status:empty {
+  margin-top: -1.25rem;
 }
 .c-contact__heading {
-  margin-block: 4rem 1.5rem;
+  margin-block: 3.5rem 1.25rem;
   font-size: var(--fs-600);
-}
-.c-contact__documents .c-contact__heading {
-  margin-top: 4rem;
 }
 .c-contact__places {
   display: grid;
@@ -1211,28 +1208,45 @@ app-recent-badge {
   display: block;
   min-width: 0;
 }
-.c-contact__documents-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
-  gap: 2rem;
+.c-contact__docs {
+  margin: 0;
+  padding: 0.5rem 2rem;
+  list-style: none;
+  background: var(--card);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-soft);
 }
-.c-contact__document {
+.c-contact__doc {
   display: flex;
-  flex-direction: column;
-  align-items: start;
-  gap: 1.5rem;
-  padding: 2rem;
-  background: var(--clr-black-soft);
-  border-radius: var(--radius-md);
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding-block: 1.25rem;
+}
+.c-contact__doc + .c-contact__doc {
+  border-top: 1px solid var(--calm-line);
+}
+.c-contact__doc-text {
+  flex: 1 1 16rem;
+  min-width: 0;
 }
 .c-contact__document-title {
   font-weight: 600;
 }
+.c-contact__cv-note {
+  margin: 0.25rem 0 0;
+  color: var(--clr-white-subtle);
+  font-size: var(--fs-300);
+}
 .c-contact__document-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
-  margin-top: auto;
+  gap: 0.75rem;
+}
+.c-contact__document-actions .c-btn {
+  min-height: 44px;
+  padding: 0.5rem 1.25rem;
 }
 /* Schede dei profili (LinkedIn e GitHub): stessa superficie, dati del sito, nessuna richiesta a terzi. */
 .c-posts__item {
@@ -1407,8 +1421,7 @@ app-recent-badge {
 }
 @media (max-width: 48em) {
   .c-about__content,
-  .c-experience__content,
-  .c-contact__documents-grid {
+  .c-experience__content {
     grid-template-columns: 1fr;
   }
   /* minmax(0, 1fr) e non 1fr: con 1fr il contenuto nowrap di una scheda (titolo dello schema) allarga la colonna oltre lo schermo. */
@@ -1443,8 +1456,11 @@ app-recent-badge {
   .c-about__portrait {
     max-width: 20rem;
   }
-  .c-contact__document {
+  .c-contact__email {
     padding: 1.5rem;
+  }
+  .c-contact__docs {
+    padding-inline: 1.25rem;
   }
   .c-place {
     padding: 1.25rem;
@@ -1589,8 +1605,7 @@ h4 {
   content: none;
 }
 .c-card,
-.c-experience__current,
-.c-contact__document {
+.c-experience__current {
   background: var(--card);
   border: 0;
   border-radius: var(--radius-card);
@@ -1654,14 +1669,12 @@ button,
 /* Cards are positioned for their own decorations; the old drawn rules are gone. */
 .c-card,
 .c-proof__card,
-.c-experience__current,
-.c-contact__document {
+.c-experience__current {
   position: relative;
 }
 .c-card::before,
 .c-proof__card::before,
-.c-experience__current::before,
-.c-contact__document::before {
+.c-experience__current::before {
   content: none;
 }
 .c-experience__content > .c-experience__item {

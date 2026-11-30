@@ -43,8 +43,7 @@ export const SOFT_DESCEND_SELECTOR = [
   '.c-iu__back',
   '.c-contact__info > :not(.c-contact__documents):not(.c-contact__places)',
   '.c-contact__places > *',
-  '.c-contact__documents > :not(.c-contact__documents-grid)',
-  '.c-contact__documents-grid > *',
+  '.c-contact__documents > *',
   '.c-footer__content',
   '.c-footer__note',
 ].join(', ');
