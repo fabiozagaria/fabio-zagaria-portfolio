@@ -85,17 +85,9 @@ describe('IntelligenzaUmanaComponent', () => {
     }
   });
 
-  it('embeds the official Discord widget with an accessible title and a restrictive sandbox', () => {
+  it('does not load an embedded frame', () => {
     const fixture = TestBed.createComponent(IntelligenzaUmanaComponent);
     fixture.detectChanges();
-    const frame = (fixture.nativeElement as HTMLElement).querySelector<HTMLIFrameElement>(
-      'app-discord-widget iframe',
-    );
-    expect(frame?.getAttribute('src')).toBe(
-      'https://discord.com/widget?id=1575893115879956510&theme=dark',
-    );
-    expect(frame?.getAttribute('title')).toContain('Discord');
-    expect(frame?.getAttribute('loading')).toBe('lazy');
-    expect(frame?.getAttribute('sandbox')).not.toContain('allow-top-navigation');
+    expect((fixture.nativeElement as HTMLElement).querySelector('iframe')).toBeNull();
   });
 });
