@@ -1,141 +1,141 @@
 [
   {
     "repository": "expense-tracker-angular",
-    "datetime": "2026-11-26T09:36:22Z",
-    "dateLabel": "26 novembre 2026",
+    "datetime": "2026-11-28T18:31:00Z",
+    "dateLabel": "28 novembre 2026",
     "items": [
       {
         "kind": "Frontend",
-        "hash": "562a5ee",
-        "message": "Add project lifecycle skill for Codex and Claude",
-        "dateLabel": "26 novembre 2026",
-        "url": "https://github.com/fabiozagaria/expense-tracker-angular/commit/562a5ee479fefee7e60c4baa5ff3efa636b1a7d8"
+        "hash": "1428573",
+        "message": "Add an English overview and project links",
+        "dateLabel": "28 novembre 2026",
+        "url": "https://github.com/fabiozagaria/expense-tracker-angular/commit/1428573e2c5cffc136c83ff48d498eeb480fb728"
       }
     ]
   },
   {
     "repository": "expense-tracker-api",
-    "datetime": "2026-11-26T09:36:33Z",
-    "dateLabel": "26 novembre 2026",
+    "datetime": "2026-11-28T18:30:41Z",
+    "dateLabel": "28 novembre 2026",
     "items": [
       {
         "kind": "API",
-        "hash": "c077fa9",
-        "message": "Add project lifecycle skill for Codex and Claude",
-        "dateLabel": "26 novembre 2026",
-        "url": "https://github.com/fabiozagaria/expense-tracker-api/commit/c077fa9b0c7d71fde73af46f40b6ab61e90bb736"
+        "hash": "1c255f4",
+        "message": "Add an English overview and project links",
+        "dateLabel": "28 novembre 2026",
+        "url": "https://github.com/fabiozagaria/expense-tracker-api/commit/1c255f42e1cee777d7a5a56476dfb5367bc835f0"
       }
     ]
   },
   {
     "repository": "job-flow",
-    "datetime": "2026-11-26T09:36:27Z",
-    "dateLabel": "26 novembre 2026",
+    "datetime": "2026-11-28T18:30:47Z",
+    "dateLabel": "28 novembre 2026",
     "items": [
       {
         "kind": "Backend",
-        "hash": "ad4248c",
-        "message": "Add project lifecycle skill for Codex and Claude",
-        "dateLabel": "26 novembre 2026",
-        "url": "https://github.com/fabiozagaria/job-flow/commit/ad4248cf44289fcd0cd798b625778fe3af2d7d14"
+        "hash": "dcea99d",
+        "message": "Add an English overview and project links",
+        "dateLabel": "28 novembre 2026",
+        "url": "https://github.com/fabiozagaria/job-flow/commit/dcea99d5bc0d45a91fc0dfe6226041914ee8742e"
       }
     ]
   },
   {
     "repository": "med-transit-msa",
-    "datetime": "2026-11-26T09:36:41Z",
-    "dateLabel": "26 novembre 2026",
+    "datetime": "2026-11-28T18:32:01Z",
+    "dateLabel": "28 novembre 2026",
     "items": [
       {
         "kind": "Backend",
-        "hash": "9d2c3ff",
-        "message": "Add project lifecycle skill for Codex and Claude",
-        "dateLabel": "26 novembre 2026",
-        "url": "https://github.com/fabiozagaria/med-transit-msa/commit/9d2c3ffdffe9ddc0cdf99f0a9fbd488945f8ece1"
+        "hash": "1be99d1",
+        "message": "Add an English overview and project links",
+        "dateLabel": "28 novembre 2026",
+        "url": "https://github.com/fabiozagaria/med-transit-msa/commit/1be99d13508147ef29e4764428dedec0e6f43118"
       }
     ]
   },
   {
     "repository": "accessdesk-api",
-    "datetime": "2026-11-26T09:36:58Z",
-    "dateLabel": "26 novembre 2026",
+    "datetime": "2026-11-30T09:03:10Z",
+    "dateLabel": "30 novembre 2026",
     "items": [
       {
         "kind": "Backend",
-        "hash": "2887aa4",
-        "message": "Add project lifecycle skill for Codex and Claude",
-        "dateLabel": "26 novembre 2026",
-        "url": "https://github.com/fabiozagaria/accessdesk-api/commit/2887aa427baecad2bb3340d1e87dd17ef7eaea4e"
+        "hash": "89a8407",
+        "message": "docs: add .env.example for Docker setup (#11)",
+        "dateLabel": "30 novembre 2026",
+        "url": "https://github.com/fabiozagaria/accessdesk-api/commit/89a8407c5714e9427a7dedad407e8b082545ce73"
       }
     ]
   },
   {
     "repository": "labtv-angular",
-    "datetime": "2026-11-26T09:36:55Z",
-    "dateLabel": "26 novembre 2026",
+    "datetime": "2026-11-28T18:30:16Z",
+    "dateLabel": "28 novembre 2026",
     "items": [
       {
         "kind": "Frontend",
-        "hash": "f99a219",
-        "message": "Add project lifecycle skill for Codex and Claude",
-        "dateLabel": "26 novembre 2026",
-        "url": "https://github.com/fabiozagaria/labtv-angular/commit/f99a2192151754ca57e5bb132085942f821f4a92"
+        "hash": "7c54157",
+        "message": "Add an English overview and project links",
+        "dateLabel": "28 novembre 2026",
+        "url": "https://github.com/fabiozagaria/labtv-angular/commit/7c54157db9b86f713e48363d7fb1cafd927054cc"
       }
     ]
   },
   {
     "repository": "fakeflix-vanilla-js",
-    "datetime": "2026-11-26T09:36:46Z",
-    "dateLabel": "26 novembre 2026",
+    "datetime": "2026-11-28T18:30:56Z",
+    "dateLabel": "28 novembre 2026",
     "items": [
       {
         "kind": "Frontend",
-        "hash": "e0aba13",
-        "message": "Add project lifecycle skill for Codex and Claude",
-        "dateLabel": "26 novembre 2026",
-        "url": "https://github.com/fabiozagaria/fakeflix-vanilla-js/commit/e0aba13a88415534d026611299e1acfd05b121bb"
+        "hash": "d6e7964",
+        "message": "Add an English overview and project links",
+        "dateLabel": "28 novembre 2026",
+        "url": "https://github.com/fabiozagaria/fakeflix-vanilla-js/commit/d6e796419f35f35a36d98ff193bce8b6fec18ce5"
       }
     ]
   },
   {
     "repository": "spring-scaffold-cli",
-    "datetime": "2026-10-02T15:23:01Z",
-    "dateLabel": "2 ottobre 2026",
+    "datetime": "2026-11-28T18:30:12Z",
+    "dateLabel": "28 novembre 2026",
     "items": [
       {
         "kind": "Backend",
-        "hash": "b6e31a0",
-        "message": "Merge pull request #1 from fabiozagaria/docs/readme-scope-2026-10-02",
-        "dateLabel": "2 ottobre 2026",
-        "url": "https://github.com/fabiozagaria/spring-scaffold-cli/commit/b6e31a095fb61833335de31247ccc4f8f2bdd5c0"
+        "hash": "0effc7b",
+        "message": "Add an English overview and project links",
+        "dateLabel": "28 novembre 2026",
+        "url": "https://github.com/fabiozagaria/spring-scaffold-cli/commit/0effc7b4aaab5fe440718c0370124cf7eb484a5d"
       }
     ]
   },
   {
     "repository": "patchme-game",
-    "datetime": "2026-11-26T09:36:44Z",
-    "dateLabel": "26 novembre 2026",
+    "datetime": "2026-11-28T18:31:56Z",
+    "dateLabel": "28 novembre 2026",
     "items": [
       {
         "kind": "Repository",
-        "hash": "a6a611a",
-        "message": "Add project lifecycle skill for Codex and Claude",
-        "dateLabel": "26 novembre 2026",
-        "url": "https://github.com/fabiozagaria/patchme-game/commit/a6a611abdc64a38d8c1fecf75e025ffd785ea46f"
+        "hash": "ef81ff1",
+        "message": "Add an English overview and project links",
+        "dateLabel": "28 novembre 2026",
+        "url": "https://github.com/fabiozagaria/patchme-game/commit/ef81ff1f9ab9e537734c88b8eafb3194aaa78f4d"
       }
     ]
   },
   {
     "repository": "study-flow-android",
-    "datetime": "2026-11-26T09:36:41Z",
-    "dateLabel": "26 novembre 2026",
+    "datetime": "2026-11-28T18:32:37Z",
+    "dateLabel": "28 novembre 2026",
     "items": [
       {
         "kind": "Repository",
-        "hash": "cf177f8",
-        "message": "Add project lifecycle skill for Codex and Claude",
-        "dateLabel": "26 novembre 2026",
-        "url": "https://github.com/fabiozagaria/study-flow-android/commit/cf177f8a136020fddb5c87cb12c906b95d070cfe"
+        "hash": "a5abf3b",
+        "message": "Add an English overview and project links",
+        "dateLabel": "28 novembre 2026",
+        "url": "https://github.com/fabiozagaria/study-flow-android/commit/a5abf3b72b5f555ddfa8ffc77978511000f0ec38"
       }
     ]
   }
