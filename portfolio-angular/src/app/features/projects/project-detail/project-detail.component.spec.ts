@@ -50,6 +50,20 @@ describe('ProjectDetailComponent', () => {
     ]);
   });
 
+  it('keeps project detail headings in a logical order for assistive technology', async () => {
+    const element = await render('gestionale-spese');
+    const levels = Array.from(element.querySelectorAll('h1, h2, h3, h4, h5, h6')).map((heading) =>
+      Number(heading.tagName.slice(1)),
+    );
+
+    expect(levels[0]).toBe(1);
+    expect(levels).toContain(2);
+    expect(levels).not.toContain(4);
+    for (let index = 1; index < levels.length; index += 1) {
+      expect(levels[index]).toBeLessThanOrEqual(levels[index - 1]! + 1);
+    }
+  });
+
   it('shows the history button only for the three main projects', async () => {
     const withHistory: string[] = [];
     for (const project of PROJECTS) {
@@ -95,7 +109,7 @@ describe('ProjectDetailComponent', () => {
     const image = map?.querySelector<HTMLImageElement>('img');
 
     expect(element.querySelectorAll('.c-diagram')).toHaveLength(1);
-    expect(map?.querySelector('h4')?.textContent).toContain('Mappa del flusso API');
+    expect(map?.querySelector('h2')?.textContent).toContain('Mappa del flusso API');
     expect(link?.getAttribute('href')).toBe('/assets/img/project-expense-tracker-flusso-api.webp');
     expect(link?.getAttribute('target')).toBe('_blank');
     expect(link?.getAttribute('rel')).toContain('noopener');

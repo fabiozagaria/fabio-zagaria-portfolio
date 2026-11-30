@@ -101,9 +101,9 @@ costruire comprensione e autonomia.
 | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
 | **Architettura Angular** | Componenti standalone, route caricate in modo lazy e dati dei progetti centralizzati e tipizzati                                          |
 | **Qualità del codice**   | TypeScript strict, `ChangeDetectionStrategy.OnPush`, Prettier e test Vitest                                                               |
-| **Accessibilità**        | HTML semantico, gerarchia dei titoli, focus visibile, skip link e menu mobile accessibile da tastiera                                     |
+| **Accessibilità**        | HTML semantico, gerarchia dei titoli, skip link, focus visibile e focus sull’intestazione dopo il cambio pagina; navigazione da tastiera  |
 | **Performance**          | Immagini WebP, copia selettiva degli asset e bundle iniziale stimato in circa 83 kB trasferiti (JS/CSS iniziali; font e immagini esclusi) |
-| **SEO**                  | Metadati e canonical specifici per route, Open Graph e dati strutturati Schema.org                                                        |
+| **SEO**                  | Metadati localizzati per route, canonical, Open Graph e Twitter Card con testo alternativo, dati strutturati Schema.org, sitemap e robots.txt |
 | **Delivery**             | CI su GitHub Actions e deploy automatico su Vercel                                                                                        |
 
 ## Scelte tecniche principali

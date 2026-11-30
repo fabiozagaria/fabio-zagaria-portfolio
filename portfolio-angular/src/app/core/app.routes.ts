@@ -33,6 +33,8 @@ export const routes: Routes = [
         path: '/',
         description:
           'Portfolio di Fabio Zagaria, Junior Backend Developer: progetti con Java, Spring Boot, PostgreSQL, Angular e TypeScript.',
+        englishDescription:
+          "Fabio Zagaria's portfolio: backend projects with Java, Spring Boot and PostgreSQL, plus full-stack work with Angular and TypeScript.",
       },
     },
     loadComponent: () => import('../features/home/home.component').then((m) => m.HomeComponent),
@@ -46,6 +48,8 @@ export const routes: Routes = [
         path: '/about',
         description:
           'Percorso, competenze e obiettivi professionali di Fabio Zagaria, Junior Backend Developer con visione full stack.',
+        englishDescription:
+          'Professional profile, skills and goals of Fabio Zagaria, a Junior Backend Developer with a full-stack perspective.',
       },
     },
     loadComponent: () => import('../features/about/about.component').then((m) => m.AboutComponent),
@@ -58,6 +62,8 @@ export const routes: Routes = [
         path: '/experience',
         description:
           'Esperienza professionale e formazione Full Stack Web di Fabio Zagaria, con focus su Java, Spring Boot e sviluppo backend.',
+        englishDescription:
+          'Professional experience and Full Stack Web training of Fabio Zagaria, focused on Java, Spring Boot and backend development.',
       },
     },
     loadComponent: () =>
@@ -85,6 +91,8 @@ export const routes: Routes = [
         path: '/intelligenza-umana',
         description:
           'Intelligenza Umana: laboratorio tecnologico indipendente di Fabio Zagaria, orientato a software affidabile, ricerca applicata e collaborazione open source.',
+        englishDescription:
+          'Intelligenza Umana is Fabio Zagaria’s independent technology lab, focused on reliable software, applied research and open-source collaboration.',
       },
     },
     loadComponent: () =>
@@ -114,6 +122,8 @@ export const routes: Routes = [
         path: '/contact',
         description:
           'Contatta Fabio Zagaria per opportunità Junior Backend o Full Stack a Roma, ibride o da remoto in Italia.',
+        englishDescription:
+          'Contact Fabio Zagaria about Junior Backend or Full Stack opportunities in Rome, hybrid or remote across Italy.',
       },
     },
     loadComponent: () =>
