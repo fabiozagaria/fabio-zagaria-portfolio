@@ -177,11 +177,9 @@ describe('App', () => {
 
     expect(document.title).toBe('Progetti | Fabio Zagaria');
     expect(document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href).toBe(
-      'https://fabio-zagaria-portfolio.vercel.app/projects',
+      'https://fabiozagaria.com/projects',
     );
-    expect(meta.getTag("property='og:url'")?.content).toBe(
-      'https://fabio-zagaria-portfolio.vercel.app/projects',
-    );
+    expect(meta.getTag("property='og:url'")?.content).toBe('https://fabiozagaria.com/projects');
     expect(meta.getTag("name='description'")?.content).toContain('Expense Tracker');
   });
   it('returns focus to the mobile disclosure button when Escape closes it', () => {

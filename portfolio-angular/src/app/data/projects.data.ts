@@ -691,7 +691,7 @@ export const PROJECTS = [
         height: 708,
       },
     ],
-    liveLink: 'https://fabio-zagaria-portfolio.vercel.app/',
+    liveLink: 'https://fabiozagaria.com/',
     liveLabel: 'Demo online',
     repositories: [
       { label: 'Repository', url: 'https://github.com/fabiozagaria/fabio-zagaria-portfolio' },

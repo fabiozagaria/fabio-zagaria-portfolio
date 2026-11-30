@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://fabio-zagaria-portfolio.vercel.app/"><strong>Portfolio live</strong></a>
+  <a href="https://fabiozagaria.com/"><strong>Portfolio live</strong></a>
   ·
   <a href="./portfolio-angular/src/assets/documents/CV.pdf">CV italiano</a> · <a href="./portfolio-angular/src/assets/documents/CV-en.pdf">English CV</a>
   ·
@@ -36,7 +36,7 @@ Questo repository contiene il codice sorgente del mio portfolio professionale. �
 
 Fabio Zagaria’s Angular portfolio showcases Java, Spring Boot, and full-stack projects. The source demonstrates standalone components, typed project data, and lazy routing.
 
-[Live portfolio](https://fabio-zagaria-portfolio.vercel.app/) · [Selected projects](#progetti-in-evidenza) · [Local setup](#avvio-locale)
+[Live portfolio](https://fabiozagaria.com/) · [Selected projects](#progetti-in-evidenza) · [Local setup](#avvio-locale)
 
 ## Profilo in 30 secondi
 
