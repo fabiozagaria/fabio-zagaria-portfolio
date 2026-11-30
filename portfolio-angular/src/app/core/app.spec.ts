@@ -179,9 +179,7 @@ describe('App', () => {
     expect(document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href).toBe(
       'https://fabiozagaria.com/projects',
     );
-    expect(meta.getTag("property='og:url'")?.content).toBe(
-      'https://fabiozagaria.com/projects',
-    );
+    expect(meta.getTag("property='og:url'")?.content).toBe('https://fabiozagaria.com/projects');
     expect(meta.getTag("name='description'")?.content).toContain('Expense Tracker');
   });
   it('returns focus to the mobile disclosure button when Escape closes it', () => {
