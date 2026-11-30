@@ -6,7 +6,7 @@ import { ActivatedRouteSnapshot, RouterStateSnapshot, TitleStrategy } from '@ang
 import { plainText } from '../shared/rich-text/rich-text.pipe';
 import { LanguageService } from './language.service';
 
-const SITE_ORIGIN = 'https://fabio-zagaria-portfolio.vercel.app';
+const SITE_ORIGIN = 'https://fabiozagaria.com';
 const DEFAULT_TITLE = 'Fabio Zagaria | Junior Backend Developer';
 
 export interface PortfolioSeoData {
