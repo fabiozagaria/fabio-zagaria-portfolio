@@ -189,7 +189,7 @@
     {{ 'Impossibile aprire la pagina. Riprova dal menu di navigazione.' | translate }}
   </p>
 }
-<main id="main-content" tabindex="-1" [attr.aria-busy]="!!router.currentNavigation()">
+<main #mainContent id="main-content" tabindex="-1" [attr.aria-busy]="!!router.currentNavigation()">
   <router-outlet></router-outlet>
 </main>
 

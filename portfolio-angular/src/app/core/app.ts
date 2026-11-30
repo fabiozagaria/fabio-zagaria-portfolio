@@ -16,6 +16,7 @@ import {
 } from '@angular/core';
 import {
   NavigationError,
+  NavigationEnd,
   NavigationStart,
   Router,
   RouterLink,
@@ -40,6 +41,8 @@ export class App {
   private readonly softDescend = inject(SoftDescendService);
   private readonly menuToggle = viewChild<ElementRef<HTMLButtonElement>>('menuToggle');
   private readonly navigation = viewChild<ElementRef<HTMLElement>>('navigation');
+  private readonly mainContent = viewChild<ElementRef<HTMLElement>>('mainContent');
+  private hasCompletedInitialNavigation = false;
   isMenuOpen = false;
   readonly currentYear = new Date().getFullYear();
   readonly availabilityStatus = getAvailabilityStatus();
@@ -48,6 +51,14 @@ export class App {
     this.router.events.pipe(takeUntilDestroyed()).subscribe((event) => {
       if (event instanceof NavigationStart) this.navigationError.set(false);
       if (event instanceof NavigationError) this.navigationError.set(true);
+      if (event instanceof NavigationEnd) {
+        if (this.hasCompletedInitialNavigation && !event.urlAfterRedirects.includes('#')) {
+          this.mainContent()?.nativeElement.querySelector<HTMLElement>('h1[tabindex="-1"]')?.focus({
+            preventScroll: true,
+          });
+        }
+        this.hasCompletedInitialNavigation = true;
+      }
     });
     inject(ViewportScroller).setOffset(() => [
       0,

@@ -1,3 +1,11 @@
+## Handoff — SEO e accessibilità — 2026-12-01
+
+- Branch locale `feat/seo-accessibility`, basata sul merge `175924b` in `master`. Modifiche non pubblicate.
+- Metadati description localizzati per le route principali; Open Graph/Twitter Card completi con immagine e testo alternativo.
+- Dopo le navigazioni SPA complete il focus va all’H1, con scroll invariato e gestione dei fragment preservata. Gerarchia dei titoli dei dettagli progetto corretta.
+- `npm run test:ci`: 149 test superati. `npm run build`: superata. Prettier eseguito sui file modificati; controllo selettivo dei file passato. Il controllo completo di formato è già segnalato come non pulito su file preesistenti.
+- Non verificati manualmente screen reader, dispositivo mobile reale o Lighthouse. Notion da allineare. Nessun aggiornamento del CV richiesto/eseguito. Nessun commit, push o merge.
+
 ## Pagina Intelligenza Umana — elenco progetti rimosso (2026-11-29)
 
 - Su richiesta di Fabio, rimossi dalla pagina del portfolio l’intestazione «Repository e Progetti» e l’elenco dei quattro strumenti.

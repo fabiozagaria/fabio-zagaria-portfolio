@@ -4,7 +4,9 @@ Aggiornamento 2026-11-27: la pagina «Intelligenza Umana» collega anche al serv
 
 Aggiornamento 2026-11-28: nuova rotta `/gioco`, pagina «Idle Project Blackhole» (nome provvisorio), eccezione richiesta da Fabio e registrata in `AGENTS.md`.
 
-Aggiornato: 2026-11-29
+Aggiornato: 2026-12-01
+
+Aggiornamento 2026-12-01: metadati SEO per Home, Profilo, Percorso, Intelligenza Umana e Contatti localizzati secondo la lingua attiva; Open Graph e Twitter Card includono immagine e testo alternativo. Le route complete spostano il focus sull’H1 senza alterare lo scroll, mantenendo i fragment; le intestazioni delle pagine e dei dettagli progetto sono focalizzabili e seguono la gerarchia semantica. `npm run test:ci` (149 test) e `npm run build` superati. Non eseguiti test manuali con screen reader, telefono reale o Lighthouse; il focus è coperto da test automatico.
 
 ## Obiettivo
 Presentare in modo professionale e verificabile il profilo di Fabio Zagaria come Junior Backend Developer con visione full stack, mantenendo allineati portfolio, progetti, CV e stato tecnico reale.

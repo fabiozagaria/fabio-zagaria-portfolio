@@ -35,4 +35,4 @@ README.md, docs/CONTEXT.md, src/app/data sotto portfolio-angular, CV e attestato
 - Rendere rapida la consultazione del CV e dei contatti, dichiarando la data dell'ultimo aggiornamento dei contenuti del CV.
 
 ## Accessibility & Inclusion
-HTML semantico, tastiera, contrasto WCAG AA, reduced motion e leggibilità su smartphone.
+HTML semantico con gerarchia dei titoli, navigazione da tastiera, focus visibile e focus sull’intestazione dopo il cambio di route, contrasto WCAG AA, reduced motion e leggibilità su smartphone. Metadati SEO coerenti con la lingua attiva e immagini social dotate di testo alternativo.

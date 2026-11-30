@@ -4,7 +4,7 @@
   <div class="c-card__content">
     <div class="c-card__heading">
       @if (detail) {
-        <h1 class="c-card__title">
+        <h1 class="c-card__title" tabindex="-1">
           {{ project.title }}
           <app-recent-badge [update]="repositoryUpdate(project)" />
         </h1>
@@ -80,7 +80,7 @@
           </video>
         </figure>
         <div class="c-video__text">
-          <h4 [id]="project.id + '-video-title'">{{ video.title | translate }}</h4>
+          <h2 [id]="project.id + '-video-title'">{{ video.title | translate }}</h2>
           <p [innerHTML]="video.summary | translate | rich"></p>
           <ul>
             @for (topic of video.topics; track topic) {
@@ -121,7 +121,7 @@
           </a>
         </figure>
         <div class="c-diagram__text">
-          <h4 [id]="project.id + '-diagram-title'">{{ diagram.title | translate }}</h4>
+          <h2 [id]="project.id + '-diagram-title'">{{ diagram.title | translate }}</h2>
           <p [innerHTML]="diagram.summary | translate | rich"></p>
           <ol>
             @for (step of diagram.steps; track step) {
@@ -139,7 +139,7 @@
     }
 
     @if (detail && project.category !== 'Frontend') {
-      <p class="c-card__section-label">{{ 'Responsabilità e scelte tecniche' | translate }}</p>
+      <h2 class="c-card__section-label">{{ 'Responsabilità e scelte tecniche' | translate }}</h2>
       <ul class="c-card__highlights">
         @for (highlight of project.highlights; track highlight) {
           <li [innerHTML]="highlight | translate | rich"></li>
@@ -148,7 +148,7 @@
 
       @if (project.decision; as decision) {
         <div class="c-card__decision">
-          <h4>{{ 'Una scelta tecnica' | translate }}</h4>
+          <h3>{{ 'Una scelta tecnica' | translate }}</h3>
           <dl>
             <div>
               <dt>{{ 'Problema' | translate }}</dt>
@@ -167,7 +167,7 @@
       }
       @if (project.example; as example) {
         <div class="c-card__example">
-          <h4>{{ 'Dal comando al codice' | translate }}</h4>
+          <h3>{{ 'Dal comando al codice' | translate }}</h3>
           <p>{{ 'Comando' | translate }}</p>
           <pre><code>{{ example.command }}</code></pre>
           <p>{{ 'File generati' | translate }}</p>
@@ -177,10 +177,10 @@
     }
     @if (detail) {
       <div class="c-card__status-detail">
-        <p class="c-card__section-label">{{ 'Stato reale' | translate }}</p>
+        <h2 class="c-card__section-label">{{ 'Stato reale' | translate }}</h2>
         <p [innerHTML]="project.statusDetail.summary | translate | rich"></p>
         @if (project.statusDetail.pending?.length) {
-          <p class="c-card__status-subtitle">{{ 'Cosa manca' | translate }}</p>
+          <h3 class="c-card__status-subtitle">{{ 'Cosa manca' | translate }}</h3>
           <ul class="c-card__status-list">
             @for (item of project.statusDetail.pending; track item) {
               <li [innerHTML]="item | translate | rich"></li>
