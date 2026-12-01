@@ -6,6 +6,7 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
+    "build:static": "ng build && node scripts/prepare-static.mjs",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "test:ci": "npm run cv:check && ng test --watch=false",

@@ -27,4 +27,6 @@ La shell client con soli metadati iniettati lascerebbe il contenuto iniziale vuo
 
 La politica di routing accetta le URL della sitemap e le risorse pubblicate. Gli alias storici e lo slash finale vengono normalizzati. Percent encoding, parametri matrix e outlet secondari nel percorso non fanno parte degli indirizzi pubblici. Query e frammenti restano utilizzabili. Vercel risponde con lo status 404 e l'HTML dedicato quando il percorso non corrisponde a una pagina o risorsa.
 
+`npm run build:static` impacchetta i documenti interni sotto `/__pages/`. L'anteprima Vercel aveva risolto `/projects/%6Aobflow` sul filesystem prima della rewrite, perché la directory `projects/jobflow` conteneva il suo `index.html`. I file interni separati fanno passare gli indirizzi pubblici dalle rewrite esatte.
+
 [Angular 21 e output statico](https://v21.angular.dev/best-practices/performance/ssr#generate-a-fully-static-application) · [Idratazione Angular](https://v21.angular.dev/guide/hydration) · [Output di Vercel](https://vercel.com/docs/builds/configure-a-build#output-directory)

@@ -160,7 +160,7 @@ L'applicazione sarà disponibile su `http://localhost:4200`.
 ```bash
 npm run format:check
 npm run test:ci
-npm run build
+npm run build:static
 npm run test:prerender
 ```
 

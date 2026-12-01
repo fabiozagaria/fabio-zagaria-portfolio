@@ -11,6 +11,7 @@
 - portfolio-angular/src/main.server.ts: configurazione usata da Angular durante la generazione statica.
 - portfolio-angular/src/assets/seo/: `sitemap.xml`, `robots.txt` e `llms.txt`. I dati JSON-LD sono in `src/app/core/portfolio-identity.json`; `seo-files.spec.ts` verifica il grafo e `llms.txt`.
 - portfolio-angular/scripts/check-prerender.mjs: verifica contenuto e metadati dei documenti emessi dalla build.
+- portfolio-angular/scripts/prepare-static.mjs: dispone gli HTML nelle destinazioni interne delle rewrite Vercel.
 - portfolio-angular/src/app/core/locales/: cataloghi di traduzione dei testi e dei dati del sito.
 - docs/ASSET-SOURCES.md: provenienza di loghi e bandiere e varianti ridotte del ritratto.
 - portfolio-angular/scripts/repository-updates.mjs, portfolio-angular/src/assets/data/repository-updates.json e .github/workflows/update-repository-commits.yml: aggiornamento automatico dei commit mostrati in Progetti.

@@ -11,14 +11,15 @@ La versione Node consigliata per sviluppo e CI è indicata nel file [`.nvmrc`](.
 
 ## Comandi disponibili
 
-| Comando                  | Funzione                                                                  |
-| ------------------------ | ------------------------------------------------------------------------- |
-| `npm start`              | Avvia il server di sviluppo su `http://localhost:4200`                    |
-| `npm run build`          | Genera i documenti statici e i bundle in `dist/portfolio-angular/browser` |
-| `npm run test:ci`        | Esegue i test una volta e termina il processo                             |
-| `npm run test:prerender` | Verifica contenuti e metadati degli HTML dopo la build                    |
-| `npm run format:check`   | Controlla la formattazione di TypeScript, HTML, CSS e configurazioni      |
-| `npm run watch`          | Ricompila in modalità development a ogni modifica                         |
+| Comando                  | Funzione                                                             |
+| ------------------------ | -------------------------------------------------------------------- |
+| `npm start`              | Avvia il server di sviluppo su `http://localhost:4200`               |
+| `npm run build`          | Genera gli HTML e i bundle Angular                                   |
+| `npm run build:static`   | Prepara gli HTML interni e l’output statico per Vercel               |
+| `npm run test:ci`        | Esegue i test una volta e termina il processo                        |
+| `npm run test:prerender` | Verifica contenuti e metadati degli HTML dopo la build               |
+| `npm run format:check`   | Controlla la formattazione di TypeScript, HTML, CSS e configurazioni |
+| `npm run watch`          | Ricompila in modalità development a ogni modifica                    |
 
 ## Organizzazione del codice
 
@@ -46,7 +47,7 @@ Le immagini PNG originali restano disponibili come sorgenti ma non aumentano le 
 npm ci
 npm run format:check
 npm run test:ci
-npm run build
+npm run build:static
 npm run test:prerender
 ```
 

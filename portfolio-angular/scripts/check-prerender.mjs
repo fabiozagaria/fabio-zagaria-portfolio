@@ -17,6 +17,9 @@ const identityByUrl = new Map();
 async function checkPage(path) {
   const rule = config.rewrites.find(({ source }) => new RegExp(`^${source}$`).test(path));
   assert.ok(rule, `Missing rewrite for ${path}`);
+  if (path !== '/' && !rule.statusCode) {
+    await assert.rejects(readFile(resolve(directory, `.${path}/index.html`)), { code: 'ENOENT' });
+  }
   const html = await readFile(resolve(directory, `.${rule.destination}`), 'utf8');
   assert.doesNotMatch(html, /fabio-zagaria-portfolio\.vercel\.app/i);
   const { window } = new JSDOM(html, { virtualConsole: new VirtualConsole() });

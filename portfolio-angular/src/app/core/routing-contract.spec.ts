@@ -43,7 +43,7 @@ describe('routing contract (Angular, Vercel, sitemap)', () => {
     for (const path of appPaths) {
       expect(firstRewrite(path), path).toEqual({
         source: path,
-        destination: path === '/' ? '/index.html' : `${path}/index.html`,
+        destination: path === '/' ? '/index.html' : `/__pages${path}.html`,
       });
     }
   });
@@ -51,7 +51,7 @@ describe('routing contract (Angular, Vercel, sitemap)', () => {
   it('answers 404 for anything else, after the real pages', () => {
     expect(notFoundRewrite).toEqual({
       source: '/(.*)',
-      destination: `/${NOT_FOUND_BUILD_PATH}/index.html`,
+      destination: '/__pages/404.html',
       statusCode: 404,
     });
     for (const path of [
