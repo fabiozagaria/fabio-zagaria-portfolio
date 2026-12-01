@@ -21,13 +21,36 @@ The site is available in Italian (default) and English through the language swit
 
 ## Projects
 
-- [Expense Tracker](https://fabiozagaria.com/projects/gestionale-spese): full-stack app to record personal income and expenses, with authentication and a summary dashboard. Angular, Spring Boot, Spring Security, JWT with refresh token, Spring Data JPA, PostgreSQL, Redis. Status: completed (frontend v1.2.0, API v1.3.0). [Live demo](https://gestionale-spese.vercel.app/), [API docs](https://expense-tracker-api-demo-plb9.onrender.com/swagger-ui.html), [frontend repository](https://github.com/fabiozagaria/expense-tracker-angular), [backend repository](https://github.com/fabiozagaria/expense-tracker-api).
-- [AccessDesk](https://fabiozagaria.com/projects/accessdesk): REST API for software access requests; employees create and track their requests, managers approve or reject them. Java 21, Spring Boot, Spring Security, JWT, Spring Data JPA, MapStruct, PostgreSQL with Flyway. Status: in development (v0.1.0-alpha.1). [API docs](https://access-desk-api.onrender.com/swagger-ui.html), [repository](https://github.com/fabiozagaria/accessdesk-api).
-- [JobFlow](https://fabiozagaria.com/projects/jobflow): backend to create and query jobs through a REST API, with validation and JPA persistence on PostgreSQL. Java, Spring Boot, Flyway, Docker, MapStruct. Status: in development (v0.1.0-alpha.1). [API docs](https://jobflow-dbnm.onrender.com/swagger-ui.html), [repository](https://github.com/fabiozagaria/job-flow).
-- [MedTransit](https://fabiozagaria.com/projects/medtransit): microservice system with Kafka for internal transport requests in a hospital, with fictitious data. Status: in design; the design is approved and there is no code yet. [Repository](https://github.com/fabiozagaria/med-transit-msa).
-- [LabTV](https://fabiozagaria.com/projects/labtv): Angular app to explore films, cast and similar titles with data from the TMDB API; LabForWeb course project. Status: completed. [Live demo](https://lab-tv.vercel.app/), [repository](https://github.com/fabiozagaria/labtv-angular).
-- [Fakeflix](https://fabiozagaria.com/projects/fakeflix): responsive landing page in HTML, CSS and vanilla JavaScript; course project. Status: frontend demo. [Live demo](https://fakeflix-vanilla-js.vercel.app/), [repository](https://github.com/fabiozagaria/fakeflix-vanilla-js).
-- [Portfolio](https://fabiozagaria.com/projects/portfolio): this site, built with Angular 21 standalone components, lazy routing and typed content, with attention to accessibility and SEO. [Repository](https://github.com/fabiozagaria/fabio-zagaria-portfolio).
+- [Expense Tracker](https://fabiozagaria.com/projects/gestionale-spese): full-stack app to record personal income and expenses, with authentication and a summary dashboard. Angular, Spring Boot, Spring Security, JWT with refresh token, Spring Data JPA, PostgreSQL, Redis. Status: completed (frontend v1.2.0, API v1.3.0).
+- [AccessDesk](https://fabiozagaria.com/projects/accessdesk): REST API for software access requests; employees create and track their requests, managers approve or reject them. Java 21, Spring Boot, Spring Security, JWT, Spring Data JPA, MapStruct, PostgreSQL with Flyway. Status: in development (v0.1.0-alpha.1).
+- [JobFlow](https://fabiozagaria.com/projects/jobflow): backend to create and query jobs through a REST API, with validation and JPA persistence on PostgreSQL. Java, Spring Boot, Flyway, Docker, MapStruct. Status: in development (v0.1.0-alpha.1).
+- [MedTransit](https://fabiozagaria.com/projects/medtransit): microservice system with Kafka for internal transport requests in a hospital, with fictitious data. Status: in design; the design is approved and there is no code yet.
+- [LabTV](https://fabiozagaria.com/projects/labtv): Angular app to explore films, cast and similar titles with data from the TMDB API; LabForWeb course project. Status: completed.
+- [Fakeflix](https://fabiozagaria.com/projects/fakeflix): responsive landing page in HTML, CSS and vanilla JavaScript; course project. Status: frontend demo.
+- [Portfolio](https://fabiozagaria.com/projects/portfolio): this site, built with Angular 21 standalone components, lazy routing and typed content, with attention to accessibility and SEO.
+
+## Live demos
+
+- [Expense Tracker demo](https://gestionale-spese.vercel.app/)
+- [LabTV demo](https://lab-tv.vercel.app/)
+- [Fakeflix demo](https://fakeflix-vanilla-js.vercel.app/)
+
+## API documentation
+
+- [Expense Tracker Swagger UI](https://expense-tracker-api-demo-plb9.onrender.com/swagger-ui.html)
+- [AccessDesk Swagger UI](https://access-desk-api.onrender.com/swagger-ui.html)
+- [JobFlow Swagger UI](https://jobflow-dbnm.onrender.com/swagger-ui.html)
+
+## Source repositories
+
+- [Expense Tracker frontend repository](https://github.com/fabiozagaria/expense-tracker-angular)
+- [Expense Tracker backend repository](https://github.com/fabiozagaria/expense-tracker-api)
+- [AccessDesk repository](https://github.com/fabiozagaria/accessdesk-api)
+- [JobFlow repository](https://github.com/fabiozagaria/job-flow)
+- [MedTransit repository](https://github.com/fabiozagaria/med-transit-msa)
+- [LabTV repository](https://github.com/fabiozagaria/labtv-angular)
+- [Fakeflix repository](https://github.com/fabiozagaria/fakeflix-vanilla-js)
+- [Portfolio repository](https://github.com/fabiozagaria/fabio-zagaria-portfolio)
 
 ## Documents
 
@@ -41,9 +64,11 @@ The site is available in Italian (default) and English through the language swit
 - [GitHub](https://github.com/fabiozagaria): public repositories, including the projects above.
 - [LinkedIn](https://www.linkedin.com/in/fabiozagaria): professional profile and contact.
 
-## Optional
+## Other pages and resources
 
-- [Intelligenza Umana](https://fabiozagaria.com/intelligenza-umana): independent technology lab run by Fabio Zagaria, focused on reliable software, applied research and open-source collaboration. [GitHub organization](https://github.com/Intelligenza-Umana), [website](https://intelligenza-umana-web.vercel.app/).
+- [Intelligenza Umana](https://fabiozagaria.com/intelligenza-umana): independent technology lab run by Fabio Zagaria, focused on reliable software, applied research and open-source collaboration.
+- [Intelligenza Umana GitHub organization](https://github.com/Intelligenza-Umana)
+- [Intelligenza Umana website](https://intelligenza-umana-web.vercel.app/)
 - [Idle Project Blackhole](https://fabiozagaria.com/gioco): idle game for Android that Fabio Zagaria is building with Godot (provisional name). In development, not yet in alpha, not playable.
 - [Privacy](https://fabiozagaria.com/assets/privacy.html): privacy information for this site.
 - [Sitemap](https://fabiozagaria.com/sitemap.xml): list of the indexable pages.

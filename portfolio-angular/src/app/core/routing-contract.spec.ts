@@ -2,6 +2,7 @@ import vercelConfig from '../../../vercel.json';
 // @ts-expect-error TypeScript non ricava i tipi dagli import attributes
 import sitemapXml from '../../assets/seo/sitemap.xml' with { loader: 'text' };
 import { routes } from './app.routes';
+import { NOT_FOUND_BUILD_PATH } from './portfolio-url-serializer';
 
 /**
  * Contratto tra tre fonti che devono restare allineate:
@@ -16,16 +17,15 @@ interface Rewrite {
 }
 
 const rewrites = vercelConfig.rewrites as Rewrite[];
-const pageRewrites = rewrites.filter((rewrite) => rewrite.statusCode === undefined);
 const notFoundRewrite = rewrites.at(-1)!;
 
 /** Le source usate sono gruppi regex senza parametri nominati: si convertono direttamente. */
 const matches = (rewrite: Rewrite, path: string) => new RegExp(`^${rewrite.source}$`).test(path);
-const servedAsPage = (path: string) => pageRewrites.some((rewrite) => matches(rewrite, path));
+const firstRewrite = (path: string) => rewrites.find((rewrite) => matches(rewrite, path));
 
 const appPaths = routes
   // redirectTo: '' è una stringa vuota: va confrontato con undefined, non per verità.
-  .filter((route) => route.path && route.path !== '**' && route.redirectTo === undefined)
+  .filter((route) => route.redirectTo === undefined && !route.data?.['noindex'])
   .map((route) => `/${route.path}`);
 
 const sitemapPaths = Array.from(
@@ -38,30 +38,53 @@ describe('routing contract (Angular, Vercel, sitemap)', () => {
     for (const rewrite of rewrites) expect(rewrite.source).not.toContain(':');
   });
 
-  it('serves every Angular page with the app shell and a 200 status', () => {
+  it('targets the HTML for every Angular page with the first matching rewrite', () => {
     expect(appPaths.length).toBeGreaterThan(10);
-    for (const path of appPaths) expect(servedAsPage(path), path).toBe(true);
+    for (const path of appPaths) {
+      expect(firstRewrite(path), path).toEqual({
+        source: path,
+        destination: path === '/' ? '/index.html' : `${path}/index.html`,
+      });
+    }
   });
 
   it('answers 404 for anything else, after the real pages', () => {
     expect(notFoundRewrite).toEqual({
       source: '/(.*)',
-      destination: '/index.html',
+      destination: `/${NOT_FOUND_BUILD_PATH}/index.html`,
       statusCode: 404,
     });
-    for (const path of ['/pagina-inesistente', '/projects/inesistente', '/about/extra', '/ABOUT'])
-      expect(servedAsPage(path), path).toBe(false);
+    for (const path of [
+      '/pagina-inesistente',
+      '/projects/inesistente',
+      '/about/extra',
+      '/ABOUT',
+      '/about;test=1',
+      '/projects/%6Aobflow',
+      '/404',
+      `/${NOT_FOUND_BUILD_PATH}`,
+    ]) {
+      expect(firstRewrite(path), path).toBe(notFoundRewrite);
+    }
   });
 
   it('lists exactly the indexable pages in the sitemap', () => {
-    expect([...sitemapPaths].sort()).toEqual(['/', ...appPaths].sort());
+    expect([...sitemapPaths].sort()).toEqual([...appPaths].sort());
+    expect(
+      rewrites
+        .filter((rewrite) => !rewrite.statusCode)
+        .map(({ source }) => source)
+        .sort(),
+    ).toEqual([...appPaths].sort());
   });
 
   it('redirects the aliases to the canonical home page', () => {
     expect(vercelConfig.trailingSlash).toBe(false);
-    expect(vercelConfig.redirects).toEqual([
-      { source: '/home', destination: '/', permanent: true },
-      { source: '/index.html', destination: '/', permanent: true },
-    ]);
+    expect(vercelConfig.redirects).toEqual(
+      expect.arrayContaining([
+        { source: '/home', destination: '/', permanent: true },
+        { source: '/index.html', destination: '/', permanent: true },
+      ]),
+    );
   });
 });

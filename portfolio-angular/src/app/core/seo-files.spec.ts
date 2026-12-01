@@ -5,17 +5,14 @@ import llmsTxt from '../../assets/seo/llms.txt' with { loader: 'text' };
 // @ts-expect-error TypeScript non ricava i tipi dagli import attributes
 import sitemapXml from '../../assets/seo/sitemap.xml' with { loader: 'text' };
 import { PROJECTS } from '../data/projects.data';
+import identity from './portfolio-identity.json';
 
 const SITE = 'https://fabiozagaria.com';
 
 type Node = Record<string, unknown> & { '@id'?: string; '@type'?: string };
 
 const html = indexHtml as string;
-const graph = (
-  JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)![1]) as {
-    '@graph': Node[];
-  }
-)['@graph'];
+const graph: Node[] = identity['@graph'];
 const byType = (type: string) => graph.find((node) => node['@type'] === type)!;
 const ref = (value: unknown) => (value as { '@id': string })['@id'];
 
@@ -44,10 +41,11 @@ describe('structured data (JSON-LD)', () => {
     expect(ref(website['publisher'])).toBe(person['@id']);
   });
 
-  it('describes the home page and matches canonical and social metadata', () => {
+  it('describes the professional profile and matches site and social identity', () => {
     const person = byType('Person');
     expect(person['name']).toBe('Fabio Zagaria');
-    expect(byType('ProfilePage')['url']).toBe(`${SITE}/`);
+    expect(byType('ProfilePage')['url']).toBe(`${SITE}/about`);
+    expect(byType('WebSite')['url']).toBe(`${SITE}/`);
     expect(html).toContain(`<link rel="canonical" href="${SITE}/" />`);
     expect(html).toContain(`<meta property="og:image" content="${person['image']}" />`);
     expect(person['sameAs']).toContain('https://github.com/fabiozagaria');
@@ -57,25 +55,37 @@ describe('structured data (JSON-LD)', () => {
 describe('llms.txt', () => {
   const text = llmsTxt as string;
   const lines = text.split(/\r?\n/);
-  const links = Array.from(text.matchAll(/\]\((https:\/\/[^)\s]+)\)/g), ([, url]) => url);
+  const entry = /^- \[[^\]]+\]\((https:\/\/[^)\s]+)\)(?:: .+)?$/;
+  const links = lines.flatMap((line) => line.match(entry)?.[1] ?? []);
   const sitemapUrls = Array.from(
     (sitemapXml as string).matchAll(/<loc>([^<]+)<\/loc>/g),
     ([, u]) => u,
   );
 
-  it('follows the llmstxt.org layout: H1, summary blockquote, then H2 link sections', () => {
+  it('uses the llmstxt.org v2.1 heading, summary and independently enumerable links', () => {
     expect(lines[0]).toBe('# Fabio Zagaria');
     expect(lines.find((line) => line.trim() !== '' && !line.startsWith('#'))).toMatch(/^> /);
-    expect(lines.filter((line) => /^#{3,} /.test(line))).toEqual([]);
-    const sections = lines.filter((line) => line.startsWith('## '));
-    expect(sections.at(-1)).toBe('## Optional');
+    expect(lines.filter((line) => /^# /.test(line))).toHaveLength(1);
     const firstSection = lines.findIndex((line) => line.startsWith('## '));
-    for (const line of lines.slice(firstSection).filter((l) => l.startsWith('- ')))
-      expect(line, line).toMatch(/^- \[[^\]]+\]\(https:\/\/[^)]+\)/);
+    expect(firstSection).toBeGreaterThan(1);
+    for (const section of text.split(/^## .+$/m).slice(1)) {
+      const entries = section.split(/\r?\n/).filter((line) => line.trim());
+      expect(entries.length).toBeGreaterThan(0);
+      for (const line of entries) {
+        expect(line, line).toMatch(entry);
+        expect(line.match(/\]\(/g), line).toHaveLength(1);
+      }
+    }
+    expect(new Set(links).size).toBe(links.length);
+    expect(html).toContain('<link rel="describedby" href="/llms.txt" />');
   });
 
   it('presents every project of the site with its own page', () => {
     for (const project of PROJECTS) expect(links).toContain(`${SITE}/projects/${project.id}`);
+  });
+
+  it('contains every URL in the sitemap as a standalone entry', () => {
+    for (const url of sitemapUrls) expect(links, url).toContain(url);
   });
 
   it('links only pages listed in the sitemap or files published by the site', () => {

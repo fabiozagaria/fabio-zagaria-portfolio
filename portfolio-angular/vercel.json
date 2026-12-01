@@ -1,20 +1,42 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "outputDirectory": "dist/portfolio-angular/browser",
   "trailingSlash": false,
   "redirects": [
     { "source": "/home", "destination": "/", "permanent": true },
-    { "source": "/index.html", "destination": "/", "permanent": true }
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/index.csr.html", "destination": "/", "permanent": true },
+    {
+      "source": "/:page(about|experience|projects|intelligenza-umana|gioco|contact)/index.html",
+      "destination": "/:page",
+      "permanent": true
+    },
+    {
+      "source": "/projects/:project(gestionale-spese|jobflow|medtransit|accessdesk|labtv|fakeflix|portfolio)/index.html",
+      "destination": "/projects/:project",
+      "permanent": true
+    },
+    { "source": "/__not-found/index.html", "destination": "/404", "permanent": true }
   ],
   "rewrites": [
+    { "source": "/", "destination": "/index.html" },
+    { "source": "/about", "destination": "/about/index.html" },
+    { "source": "/experience", "destination": "/experience/index.html" },
+    { "source": "/projects", "destination": "/projects/index.html" },
+    { "source": "/intelligenza-umana", "destination": "/intelligenza-umana/index.html" },
+    { "source": "/gioco", "destination": "/gioco/index.html" },
+    { "source": "/contact", "destination": "/contact/index.html" },
     {
-      "source": "/(about|experience|projects|intelligenza-umana|gioco|contact)",
-      "destination": "/index.html"
+      "source": "/projects/gestionale-spese",
+      "destination": "/projects/gestionale-spese/index.html"
     },
-    {
-      "source": "/projects/(gestionale-spese|jobflow|medtransit|accessdesk|labtv|fakeflix|portfolio)",
-      "destination": "/index.html"
-    },
-    { "source": "/(.*)", "destination": "/index.html", "statusCode": 404 }
+    { "source": "/projects/jobflow", "destination": "/projects/jobflow/index.html" },
+    { "source": "/projects/medtransit", "destination": "/projects/medtransit/index.html" },
+    { "source": "/projects/accessdesk", "destination": "/projects/accessdesk/index.html" },
+    { "source": "/projects/labtv", "destination": "/projects/labtv/index.html" },
+    { "source": "/projects/fakeflix", "destination": "/projects/fakeflix/index.html" },
+    { "source": "/projects/portfolio", "destination": "/projects/portfolio/index.html" },
+    { "source": "/(.*)", "destination": "/__not-found/index.html", "statusCode": 404 }
   ],
   "headers": [
     {

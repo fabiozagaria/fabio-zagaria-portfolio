@@ -43,3 +43,6 @@ jobs:
 
       - name: Build production application
         run: npm run build
+
+      - name: Check prerendered pages and metadata
+        run: npm run test:prerender

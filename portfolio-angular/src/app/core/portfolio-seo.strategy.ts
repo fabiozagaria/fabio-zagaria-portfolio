@@ -5,10 +5,19 @@ import { ActivatedRouteSnapshot, RouterStateSnapshot, TitleStrategy } from '@ang
 
 import { plainText } from '../shared/rich-text/rich-text.pipe';
 import { LanguageService } from './language.service';
+import identity from './portfolio-identity.json';
 
 const SITE_ORIGIN = 'https://fabiozagaria.com';
 const DEFAULT_TITLE = 'Fabio Zagaria | Junior Backend Developer';
 const SOCIAL_IMAGE = `${SITE_ORIGIN}/assets/img/io-640.webp`;
+const PAGE_META = [
+  'name="description"',
+  'property="og:title"',
+  'property="og:description"',
+  'property="og:url"',
+  'name="twitter:title"',
+  'name="twitter:description"',
+];
 
 export interface PortfolioSeoData {
   readonly description: string;
@@ -46,11 +55,12 @@ export class PortfolioSeoStrategy extends TitleStrategy {
 
     this.title.setTitle(pageTitle);
     this.meta.updateTag({ name: 'robots', content: noindex ? 'noindex' : 'index, follow' });
+    this.updateIdentity(seo?.path);
 
     if (noindex) {
       // Una pagina inesistente non ha un indirizzo canonico da dichiarare.
       this.document.head.querySelector('link[rel="canonical"]')?.remove();
-      this.meta.removeTag('property="og:url"');
+      for (const selector of PAGE_META) this.meta.removeTag(selector);
       return;
     }
 
@@ -78,6 +88,26 @@ export class PortfolioSeoStrategy extends TitleStrategy {
     this.updateCanonical(canonicalUrl);
   }
 
+  private updateIdentity(path: string | undefined): void {
+    const existing = this.document.head.querySelector<HTMLScriptElement>('#portfolio-identity');
+    if (path !== '/' && path !== '/about') {
+      existing?.remove();
+      return;
+    }
+
+    const script = existing ?? this.document.createElement('script');
+    script.id = 'portfolio-identity';
+    script.type = 'application/ld+json';
+    const graph = identity['@graph'].filter(
+      (node) => path === '/about' || node['@type'] !== 'ProfilePage',
+    );
+    script.textContent = JSON.stringify({ ...identity, '@graph': graph }).replaceAll(
+      '<',
+      '\\u003c',
+    );
+    if (!existing) this.document.head.appendChild(script);
+  }
+
   /** Valore più profondo di `data[key]` lungo la rotta attiva. */
   private findRouteData<T>(route: ActivatedRouteSnapshot, key: string): T | undefined {
     let current: ActivatedRouteSnapshot | null = route;
@@ -97,7 +127,7 @@ export class PortfolioSeoStrategy extends TitleStrategy {
     if (!canonical) {
       canonical = this.document.createElement('link');
       canonical.rel = 'canonical';
-      this.document.head.append(canonical);
+      this.document.head.appendChild(canonical);
     }
 
     canonical.href = url;
