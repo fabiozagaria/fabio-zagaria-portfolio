@@ -49,6 +49,13 @@ export const SOFT_DESCEND_SELECTOR = [
   '.c-footer__note',
 ].join(', ');
 
+/** Le animazioni CSS «soft-descend» dell'elemento (lettura: va fatta prima delle scritture). */
+function softDescentOf(element: HTMLElement): Animation[] {
+  return (element.getAnimations?.() ?? []).filter(
+    (animation) => (animation as CSSAnimation).animationName === 'soft-descend',
+  );
+}
+
 /** Pausa tra un blocco e il successivo, e numero massimo di scaglioni. */
 const STEP_MS = 110;
 const MAX_STEPS = 6;
@@ -92,12 +99,17 @@ export class SoftDescendService {
     // Prima tutte le letture, poi tutte le scritture: alternandole, ogni getBoundingClientRect()
     // dopo una scrittura costringe il browser a ricalcolare stile e layout (forced reflow).
     const tops = elements.map((element) => element.getBoundingClientRect().top);
+    const descents = elements.map(softDescentOf);
     let rank = 0;
     elements.forEach((element, index) => {
       if (tops[index] < fold) {
         element.style.setProperty('--soft-delay', `${Math.min(rank++, MAX_STEPS) * STEP_MS}ms`);
       } else {
         element.dataset['soft'] = 'wait';
+        // Il footer è nella shell: la sua discesa parte prima che la pagina arrivi e, messa in
+        // pausa a metà, lascerebbe il testo semitrasparente (contrasto insufficiente) finché
+        // non entra nello schermo. Riportata all'inizio, aspetta invisibile e poi scende tutta.
+        for (const descent of descents[index]) descent.currentTime = 0;
         observer.observe(element);
       }
     });

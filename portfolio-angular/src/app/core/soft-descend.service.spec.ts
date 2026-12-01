@@ -91,6 +91,22 @@ describe('SoftDescendService', () => {
     expect(blocks[2].dataset['soft']).toBe('wait');
   });
 
+  it('rewinds the descent of a paused block, so it never waits half transparent', async () => {
+    const footer = block('footer', 5000);
+    const inView = block('in-view', 100);
+    const footerDescent = { animationName: 'soft-descend', currentTime: 520 };
+    const otherAnimation = { animationName: 'route-in', currentTime: 300 };
+    const inViewDescent = { animationName: 'soft-descend', currentTime: 520 };
+    footer.getAnimations = () => [footerDescent, otherAnimation] as unknown as Animation[];
+    inView.getAnimations = () => [inViewDescent] as unknown as Animation[];
+    await open();
+
+    expect(footer.dataset['soft']).toBe('wait');
+    expect(footerDescent.currentTime).toBe(0);
+    expect(otherAnimation.currentTime).toBe(300);
+    expect(inViewDescent.currentTime).toBe(520);
+  });
+
   it('lets a paused block go once it comes into view', async () => {
     const below = block('below', 5000);
     await open();
