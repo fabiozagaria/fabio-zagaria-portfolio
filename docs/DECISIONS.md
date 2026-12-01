@@ -18,3 +18,15 @@
 - 2026-12-01: preload dei font Nunito provato e scartato (nessun guadagno misurabile su FCP e LCP, regole `@font-face` duplicate da mantenere).
 - 2026-12-01: niente manifest ARD (`/.well-known/ard.json`): le bozze IETF di ottobre 2026 descrivono solo risorse agentiche, che il portfolio non pubblica. Da rivalutare se nasce un server MCP, un agente o una skill pubblica.
 - 2026-12-01: `llms.txt` in inglese, solo con fatti già pubblicati nel sito, con l'indirizzo email pubblico della pagina Contatti (scelta di Fabio). JSON-LD statico in `index.html` con `@graph` WebSite, ProfilePage e Person, senza date non verificabili.
+
+## Prerendering statico dopo la revisione della PR #115
+
+Angular 21 genera durante la build l'HTML delle URL canoniche e un documento per la 404. Vercel pubblica la directory `browser` e associa ogni URL alla pagina corrispondente. L'idratazione conserva il DOM iniziale e le interazioni della SPA. Il JSON-LD usa identificatori stabili per sito e persona. Il nodo `ProfilePage` appartiene a `/about`.
+
+La shell client con soli metadati iniettati lascerebbe il contenuto iniziale vuoto. Un server SSR aggiungerebbe un runtime e lavoro per ogni richiesta, a fronte di contenuti già disponibili in build. Il prerendering aumenta il tempo di build. Il documento iniziale usa la lingua italiana, mentre il browser applica la preferenza locale e inizializza canvas e animazioni.
+
+La politica di routing accetta le URL della sitemap e le risorse pubblicate. Gli alias storici e lo slash finale vengono normalizzati. Percent encoding, parametri matrix e outlet secondari nel percorso non fanno parte degli indirizzi pubblici. Query e frammenti restano utilizzabili. Vercel risponde con lo status 404 e l'HTML dedicato quando il percorso non corrisponde a una pagina o risorsa.
+
+`npm run build:static` impacchetta i documenti interni sotto `/__pages/`. L'anteprima Vercel aveva risolto `/projects/%6Aobflow` sul filesystem prima della rewrite, perché la directory `projects/jobflow` conteneva il suo `index.html`. I file interni separati fanno passare gli indirizzi pubblici dalle rewrite esatte.
+
+[Angular 21 e output statico](https://v21.angular.dev/best-practices/performance/ssr#generate-a-fully-static-application) · [Idratazione Angular](https://v21.angular.dev/guide/hydration) · [Output di Vercel](https://vercel.com/docs/builds/configure-a-build#output-directory)

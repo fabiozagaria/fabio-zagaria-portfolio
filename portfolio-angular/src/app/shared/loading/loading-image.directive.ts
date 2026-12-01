@@ -1,4 +1,13 @@
-import { afterNextRender, DestroyRef, Directive, ElementRef, inject, signal } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import {
+  afterNextRender,
+  DestroyRef,
+  Directive,
+  ElementRef,
+  inject,
+  PLATFORM_ID,
+  signal,
+} from '@angular/core';
 
 /** Keeps the image's reserved space while its real resource is loading. */
 import { LanguageService } from '../../core/language.service';
@@ -15,7 +24,8 @@ import { LanguageService } from '../../core/language.service';
 })
 export class LoadingImageDirective {
   protected readonly language = inject(LanguageService);
-  readonly loading = signal(true);
+  // Il prerender non richiede l'immagine: l'HTML statico la lascia visibile e non occupata.
+  readonly loading = signal(isPlatformBrowser(inject(PLATFORM_ID)));
   readonly failed = signal(false);
   private readonly element = inject<ElementRef<HTMLAnchorElement>>(ElementRef);
 

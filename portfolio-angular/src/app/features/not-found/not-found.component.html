@@ -10,9 +10,11 @@
           | translate
       }}
     </p>
-    <p class="c-not-found__path">
-      {{ 'Indirizzo richiesto' | translate }}: <code>{{ requestedPath }}</code>
-    </p>
+    @if (requestedPath(); as path) {
+      <p class="c-not-found__path">
+        {{ 'Indirizzo richiesto' | translate }}: <code>{{ path }}</code>
+      </p>
+    }
     <p class="c-not-found__actions">
       <a routerLink="/" class="c-btn c-btn--primary">{{ 'Torna alla home' | translate }}</a>
       <a routerLink="/projects" class="c-btn c-btn--secondary">{{

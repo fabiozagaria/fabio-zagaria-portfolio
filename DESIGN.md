@@ -83,6 +83,8 @@ Pulsanti alti almeno 48px, a pillola. Navigazione (compreso il logo), toggle e l
 
 La pagina 404 usa solo blocchi esistenti, come le altre pagine interne: fascia di cielo, titolo «Pagina non trovata», sottotitolo, indirizzo richiesto in monospazio e tre pulsanti (primario «Torna alla home», secondari «Progetti software» e «Contatti»). Nessuno stile nuovo oltre alla spaziatura dei pulsanti.
 
+La 404 è già leggibile nell'HTML statico. Il browser aggiunge l'indirizzo richiesto e inizializza il cielo dopo il rendering.
+
 ## Do's and Don'ts
 Conservare contenuti reali, stato dei progetti, gerarchia semantica, focus e contrasto AA. Ammessi: movimento d'ambiente lento con pausa, risposte morbide a ogni azione, gradienti tenui nel cielo, il cielo stellato e il sole disegnati nel canvas. Vietati: testo che si muove con lo scroll, parallasse, reveal che nascondono contenuti finché non si scorre, scroll dirottato o ammorbidito via script, rimbalzi, lampeggi, movimento oltre 5 secondi senza pausa.
 

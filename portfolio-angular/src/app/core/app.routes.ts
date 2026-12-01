@@ -1,5 +1,13 @@
 import { Routes } from '@angular/router';
 import { PROJECTS } from '../data/projects.data';
+import { NOT_FOUND_BUILD_PATH } from './portfolio-url-serializer';
+
+const notFoundRoute = {
+  title: 'Pagina non trovata | Fabio Zagaria',
+  data: { noindex: true },
+  loadComponent: () =>
+    import('../features/not-found/not-found.component').then((m) => m.NotFoundComponent),
+};
 
 const projectVersionSummary = PROJECTS.filter((project) =>
   ['gestionale-spese', 'jobflow', 'accessdesk'].includes(project.id),
@@ -129,13 +137,6 @@ export const routes: Routes = [
     loadComponent: () =>
       import('../features/contact/contact.component').then((m) => m.ContactComponent),
   },
-  {
-    // Indirizzi sconosciuti: Vercel risponde 404 (vercel.json) e qui si mostra la pagina dedicata,
-    // senza reindirizzare alla home (soft 404).
-    path: '**',
-    title: 'Pagina non trovata | Fabio Zagaria',
-    data: { noindex: true },
-    loadComponent: () =>
-      import('../features/not-found/not-found.component').then((m) => m.NotFoundComponent),
-  },
+  { path: NOT_FOUND_BUILD_PATH, ...notFoundRoute },
+  { path: '**', ...notFoundRoute },
 ];

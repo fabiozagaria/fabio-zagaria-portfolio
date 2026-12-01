@@ -122,3 +122,10 @@ La pagina Intelligenza Umana e la descrizione SEO sono state allineate alla foun
 2026-11-28 (riordino widget): il widget non è più un blocco isolato; sta in un pannello «Community Discord» con testo, pulsante d’invito e iframe affiancati (colonna unica su mobile). Il collegamento al server è passato dai pulsanti a pillola al pannello. Verificato con screenshot locali a 1280 e 390 px (iframe sostituito da un segnaposto, perché discord.com non è raggiungibile da qui) e `ng test`. DESIGN aggiornato; README, CONTEXT, PRODUCT, AGENTS e structure-repo invariati: contenuti e file non cambiano.
 
 2026-11-28 (brand): la pagina Intelligenza Umana usa il nuovo wordmark ufficiale (`img/intelligenza-umana-wordmark.svg`, da `assets/brand/` della repo madre) su riquadro bianco al posto del vecchio logo con monogramma; alt tradotto aggiornato; fonte registrata in `docs/ASSET-SOURCES.md`. DESIGN e AGENTS aggiornati; README, CONTEXT, PRODUCT e structure-repo invariati (nessun cambio di contenuti o struttura). CV non toccato: ritocco minore.
+## Revisione indipendente della PR #115 — 2026-12-01
+
+- La favicon FZ da 96×96 è già in produzione tramite la PR #116, merge `0df20d3`. Il dominio ufficiale serve il nuovo ICO.
+- Branch `fix/portfolio-review-findings`: prerendering delle 14 pagine e della 404, contratto HTTP e SEO, correzioni di accessibilità e del canvas, `llms.txt` v2.1 e pulizia di `dist`.
+- Verifiche locali: 168 test, build, controllo HTML senza JavaScript, Prettier, 8 combinazioni axe su Progetti, Chrome e 12 misure Lighthouse. Dati e compromessi in `docs/CONTEXT.md` e `docs/DECISIONS.md`.
+- Verifiche aggiornate: 169 test. La revisione autonoma di Claude Code ha trovato gli screenshot dei progetti coperti dallo shimmer e con `aria-busy="true"` nell'HTML prerenderizzato. Corretto in `loading-image.directive.ts` e protetto da `npm run test:prerender`. Restano aperti tre rilievi minori: date relative dei badge calcolate in build, `/%5F%5Fpages/404.html` con status 200 su Vercel, routing di Netlify diverso da quello di Vercel.
+- La decisione di merge resta successiva alla PR. Il CV e la classificazione dei progetti non richiedono modifiche.

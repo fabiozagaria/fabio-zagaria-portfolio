@@ -2,10 +2,11 @@ import { Component } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { TestBed } from '@angular/core/testing';
 import { Meta } from '@angular/platform-browser';
-import { provideRouter, Router, TitleStrategy } from '@angular/router';
+import { provideRouter, Router, TitleStrategy, UrlSerializer } from '@angular/router';
 import { App } from './app';
 import { routes } from './app.routes';
 import { PortfolioSeoStrategy } from './portfolio-seo.strategy';
+import { PortfolioUrlSerializer } from './portfolio-url-serializer';
 
 @Component({ template: '<h1>Pagina di prova</h1>' })
 class TestPage {}
@@ -17,6 +18,7 @@ describe('App', () => {
       providers: [
         provideRouter(routes),
         { provide: TitleStrategy, useClass: PortfolioSeoStrategy },
+        { provide: UrlSerializer, useClass: PortfolioUrlSerializer },
       ],
     }).compileComponents();
   });
@@ -222,6 +224,35 @@ describe('App', () => {
       'https://fabiozagaria.com/contact',
     );
     expect(meta.getTag("property='og:url'")?.content).toBe('https://fabiozagaria.com/contact');
+  });
+
+  it('updates the displayed address on consecutive 404s and clears route metadata', async () => {
+    const fixture = TestBed.createComponent(App);
+    const router = TestBed.inject(Router);
+    const document = TestBed.inject(DOCUMENT);
+    const meta = TestBed.inject(Meta);
+    fixture.detectChanges();
+
+    await router.navigateByUrl('/about');
+    expect(document.querySelector('#portfolio-identity')?.textContent).toContain('ProfilePage');
+    for (const path of ['/errore-a', '/errore-b', '/about;test=1', '/projects/%6Aobflow']) {
+      await router.navigateByUrl(path + '?test=1#anchor');
+      fixture.detectChanges();
+      await fixture.whenStable();
+
+      expect(fixture.nativeElement.querySelector('main code')?.textContent).toBe(path);
+      expect(router.url).toBe(path + '?test=1#anchor');
+      expect(meta.getTag("name='robots'")?.content).toBe('noindex');
+      expect(meta.getTag("name='description'")).toBeNull();
+      expect(meta.getTag("property='og:title'")).toBeNull();
+      expect(meta.getTag("name='twitter:title'")).toBeNull();
+      expect(document.querySelector('#portfolio-identity')).toBeNull();
+    }
+
+    await router.navigateByUrl('/projects/jobflow');
+    expect(router.url).toBe('/projects/jobflow');
+    expect(meta.getTag("property='og:title'")?.content).toBe('JobFlow | Fabio Zagaria');
+    expect(document.querySelector('#portfolio-identity')).toBeNull();
   });
 
   it('updates the SEO description when the visitor switches the page to English', async () => {
