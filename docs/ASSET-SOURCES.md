@@ -91,3 +91,7 @@ Lo sfondo `img/gioco-sfondo.webp` (tessera 320×640 senza cuciture, sfondo trasp
 
 - `icons/linkedin-brand.png` e `icons/linkedin-brand-dark.png`: simboli ufficiali blu e bianco dal [pacchetto LinkedIn](https://brand.linkedin.com/downloads).
 - `icons/github-brand.png` e `icons/github-brand-dark.png`: simboli ufficiali Invertocat nero e bianco dal [GitHub Brand Toolkit](https://brand.github.com/).
+
+## Ritratto in dimensioni ridotte
+
+`img/io-176.webp` e `img/io-264.webp` sono riduzioni di `img/io-640.webp` (stessa inquadratura, ritratto fornito da Fabio), create il 1 dicembre 2026 con sharp (Lanczos 3, WebP qualità 82) per il `srcset` del ritratto nell'hero e nella scheda LinkedIn. La variante da 96 px è `img/io-nav-96.webp`, già usata nella navigazione. `img/io.png` è la foto originale da cui `io-640.webp` è stato ricavato estendendo lo sfondo: le varianti partono da `io-640.webp` per conservarne l'inquadratura.

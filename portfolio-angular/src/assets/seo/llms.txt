@@ -8,7 +8,7 @@ The site is available in Italian (default) and English through the language swit
 - Frontend: Angular, TypeScript, JavaScript, HTML, CSS.
 - Training: LabForWeb Full Stack Web course, 650 hours, 19 January 2026 to 7 August 2026; Java & Android course at P.C. Academy, Rome (certificate of attendance, 6 May 2020); diploma in Computer Science and Telecommunications, ITIS Albert Einstein, Rome.
 - Work experience: hospital porter at Eraclya, Policlinico Gemelli, Rome, since June 2021.
-- Contact: through LinkedIn or the contact page; the CV is downloadable in Italian and English.
+- Contact: email address and LinkedIn on the contact page; the CV is downloadable in Italian and English.
 - The API documentation links (onrender.com) can take about a minute to respond after a period of inactivity.
 
 ## Pages
@@ -17,7 +17,7 @@ The site is available in Italian (default) and English through the language swit
 - [Professional profile](https://fabiozagaria.com/about): background, skills, technology stack and goals.
 - [Career and training](https://fabiozagaria.com/experience): work experience, courses and education, with certificates.
 - [Software projects](https://fabiozagaria.com/projects): curated projects with status, technologies and repositories.
-- [Contact](https://fabiozagaria.com/contact): LinkedIn, GitHub, CV and certificates.
+- [Contact](https://fabiozagaria.com/contact): email address, LinkedIn, GitHub, CV and certificates.
 
 ## Projects
 

@@ -12,3 +12,9 @@
 - 2026-11-28: sfondo dedicato in pixel art (universo con galassie) per `/gioco`, generato da script e attenuato; richiesto da Fabio.
 
 - 2026-11-29: rimuovere dalla pagina del portfolio l’elenco dei quattro strumenti IU e demandare la loro presentazione al sito ufficiale di Intelligenza Umana.
+
+- 2026-12-01 (manutenzione tecnica richiesta da Fabio): 404 reali con allowlist delle pagine in `vercel.json` (`rewrites` + regola finale con `statusCode: 404`) invece di cambiare il preset di Vercel, che rileverebbe comunque Angular; pagina 404 nell'app per mantenere tema, lingua e navigazione.
+- 2026-12-01: `inlineCritical: false` in produzione. In una SPA senza contenuto nell'HTML il CSS critico è vuoto e il foglio completo arrivava in ritardo (CLS 0,40); costo accettato: circa 160 ms di FCP simulato su mobile.
+- 2026-12-01: preload dei font Nunito provato e scartato (nessun guadagno misurabile su FCP e LCP, regole `@font-face` duplicate da mantenere).
+- 2026-12-01: niente manifest ARD (`/.well-known/ard.json`): le bozze IETF di ottobre 2026 descrivono solo risorse agentiche, che il portfolio non pubblica. Da rivalutare se nasce un server MCP, un agente o una skill pubblica.
+- 2026-12-01: `llms.txt` in inglese, solo con fatti già pubblicati nel sito, senza copiare l'indirizzo email (resta nella pagina Contatti). JSON-LD statico in `index.html` con `@graph` WebSite, ProfilePage e Person, senza date non verificabili.
