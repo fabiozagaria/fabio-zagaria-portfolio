@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { LanguageService } from '../../core/language.service';
 import { EXPERIMENTAL_PROJECTS } from '../../data/project-collections.data';
 import { PROJECTS } from '../../data/projects.data';
 import repositories from '../../data/portfolio-repositories.json';
@@ -63,6 +64,31 @@ describe('ProjectsComponent', () => {
       'div[aria-label]:not([role]), span[aria-label]:not([role]), p[aria-label]:not([role])',
     );
     expect(unnamed).toHaveLength(0);
+  });
+
+  it('uses the visible GitHub link text as its accessible name in both languages', () => {
+    const fixture = TestBed.createComponent(ProjectsComponent);
+    const language = TestBed.inject(LanguageService);
+    try {
+      for (const [locale, text, description] of [
+        ['it', 'Altri repository su GitHub', 'Apre una nuova scheda'],
+        ['en', 'More repositories on GitHub', 'Opens in a new tab'],
+      ] as const) {
+        language.select(locale);
+        fixture.detectChanges();
+        const element = fixture.nativeElement as HTMLElement;
+        const link = element.querySelector<HTMLAnchorElement>('.c-projects__github-link')!;
+
+        expect(link.textContent?.trim()).toBe(text);
+        expect(link.hasAttribute('aria-label')).toBe(false);
+        expect(
+          element.querySelector(`#${link.getAttribute('aria-describedby')}`)?.textContent?.trim(),
+        ).toBe(description);
+      }
+    } finally {
+      language.select('it');
+      localStorage.removeItem('portfolio-language');
+    }
   });
 
   it('flags projects with a recent update as new', () => {

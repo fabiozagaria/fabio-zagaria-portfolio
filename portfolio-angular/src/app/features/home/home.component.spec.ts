@@ -31,14 +31,14 @@ describe('HomeComponent', () => {
     expect(hero.querySelector('app-hero-scene')).toBeNull();
   });
 
-  it('lets the browser pick a portrait sized for the 88 px hero instead of the 640 px file', () => {
+  it('lets the browser pick a portrait for the 68 px mobile or 88 px desktop hero', () => {
     const fixture = TestBed.createComponent(HomeComponent);
     fixture.detectChanges();
     const portrait = (fixture.nativeElement as HTMLElement).querySelector<HTMLImageElement>(
       '.c-hero__portrait',
     )!;
 
-    expect(portrait.getAttribute('sizes')).toBe('88px');
+    expect(portrait.getAttribute('sizes')).toBe('(max-width: 520px) 68px, 88px');
     expect(portrait.getAttribute('src')).toBe('assets/img/io-176.webp');
     expect(portrait.getAttribute('srcset')).toMatch(/io-nav-96\.webp\s+96w/);
     expect(portrait.getAttribute('srcset')).toMatch(/io-264\.webp\s+264w/);

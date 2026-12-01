@@ -155,8 +155,17 @@ class CanvasSky implements SkyEngine {
     this.main = this.ctx = ctx;
     this.mix = this.mixTarget = options.dark ? 0 : 1;
     this.resizeObserver =
-      typeof ResizeObserver === 'function' ? new ResizeObserver(() => this.resize()) : null;
-    this.resizeObserver?.observe(canvas);
+      typeof ResizeObserver === 'function'
+        ? new ResizeObserver(([entry]) => {
+            if (entry) this.resize(entry.contentRect.width, entry.contentRect.height);
+          })
+        : null;
+    if (this.resizeObserver) {
+      this.resizeObserver.observe(canvas);
+    } else {
+      const { width, height } = canvas.getBoundingClientRect();
+      this.resize(width, height);
+    }
     this.intersection =
       typeof IntersectionObserver === 'function'
         ? new IntersectionObserver(([entry]) => {
@@ -166,7 +175,6 @@ class CanvasSky implements SkyEngine {
         : null;
     this.intersection?.observe(canvas);
     document.addEventListener('visibilitychange', this.onVisibility);
-    this.resize();
   }
 
   setDark(dark: boolean, animate: boolean): void {
@@ -230,18 +238,15 @@ class CanvasSky implements SkyEngine {
     this.frame = requestAnimationFrame(run);
   }
 
-  private resize(): void {
-    const box = this.canvas.getBoundingClientRect();
-    if (!box.width || !box.height) return;
+  private resize(width: number, height: number): void {
+    if (!width || !height) return;
     const dpr = Math.min(globalThis.devicePixelRatio || 1, 1.75);
-    // ResizeObserver notifica sempre la misura iniziale, uguale a quella appena disegnata dal
-    // costruttore: rigenerare cieli, nuvole e galassie identici costava un'attività lunga in più.
-    if (box.width === this.width && box.height === this.height && dpr === this.dpr) return;
+    if (width === this.width && height === this.height && dpr === this.dpr) return;
     this.dpr = dpr;
-    this.width = box.width;
-    this.height = box.height;
-    this.canvas.width = Math.round(box.width * this.dpr);
-    this.canvas.height = Math.round(box.height * this.dpr);
+    this.width = width;
+    this.height = height;
+    this.canvas.width = Math.round(width * this.dpr);
+    this.canvas.height = Math.round(height * this.dpr);
     this.stars = buildStars(this.width, this.height, this.options.variant);
     if (!this.pointer.tx) {
       this.pointer.x = this.pointer.tx = this.width * 0.72;

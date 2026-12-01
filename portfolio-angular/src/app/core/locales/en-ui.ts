@@ -190,8 +190,7 @@ export const enUi: Readonly<Record<string, string>> = {
   'Demo online': 'Live demo',
   'Per gli esercizi e gli altri repository pubblici, apri l’elenco completo su GitHub.':
     'See the full list on GitHub for exercises and other public repositories.',
-  'Apri tutti i repository GitHub (apre una nuova scheda)':
-    'Open all GitHub repositories (opens in a new tab)',
+  'Apre una nuova scheda': 'Opens in a new tab',
   'Altri repository su GitHub': 'More repositories on GitHub',
   'Indice dei progetti ↑': 'Project index ↑',
   '(si apre in una nuova scheda)': '(opens in a new tab)',

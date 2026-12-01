@@ -141,10 +141,11 @@
         target="_blank"
         rel="noopener noreferrer"
         class="c-btn c-btn--secondary c-projects__github-link"
-        [attr.aria-label]="'Apri tutti i repository GitHub (apre una nuova scheda)' | translate"
+        aria-describedby="github-new-tab"
       >
         {{ 'Altri repository su GitHub' | translate }}
       </a>
+      <span id="github-new-tab" hidden>{{ 'Apre una nuova scheda' | translate }}</span>
     </div>
   </div>
   <a class="c-projects__index-return" [routerLink]="['/projects']" [fragment]="'projects-index'">
