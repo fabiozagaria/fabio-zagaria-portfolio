@@ -17,4 +17,4 @@
 - 2026-12-01: `inlineCritical: false` in produzione. In una SPA senza contenuto nell'HTML il CSS critico è vuoto e il foglio completo arrivava in ritardo (CLS 0,40); costo accettato: circa 160 ms di FCP simulato su mobile.
 - 2026-12-01: preload dei font Nunito provato e scartato (nessun guadagno misurabile su FCP e LCP, regole `@font-face` duplicate da mantenere).
 - 2026-12-01: niente manifest ARD (`/.well-known/ard.json`): le bozze IETF di ottobre 2026 descrivono solo risorse agentiche, che il portfolio non pubblica. Da rivalutare se nasce un server MCP, un agente o una skill pubblica.
-- 2026-12-01: `llms.txt` in inglese, solo con fatti già pubblicati nel sito, senza copiare l'indirizzo email (resta nella pagina Contatti). JSON-LD statico in `index.html` con `@graph` WebSite, ProfilePage e Person, senza date non verificabili.
+- 2026-12-01: `llms.txt` in inglese, solo con fatti già pubblicati nel sito, con l'indirizzo email pubblico della pagina Contatti (scelta di Fabio). JSON-LD statico in `index.html` con `@graph` WebSite, ProfilePage e Person, senza date non verificabili.

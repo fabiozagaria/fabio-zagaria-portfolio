@@ -56,7 +56,7 @@ describe('structured data (JSON-LD)', () => {
 
 describe('llms.txt', () => {
   const text = llmsTxt as string;
-  const lines = text.split('\n');
+  const lines = text.split(/\r?\n/);
   const links = Array.from(text.matchAll(/\]\((https:\/\/[^)\s]+)\)/g), ([, url]) => url);
   const sitemapUrls = Array.from(
     (sitemapXml as string).matchAll(/<loc>([^<]+)<\/loc>/g),
