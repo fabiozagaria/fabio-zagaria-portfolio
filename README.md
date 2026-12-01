@@ -26,11 +26,28 @@
   <img src="https://img.shields.io/badge/Deploy-Vercel-000000?logo=vercel&logoColor=white" alt="Deploy Vercel" />
 </p>
 
-Questo repository contiene il codice sorgente del mio portfolio professionale. È anche un esempio concreto del mio modo di organizzare un progetto Angular: componenti standalone, routing lazy, dati tipizzati, test automatici e attenzione ad accessibilità, SEO e performance.
+Questo repository contiene il codice sorgente del mio portfolio professionale, un progetto Angular con componenti standalone, caricamento differito delle rotte, dati tipizzati e test automatici.
+
+## Stato del portfolio
+
+Il portfolio è concluso dal **1° dicembre 2026**. Continuerò ad aggiornare i contenuti quando aggiungerò nuovi progetti o cambieranno le schede, il CV o le informazioni professionali.
+
+## Come ho usato l’AI
+
+Ho usato agenti AI per realizzare **circa il 95% dell’implementazione**. È una mia stima. Ho definito gli obiettivi, scelto quali modifiche integrare e partecipato alle verifiche. Mi assumo la responsabilità delle scelte, dei contenuti pubblicati e del risultato finale.
+
+Volevo rendere il portfolio più curato, veloce, accessibile e facile da trovare. Ho usato il progetto anche per approfondire, insieme agli agenti, tecniche che non avevo mai studiato o applicato, comprese alcune funzionalità di Angular. Tra gli interventi più recenti:
+
+- **Rendering Angular.** Prerendering delle pagine durante la build, usando il rendering lato server per generare HTML statico. Nel browser Angular idrata la pagina e riproduce le interazioni avvenute prima che l’app fosse pronta.
+- **SEO e indicizzazione.** Titoli, URL canonici e metadati per pagina, dati strutturati JSON-LD, sitemap e risposte HTTP 404 per le pagine inesistenti. Ho verificato la lettura della sitemap e l’indicizzazione della home in Google Search Console.
+- **Prestazioni e grafica.** Cielo interattivo in Canvas 2D con pausa e supporto alla preferenza di movimento ridotto. Abbiamo ridotto i ricalcoli del layout e ottimizzato il caricamento di stili e immagini. Ho usato Lighthouse per controllare la stabilità del layout.
+- **Accessibilità.** Menu adattivo, navigazione da tastiera, gestione del focus e titoli semantici. Le prove con NVDA in Chrome hanno verificato gli annunci di titoli e link, compresa la separazione del badge «Commit recente» dal nome del progetto.
 
 ## English overview
 
-Fabio Zagaria’s Angular portfolio showcases Java, Spring Boot, and full-stack projects. The source demonstrates standalone components, typed project data, and lazy routing.
+Fabio Zagaria’s Angular portfolio showcases Java, Spring Boot, and full-stack projects. The source demonstrates standalone components, typed project data, and lazy routing. The portfolio was completed on **December 1, 2026**, and will receive content updates as new projects are added or professional information changes.
+
+AI agents carried out approximately 95% of the implementation, by my own estimate. I used the project to explore Angular prerendering and hydration, technical SEO, rendering performance, and accessibility. I set the goals, helped verify the results, and take responsibility for what I published.
 
 [Live portfolio](https://fabiozagaria.com/) · [Selected projects](#progetti-in-evidenza) · [Local setup](#avvio-locale)
 
