@@ -1,3 +1,9 @@
+## Header e accessibilità delle schede — 2026-12-01
+
+- Header compatto sotto 85 em. Sopra la soglia le voci rimangono su una riga, con iniziali maiuscole nelle parole principali in italiano e inglese.
+- Il badge «Commit recente» è visibile accanto al titolo e separato dall’intestazione. NVDA in Chrome ha annunciato «Expense Tracker, intestazione, livello 3» nella build locale.
+- Verificati 166 test, build statica e prerendering. Header verificato in Chrome a sei larghezze in entrambe le lingue. La prova sul telefono del sito pubblico è stata confermata da Fabio.
+
 ## AI-ready, prima fase — 2026-12-01
 
 - Branch `feat/ai-ready-representations` da `master` (`c2c12be`). Fatto: Markdown di ogni pagina, `llms.txt` e `llms-full.txt` generati dall'HTML prerenderizzato; discovery con `<link>` e header `Link`; `data-agent-skip` sul badge relativo; `data-link-kind` su demo, documentazione API e repository; test di parità `check-ai-files.mjs`; `docs/AI-READY.md`.

@@ -3,17 +3,14 @@
 <article class="c-card" [class.c-card--summary]="!detail" [id]="project.id">
   <div class="c-card__content">
     <div class="c-card__heading">
-      @if (detail) {
-        <h1 class="c-card__title" tabindex="-1">
-          {{ project.title }}
-          <app-recent-badge [update]="repositoryUpdate(project)" />
-        </h1>
-      } @else {
-        <h3 class="c-card__title">
-          {{ project.title }}
-          <app-recent-badge [update]="repositoryUpdate(project)" />
-        </h3>
-      }
+      <div class="c-card__title-group">
+        @if (detail) {
+          <h1 class="c-card__title" tabindex="-1">{{ project.title }}</h1>
+        } @else {
+          <h3 class="c-card__title">{{ project.title }}</h3>
+        }
+        <app-recent-badge [update]="repositoryUpdate(project)" />
+      </div>
       <span class="c-card__status" [attr.data-status]="project.status">
         {{ project.status | translate }}
       </span>

@@ -635,11 +635,13 @@ app-project-card > .c-card {
   gap: 1rem;
   margin-bottom: 1.5rem;
 }
-.c-card__title {
+.c-card__title-group {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem 0.85rem;
   align-items: center;
+}
+.c-card__title {
   font-size: var(--fs-600);
 }
 .c-card__status {
@@ -1429,7 +1431,7 @@ html[data-theme='dark'] .c-contact__brand-dark {
     gap: 2rem;
   }
 }
-@media (max-width: 56em) {
+@media (width < 85em) {
   .c-nav__toggle {
     display: inline-flex;
   }
@@ -1561,17 +1563,19 @@ h4 {
   background: var(--calm-accent-soft);
   text-decoration: none;
 }
-/* Barra desktop: il nome del gioco sta su una riga e un po' meno spazio tra le voci evita che le altre vadano a capo. */
-@media (min-width: 56.0625em) {
+/* Il menu orizzontale entra solo quando c’è spazio per voci e controlli. */
+@media (width >= 85em) {
+  .c-nav {
+    max-width: 88rem;
+  }
+  .c-nav__container {
+    max-width: none;
+  }
   .c-nav__menu {
-    gap: 1rem;
+    gap: 0.75rem;
   }
-  /* Padding laterale compensato dal margine negativo: la pillola (voce attiva e passaggio del mouse) tiene il testo lontano dal bordo senza allargare la barra. */
   .c-nav__link {
-    margin-inline: -0.5rem;
     padding-inline: 0.5rem;
-  }
-  .c-nav__link--game {
     white-space: nowrap;
   }
 }

@@ -44,9 +44,9 @@ describe('App', () => {
     );
     expect(links.map((link) => link.textContent?.replace(/\s+/g, ' ').trim())).toEqual([
       'Home',
-      'Profilo professionale',
-      'Percorso professionale',
-      'Progetti software',
+      'Profilo Professionale',
+      'Percorso Professionale',
+      'Progetti Software',
       'Intelligenza Umana',
       'Idle Project Blackhole',
       'Contatti',
