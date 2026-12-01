@@ -10,6 +10,11 @@ import identity from './portfolio-identity.json';
 const SITE_ORIGIN = 'https://fabiozagaria.com';
 const DEFAULT_TITLE = 'Fabio Zagaria | Junior Backend Developer';
 const SOCIAL_IMAGE = `${SITE_ORIGIN}/assets/img/io-640.webp`;
+/** Stessa regola di `scripts/ai-files.mjs`; `test:prerender` verifica che coincidano. */
+export function markdownPath(path: string): string {
+  return path === '/' ? '/index.html.md' : `${path}.md`;
+}
+
 const PAGE_META = [
   'name="description"',
   'property="og:title"',
@@ -60,6 +65,7 @@ export class PortfolioSeoStrategy extends TitleStrategy {
     if (noindex) {
       // Una pagina inesistente non ha un indirizzo canonico da dichiarare.
       this.document.head.querySelector('link[rel="canonical"]')?.remove();
+      this.updateMarkdownAlternate(null);
       for (const selector of PAGE_META) this.meta.removeTag(selector);
       return;
     }
@@ -67,6 +73,7 @@ export class PortfolioSeoStrategy extends TitleStrategy {
     if (!seo) {
       return;
     }
+    this.updateMarkdownAlternate(seo.path);
 
     const canonicalUrl = new URL(seo.path, SITE_ORIGIN).href;
     const description =
@@ -119,6 +126,25 @@ export class PortfolioSeoStrategy extends TitleStrategy {
     }
 
     return value;
+  }
+
+  /** Versione Markdown generata in build (llmstxt.org): sempre in italiano, come l'HTML prerenderizzato. */
+  private updateMarkdownAlternate(path: string | null): void {
+    const selector = 'link[rel="alternate"][type="text/markdown"]';
+    let link = this.document.head.querySelector<HTMLLinkElement>(selector);
+    if (path === null) {
+      link?.remove();
+      return;
+    }
+
+    if (!link) {
+      link = this.document.createElement('link');
+      link.rel = 'alternate';
+      link.type = 'text/markdown';
+      link.hreflang = 'it';
+      this.document.head.appendChild(link);
+    }
+    link.href = markdownPath(path);
   }
 
   private updateCanonical(url: string): void {

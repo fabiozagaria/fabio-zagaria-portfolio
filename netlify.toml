@@ -1,6 +1,6 @@
 [build]
   base = "portfolio-angular"
-  command = "npm ci && npm run build"
+  command = "npm ci && npm run build && npm run ai:generate"
   publish = "dist/portfolio-angular/browser"
 
 [build.environment]

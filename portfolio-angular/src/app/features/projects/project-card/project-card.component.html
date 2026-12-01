@@ -209,6 +209,7 @@
         @if (project.liveLink) {
           <a
             [href]="project.liveLink"
+            data-link-kind="demo"
             target="_blank"
             rel="noopener noreferrer"
             class="c-card__action"
@@ -223,6 +224,7 @@
         @if (project.apiDocsLink) {
           <a
             [href]="project.apiDocsLink"
+            data-link-kind="api-docs"
             target="_blank"
             rel="noopener noreferrer"
             class="c-card__action"
@@ -236,6 +238,7 @@
         @for (repository of project.repositories ?? []; track repository.url) {
           <a
             [href]="repository.url"
+            data-link-kind="repository"
             target="_blank"
             rel="noopener noreferrer"
             class="c-card__action"

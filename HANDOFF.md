@@ -1,3 +1,9 @@
+## AI-ready, prima fase — 2026-12-01
+
+- Branch `feat/ai-ready-representations` da `master` (`c2c12be`). Fatto: Markdown di ogni pagina, `llms.txt` e `llms-full.txt` generati dall'HTML prerenderizzato; discovery con `<link>` e header `Link`; `data-agent-skip` sul badge relativo; `data-link-kind` su demo, documentazione API e repository; test di parità `check-ai-files.mjs`; `docs/AI-READY.md`.
+- Decisioni di Fabio: rappresentazioni solo in italiano; turndown come dipendenza di sviluppo. Aperte: preferenze sull'addestramento in `robots.txt`; Playwright in CI per i test con l'accessibility tree.
+- Prossime fasi: semantica di competenze ed esperienze (classificazione da Fabio), JSON-LD dei progetti, policy `robots.txt`, WebMCP sperimentale, test agentici nel browser.
+
 ## Manutenzione tecnica — 2026-12-01
 
 - Branch locale `fix/manutenzione-tecnica-2026-12` da `master` (`438646d`), cinque commit: routing e 404 (`5770f59`), prestazioni (`468256f`), contrasto (`8413c50`), SEO e `llms.txt` (`c8b2d24`), documentazione. Fabio ha unito la PR #115 con il merge `06a709e`.

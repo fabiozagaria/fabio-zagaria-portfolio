@@ -6,11 +6,12 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
-    "build:static": "ng build && node scripts/prepare-static.mjs",
+    "build:static": "ng build && node scripts/prepare-static.mjs && npm run ai:generate",
+    "ai:generate": "node scripts/generate-ai-files.mjs",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "test:ci": "npm run cv:check && ng test --watch=false",
-    "test:prerender": "node scripts/check-prerender.mjs",
+    "test:prerender": "node scripts/check-prerender.mjs && node scripts/check-ai-files.mjs",
     "cv:install": "node scripts/install-career-ops.mjs",
     "cv:meta": "node scripts/update-cv-meta.mjs",
     "repositories:update": "node scripts/repository-updates.mjs",
@@ -55,6 +56,7 @@
     "@angular/compiler-cli": "^21.2.0",
     "jsdom": "^28.0.0",
     "prettier": "^3.8.1",
+    "turndown": "7.2.5",
     "typescript": "~5.9.2",
     "vitest": "^4.0.8"
   }
