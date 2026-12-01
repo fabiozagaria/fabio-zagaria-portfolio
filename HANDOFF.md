@@ -1,3 +1,8 @@
+## Contatti e documenti — 2026-12-01
+
+- Impaginazione compatta dei documenti, azioni su una riga dove c’è spazio e sotto il titolo sugli schermi stretti. Curriculum Vitae con entrambe le iniziali maiuscole e download dedicato per P.C. Academy.
+- Home e Contatti usano la data del 1 dicembre 2026 per entrambi i CV, già pubblicati con la PR #113.
+
 ## Handoff — SEO e accessibilità — 2026-12-01
 
 - Branch locale `feat/seo-accessibility`, basata sul merge `175924b` in `master`. Modifiche non pubblicate.

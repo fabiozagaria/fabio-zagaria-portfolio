@@ -52,17 +52,63 @@
         </div>
 
         <h2 class="c-contact__heading">{{ 'Dove trovarmi' | translate }}</h2>
-        <div class="c-contact__places">
-          <app-linkedin-card />
-          <app-github-card />
-        </div>
+        <ul class="c-contact__places">
+          <li>
+            <a href="https://www.linkedin.com/in/fabiozagaria">
+              <span class="c-contact__brand">
+                <img
+                  class="c-contact__brand-light"
+                  src="/assets/icons/linkedin-brand.png"
+                  width="28"
+                  height="28"
+                  alt=""
+                />
+                <img
+                  class="c-contact__brand-dark"
+                  src="/assets/icons/linkedin-brand-dark.png"
+                  width="28"
+                  height="28"
+                  alt=""
+                />
+              </span>
+              <span class="c-contact__profile">
+                <strong>LinkedIn</strong>
+                <span aria-hidden="true">/in/fabiozagaria</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/fabiozagaria">
+              <span class="c-contact__brand">
+                <img
+                  class="c-contact__brand-light"
+                  src="/assets/icons/github-brand.png"
+                  width="28"
+                  height="28"
+                  alt=""
+                />
+                <img
+                  class="c-contact__brand-dark"
+                  src="/assets/icons/github-brand-dark.png"
+                  width="28"
+                  height="28"
+                  alt=""
+                />
+              </span>
+              <span class="c-contact__profile">
+                <strong>GitHub</strong>
+                <span aria-hidden="true">@fabiozagaria</span>
+              </span>
+            </a>
+          </li>
+        </ul>
 
         <div class="c-contact__documents">
           <h2 class="c-contact__heading">{{ 'Documenti professionali' | translate }}</h2>
 
           <div class="c-contact__documents-grid">
             <article class="c-contact__document">
-              <p class="c-contact__document-title">{{ 'Curriculum vitae' | translate }}</p>
+              <h3 class="c-contact__document-title">{{ 'Curriculum Vitae' | translate }}</h3>
               <div
                 class="c-contact__document-actions"
                 role="group"
@@ -91,9 +137,9 @@
             </article>
 
             <article class="c-contact__document">
-              <p class="c-contact__document-title">
+              <h3 class="c-contact__document-title">
                 {{ 'Attestato Full Stack Developer - LabForWeb, 650 ore' | translate }}
-              </p>
+              </h3>
               <div
                 class="c-contact__document-actions"
                 role="group"
@@ -123,11 +169,11 @@
             </article>
 
             <article class="c-contact__document">
-              <p class="c-contact__document-title">
+              <h3 class="c-contact__document-title">
                 {{
                   'Attestato di frequenza Master Java & Android - P.C. Academy, 2020' | translate
                 }}
-              </p>
+              </h3>
               <div
                 class="c-contact__document-actions"
                 role="group"
@@ -145,6 +191,15 @@
                   "
                 >
                   {{ 'Apri' | translate }}
+                </a>
+                <a
+                  class="c-btn c-btn--secondary"
+                  hreflang="it"
+                  href="/downloads/Attestato_PCAcademy_Fabio_Zagaria.pdf"
+                  download="Attestato_PCAcademy_Fabio_Zagaria.pdf"
+                  [attr.aria-label]="'Scarica l\'attestato P.C. Academy in PDF' | translate"
+                >
+                  {{ 'Scarica' | translate }}
                 </a>
               </div>
             </article>

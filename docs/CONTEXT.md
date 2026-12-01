@@ -142,3 +142,7 @@ Menu: Home, Profilo professionale, Percorso professionale, Progetti software, In
 **Discesa morbida e colori — 2026-11-26.** Su richiesta di Fabio: animazione `soft-descend` (CSS in `src/motion.css`, elenco in `SOFT_DESCEND_SELECTOR`, pause e ripartenze in `SoftDescendService`, test in `soft-descend.service.spec.ts`); tema chiaro con superfici abbassate verso un salvia chiaro e nuvole più morbide; tema scuro con accento attenuato, etichette delle versioni tonali e diagramma di flusso più discreto. I contrasti del testo secondario sono stati ricalcolati (`#52696d` su `#ebf0ee`, circa 5:1); non è stato eseguito un controllo automatico di accessibilità.
 
 **Leggibilità, palette, discesa e ritratto — 2026-11-26.** Su richiesta di Fabio: enfasi `{b}/{i}` nei dati dei progetti con `RichTextPipe` (test in `rich-text.pipe.spec.ts`) e grassetti/corsivi nei testi statici di Home, Profilo, Percorso, Contatti e Intelligenza Umana; Nunito italic aggiunto; palette senza marroni (violetto per attenzione/API, rosa per errore, cielo raffreddato); discesa estesa a tutto il portfolio; freccia nella pagina del progetto; ritratto esteso (`io.png` è la sorgente) e avatar più largo. Il sito di Intelligenza Umana (repository separato) non è stato toccato: ha la sua palette avorio e il suo ritratto.
+
+## Contatti — 2026-12-01
+
+La pagina Contatti presenta Curriculum Vitae, LabForWeb e P.C. Academy con le azioni Apri e Scarica. Il download P.C. Academy usa un URL dedicato con Content-Disposition di allegato.

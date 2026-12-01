@@ -90,6 +90,19 @@
           "value": "nosniff"
         }
       ]
+    },
+    {
+      "source": "/downloads/Attestato_PCAcademy_Fabio_Zagaria.pdf",
+      "headers": [
+        {
+          "key": "Content-Disposition",
+          "value": "attachment; filename=\"Attestato_PCAcademy_Fabio_Zagaria.pdf\""
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
+      ]
     }
   ]
 }

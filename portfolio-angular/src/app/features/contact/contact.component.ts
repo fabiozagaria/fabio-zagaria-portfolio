@@ -12,8 +12,6 @@ import {
 } from '@angular/core';
 import { LanguageService } from '../../core/language.service';
 import { CV_DOCUMENTS } from '../../data/cv.data';
-import { GithubCardComponent } from '../../shared/github-card/github-card.component';
-import { LinkedinCardComponent } from '../../shared/linkedin-card/linkedin-card.component';
 import { SkyComponent } from '../../shared/sky/sky.component';
 
 const MESSAGE_VISIBLE_MS = 5000;
@@ -21,14 +19,7 @@ const MESSAGE_VISIBLE_MS = 5000;
 @Component({
   selector: 'app-contact',
   standalone: true,
-  imports: [
-    TranslatePipe,
-    PortfolioDatePipe,
-    RichTextPipe,
-    GithubCardComponent,
-    LinkedinCardComponent,
-    SkyComponent,
-  ],
+  imports: [TranslatePipe, PortfolioDatePipe, RichTextPipe, SkyComponent],
   templateUrl: './contact.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

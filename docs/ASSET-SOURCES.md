@@ -86,3 +86,8 @@ Lo sfondo `img/gioco-sfondo.webp` (tessera 320×640 senza cuciture, sfondo trasp
 | --- | --- |
 | `img/godot-pixel.webp` | Disegno in pixel art fornito da Fabio, rielaborato dal logo di Godot Engine ([press kit ufficiale](https://godotengine.org/press/), licenza Creative Commons Attribution 4.0 International). Sfondo bianco reso trasparente e ridimensionato a 384×384. L'autore del logo non è indicato nel press kit consultato. |
 | `img/android-pixel.webp` | Disegno in pixel art fornito da Fabio, rielaborato dal robot Android ([linee guida del marchio](https://developer.android.com/distribute/marketing-tools/brand-guidelines)). Il robot può essere riprodotto o modificato includendo la riga di attribuzione CC BY 3.0 e la nota «Android è un marchio di Google LLC», entrambe presenti nella pagina. Sfondo reso trasparente e ridimensionato a 384×384. |
+
+## Marchi nella pagina Contatti
+
+- `icons/linkedin-brand.png` e `icons/linkedin-brand-dark.png`: simboli ufficiali blu e bianco dal [pacchetto LinkedIn](https://brand.linkedin.com/downloads).
+- `icons/github-brand.png` e `icons/github-brand-dark.png`: simboli ufficiali Invertocat nero e bianco dal [GitHub Brand Toolkit](https://brand.github.com/).

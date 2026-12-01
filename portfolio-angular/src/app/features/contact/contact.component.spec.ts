@@ -33,6 +33,7 @@ describe('ContactComponent', () => {
     expect(links.map((link) => link.getAttribute('href'))).toEqual([
       CV_DOWNLOAD_URL,
       '/downloads/Attestato_LabForWeb_Fabio_Zagaria.pdf',
+      '/downloads/Attestato_PCAcademy_Fabio_Zagaria.pdf',
     ]);
   });
 
@@ -41,8 +42,18 @@ describe('ContactComponent', () => {
       element.querySelectorAll<HTMLAnchorElement>('a[target="_blank"]'),
     );
 
-    expect(element.textContent).toContain('github.com/fabiozagaria');
-    expect(element.textContent).toContain('linkedin.com/in/fabiozagaria');
+    expect(
+      element
+        .querySelector('a[href="https://github.com/fabiozagaria"]')
+        ?.querySelector('strong')
+        ?.textContent?.trim(),
+    ).toBe('GitHub');
+    expect(
+      element
+        .querySelector('a[href="https://www.linkedin.com/in/fabiozagaria"]')
+        ?.querySelector('strong')
+        ?.textContent?.trim(),
+    ).toBe('LinkedIn');
     expect(element.textContent).not.toContain('X ·');
     expect(element.textContent).not.toContain('Instagram ·');
     expect(externalLinks.every((link) => link.rel === 'noopener noreferrer')).toBe(true);
