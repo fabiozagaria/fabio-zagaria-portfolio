@@ -1,9 +1,9 @@
 ## Manutenzione tecnica — 2026-12-01
 
-- Branch locale `fix/manutenzione-tecnica-2026-12` da `master` (`438646d`), cinque commit: routing e 404 (`5770f59`), prestazioni (`468256f`), contrasto (`8413c50`), SEO e `llms.txt` (`c8b2d24`), documentazione. Push e PR approvati da Fabio; il merge resta una sua decisione.
+- Branch locale `fix/manutenzione-tecnica-2026-12` da `master` (`438646d`), cinque commit: routing e 404 (`5770f59`), prestazioni (`468256f`), contrasto (`8413c50`), SEO e `llms.txt` (`c8b2d24`), documentazione. Fabio ha unito la PR #115 con il merge `06a709e`.
 - Fatto: 404 reali con pagina dedicata e `noindex`; CLS da foglio di stile tardivo (0,402 → 0,0004 in locale) con `inlineCritical: false`; ritratti con `srcset`; meno reflow forzati all'avvio; footer e badge mai semitrasparenti da fermi; JSON-LD WebSite + ProfilePage + Person; `llms.txt`; nessun manifest ARD. Dettagli, misure e cause in `docs/CONTEXT.md` («Manutenzione tecnica — 2026-12-01») e decisioni in `docs/DECISIONS.md`.
 - Verificato: 165 test (`npm run test:ci`), build, Prettier su clone LF, server locale con la tabella di route di Vercel, axe e Lighthouse in locale.
-- Da fare dopo l'approvazione: push e anteprima Vercel (status 404/308/200 e Content-Type di `llms.txt` reali), PageSpeed Insights su produzione dopo il deploy, Rich Results Test, scheda Notion del portfolio.
+- Dopo il merge: anteprima Vercel e produzione verificate (200 sulle pagine, 404 sugli indirizzi inesistenti, 308 sugli alias, `llms.txt` servito come `text/plain`) e scheda Notion del portfolio aggiornata. Restano da fare PageSpeed Insights su produzione (la quota dell'API era esaurita) e Rich Results Test.
 - Decisioni di Fabio: nuova disposizione interna di nuvole e galassie approvata; email in `llms.txt`: sì.
 - CV: nessun aggiornamento necessario secondo l'agente (nessuna competenza, progetto o dato nuovo); Fabio ha confermato che non serve.
 
@@ -128,4 +128,6 @@ La pagina Intelligenza Umana e la descrizione SEO sono state allineate alla foun
 - Branch `fix/portfolio-review-findings`: prerendering delle 14 pagine e della 404, contratto HTTP e SEO, correzioni di accessibilità e del canvas, `llms.txt` v2.1 e pulizia di `dist`.
 - Verifiche locali: 168 test, build, controllo HTML senza JavaScript, Prettier, 8 combinazioni axe su Progetti, Chrome e 12 misure Lighthouse. Dati e compromessi in `docs/CONTEXT.md` e `docs/DECISIONS.md`.
 - Verifiche aggiornate: 169 test. La revisione autonoma di Claude Code ha trovato gli screenshot dei progetti coperti dallo shimmer e con `aria-busy="true"` nell'HTML prerenderizzato. Corretto in `loading-image.directive.ts` e protetto da `npm run test:prerender`. Restano aperti tre rilievi minori: date relative dei badge calcolate in build, `/%5F%5Fpages/404.html` con status 200 su Vercel, routing di Netlify diverso da quello di Vercel.
-- La decisione di merge resta successiva alla PR. Il CV e la classificazione dei progetti non richiedono modifiche.
+- Fabio ha unito la PR #117 con il merge `d89682a`. Verificato in produzione su `fabiozagaria.com`: 200 con titolo e canonical propri su `/`, `/about` (con ProfilePage) e `/projects/jobflow`. 404 su `/zzz`, `/404`, `/about;test=1`, `/projects/%6Aobflow` e `/ABOUT`. 308 su `/about/`, `/home`, `/index.html`, `/index.csr.html` e `/__pages/about.html`. `llms.txt`, sitemap, favicon e CV rispondono 200 con il tipo di contenuto corretto. Non è servito alcun rollback.
+- Da fare: PageSpeed Insights in produzione, Rich Results Test, invio della sitemap in Search Console, telefoni reali e screen reader. I tre rilievi minori sono lavoro successivo. Le date relative vanno sistemate prima di riattivare il banner di disponibilità, che userebbe lo stesso calcolo in build.
+- Il CV e la classificazione dei progetti non richiedono modifiche.
