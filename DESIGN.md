@@ -103,3 +103,7 @@ Conservare contenuti reali, stato dei progetti, gerarchia semantica, focus e con
 
 
 - **Pagina Intelligenza Umana (29 novembre 2026):** rimossi dall’interfaccia del portfolio l’intestazione «Repository e Progetti» e l’elenco descrittivo dei quattro strumenti. La pagina rimanda al sito ufficiale IU per la presentazione dei progetti; non duplicare quelle schede nel portfolio.
+
+## Contatti e documenti
+
+I documenti professionali sono disposti in righe compatte. Su schermi larghi le azioni Apri e Scarica sono affiancate al titolo, mentre su schermi stretti passano sotto.

@@ -56,7 +56,7 @@ export const enUi: Readonly<Record<string, string>> = {
   Copia: 'Copy',
   'Dove trovarmi': 'Where to find me',
   'Documenti professionali': 'Professional documents',
-  'Curriculum vitae': 'Curriculum vitae',
+  'Curriculum Vitae': 'Curriculum Vitae',
   'Azioni curriculum': 'CV actions',
   Apri: 'Open',
   'Scarica il CV in PDF': 'Download CV as a PDF',
@@ -66,6 +66,7 @@ export const enUi: Readonly<Record<string, string>> = {
   'Azioni attestato LabForWeb': 'LabForWeb certificate actions',
   "Apri l'attestato LabForWeb in PDF (si apre in una nuova scheda)":
     'Open the LabForWeb certificate PDF (opens in a new tab)',
+  "Scarica l'attestato P.C. Academy in PDF": 'Download the P.C. Academy certificate as a PDF',
   "Scarica l'attestato LabForWeb in PDF": 'Download the LabForWeb certificate as a PDF',
   'Attestato di frequenza Master Java & Android - P.C. Academy, 2020':
     'Java & Android program certificate — P.C. Academy, 2020',
