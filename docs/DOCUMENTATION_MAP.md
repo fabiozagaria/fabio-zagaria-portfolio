@@ -7,8 +7,10 @@
 - docs/CV-DA-RIGENERARE.md: installazione Career Ops, generazione e archivio. Payload in portfolio-angular/scripts/cv-career-ops.json e cv-career-ops.en.json, date e checksum in src/app/data/cv.data.ts.
 - docs/superpowers/: specifiche e piani storici.
 - portfolio-angular/src/app/core/app.routes.ts: routing effettivo; codice e configurazione prevalgono per fatti tecnici.
+- portfolio-angular/vercel.json: pagine servite con 200, 404 per il resto, redirect e intestazioni. Va aggiornato con le rotte; `routing-contract.spec.ts` lo confronta con rotte e sitemap.
+- portfolio-angular/src/assets/seo/: `sitemap.xml`, `robots.txt` e `llms.txt`; il JSON-LD è in `src/index.html`. `seo-files.spec.ts` controlla grafo JSON-LD e `llms.txt`.
 - portfolio-angular/src/app/core/locales/: cataloghi di traduzione dei testi e dei dati del sito.
-- docs/ASSET-SOURCES.md: provenienza di loghi e bandiere.
+- docs/ASSET-SOURCES.md: provenienza di loghi e bandiere e varianti ridotte del ritratto.
 - portfolio-angular/scripts/repository-updates.mjs, portfolio-angular/src/assets/data/repository-updates.json e .github/workflows/update-repository-commits.yml: aggiornamento automatico dei commit mostrati in Progetti.
 - portfolio-angular/src/app/data/portfolio-repositories.json: elenco ordinato esplicito dei repository interrogati dall’aggiornamento GitHub.
 - HANDOFF.md: stato sessione; docs/DECISIONS.md: decisioni; docs/DEFINITION_OF_DONE.md: chiusura.

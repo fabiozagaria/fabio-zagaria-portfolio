@@ -1,5 +1,21 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/home", "destination": "/", "permanent": true },
+    { "source": "/index.html", "destination": "/", "permanent": true }
+  ],
+  "rewrites": [
+    {
+      "source": "/(about|experience|projects|intelligenza-umana|gioco|contact)",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/projects/(gestionale-spese|jobflow|medtransit|accessdesk|labtv|fakeflix|portfolio)",
+      "destination": "/index.html"
+    },
+    { "source": "/(.*)", "destination": "/index.html", "statusCode": 404 }
+  ],
   "headers": [
     {
       "source": "/(.*)",

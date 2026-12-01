@@ -129,5 +129,13 @@ export const routes: Routes = [
     loadComponent: () =>
       import('../features/contact/contact.component').then((m) => m.ContactComponent),
   },
-  { path: '**', redirectTo: '' },
+  {
+    // Indirizzi sconosciuti: Vercel risponde 404 (vercel.json) e qui si mostra la pagina dedicata,
+    // senza reindirizzare alla home (soft 404).
+    path: '**',
+    title: 'Pagina non trovata | Fabio Zagaria',
+    data: { noindex: true },
+    loadComponent: () =>
+      import('../features/not-found/not-found.component').then((m) => m.NotFoundComponent),
+  },
 ];

@@ -9,6 +9,11 @@ export const enUi: Readonly<Record<string, string>> = {
   'Caricamento pagina…': 'Loading page…',
   'Impossibile aprire la pagina. Riprova dal menu di navigazione.':
     'The page could not be opened. Try again from the navigation menu.',
+  'Pagina non trovata': 'Page not found',
+  'L’indirizzo che hai aperto non esiste o non è più disponibile. Puoi ripartire da una delle pagine principali del portfolio.':
+    'The address you opened does not exist or is no longer available. You can start again from one of the main pages of the portfolio.',
+  'Indirizzo richiesto': 'Requested address',
+  'Torna alla home': 'Back to the home page',
   'Collegamenti professionali': 'Professional links',
   'Contatti e CV': 'Contact and CV',
   'LabTV e le locandine mostrate nella pagina Progetti:':

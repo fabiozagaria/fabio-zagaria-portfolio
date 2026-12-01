@@ -409,6 +409,7 @@ export const enData: Readonly<Record<string, string>> = {
   'Intelligenza Umana: laboratorio tecnologico indipendente di Fabio Zagaria, orientato a software affidabile, ricerca applicata e collaborazione open source.':
     "Intelligenza Umana is Fabio Zagaria's independent technology lab for reliable software, applied research, and open-source collaboration.",
   'Contatti | Fabio Zagaria': 'Contact | Fabio Zagaria',
+  'Pagina non trovata | Fabio Zagaria': 'Page not found | Fabio Zagaria',
   'Contatta Fabio Zagaria per opportunità Junior Backend o Full Stack a Roma, ibride o da remoto in Italia.':
     'Contact Fabio Zagaria for junior backend or full-stack opportunities in Rome, hybrid, or remote in Italy.',
   'Pausa programmata': 'Scheduled time off',

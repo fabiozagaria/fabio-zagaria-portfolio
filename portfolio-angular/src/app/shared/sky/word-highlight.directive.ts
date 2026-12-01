@@ -52,7 +52,9 @@ export class WordHighlightDirective {
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
     };
-    update();
+    // Prima misura dopo un frame completo: subito dopo wrapWords() lo stile è da ricalcolare e
+    // getBoundingClientRect() lo forzerebbe in modo sincrono durante l'avvio (forced reflow).
+    frame = requestAnimationFrame(() => (frame = requestAnimationFrame(update)));
     addEventListener('scroll', onScroll, { passive: true });
     addEventListener('resize', onScroll, { passive: true });
     this.destroyRef.onDestroy(() => {

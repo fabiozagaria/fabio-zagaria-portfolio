@@ -19,6 +19,8 @@ La pagina «Intelligenza Umana» collega alla foundation, al sito e al server Di
 
 La pagina «Idle Project Blackhole» (`/gioco`, nome provvisorio) racconta il gioco idle in sviluppo, senza link al repository privato e senza promettere date o download.
 
+Un indirizzo che non esiste risponde 404 e mostra una pagina dedicata con il tema del sito e i collegamenti a Home, Progetti e Contatti, senza reindirizzare alla home. `llms.txt` riassume per gli assistenti AI profilo, pagine, progetti con il loro stato reale e documenti, usando solo informazioni già pubblicate nel sito.
+
 ## Brand Commitments
 Testi in italiano e inglese, con selettore nell’header e italiano al primo accesso. Gli identificatori tecnici mantengono la grafia originale. Il PDF del curriculum segue la lingua scelta nell’header. Stile «Cielo dipinto», confermato dal proprietario il 20 novembre 2026: calmo, tenue e morbido, palette Calm acqua e salvia, Nunito, dark mode curata, animazioni lente e continue che rilassano (cielo stellato di notte e sole tra le nuvole di giorno, con pausa; risposte morbide al tocco), ispirate alla passione del proprietario per l'universo, quasi identico su smartphone e desktop. Nome e ruolo restano immediati e i progetti tecnici al centro.
 

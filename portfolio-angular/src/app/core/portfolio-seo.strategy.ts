@@ -41,9 +41,18 @@ export class PortfolioSeoStrategy extends TitleStrategy {
 
   private updateMetadata(snapshot: RouterStateSnapshot): void {
     const pageTitle = this.language.translate(this.buildTitle(snapshot) ?? DEFAULT_TITLE);
-    const seo = this.findSeoData(snapshot.root);
+    const seo = this.findRouteData<PortfolioSeoData>(snapshot.root, 'seo');
+    const noindex = this.findRouteData<boolean>(snapshot.root, 'noindex') === true;
 
     this.title.setTitle(pageTitle);
+    this.meta.updateTag({ name: 'robots', content: noindex ? 'noindex' : 'index, follow' });
+
+    if (noindex) {
+      // Una pagina inesistente non ha un indirizzo canonico da dichiarare.
+      this.document.head.querySelector('link[rel="canonical"]')?.remove();
+      this.meta.removeTag('property="og:url"');
+      return;
+    }
 
     if (!seo) {
       return;
@@ -69,16 +78,17 @@ export class PortfolioSeoStrategy extends TitleStrategy {
     this.updateCanonical(canonicalUrl);
   }
 
-  private findSeoData(route: ActivatedRouteSnapshot): PortfolioSeoData | undefined {
+  /** Valore più profondo di `data[key]` lungo la rotta attiva. */
+  private findRouteData<T>(route: ActivatedRouteSnapshot, key: string): T | undefined {
     let current: ActivatedRouteSnapshot | null = route;
-    let seo: PortfolioSeoData | undefined;
+    let value: T | undefined;
 
     while (current) {
-      seo = (current.data['seo'] as PortfolioSeoData | undefined) ?? seo;
+      value = (current.data[key] as T | undefined) ?? value;
       current = current.firstChild;
     }
 
-    return seo;
+    return value;
   }
 
   private updateCanonical(url: string): void {

@@ -1,0 +1,49 @@
+# Fabio Zagaria
+
+> Professional portfolio of Fabio Zagaria, a Junior Backend Developer with a full-stack perspective: Java, Spring Boot, REST APIs and PostgreSQL on the backend, Angular and TypeScript on the frontend. Based in Rome, Italy; open to hybrid roles in Rome or remote roles in Italy.
+
+The site is available in Italian (default) and English through the language switch in the header; the addresses are the same in both languages. Every project page states its real status. Facts below come from the pages linked in this file.
+
+- Current focus: Java, Spring Boot, Spring Security, Spring Data JPA, REST APIs, PostgreSQL with Flyway migrations (self-taught); MySQL from the training course.
+- Frontend: Angular, TypeScript, JavaScript, HTML, CSS.
+- Training: LabForWeb Full Stack Web course, 650 hours, 19 January 2026 to 7 August 2026; Java & Android course at P.C. Academy, Rome (certificate of attendance, 6 May 2020); diploma in Computer Science and Telecommunications, ITIS Albert Einstein, Rome.
+- Work experience: hospital porter at Eraclya, Policlinico Gemelli, Rome, since June 2021.
+- Contact: email zagariafabio1999@gmail.com, LinkedIn or the contact page; the CV is downloadable in Italian and English.
+- The API documentation links (onrender.com) can take about a minute to respond after a period of inactivity.
+
+## Pages
+
+- [Home](https://fabiozagaria.com/): profile summary, main projects and CV download.
+- [Professional profile](https://fabiozagaria.com/about): background, skills, technology stack and goals.
+- [Career and training](https://fabiozagaria.com/experience): work experience, courses and education, with certificates.
+- [Software projects](https://fabiozagaria.com/projects): curated projects with status, technologies and repositories.
+- [Contact](https://fabiozagaria.com/contact): email address, LinkedIn, GitHub, CV and certificates.
+
+## Projects
+
+- [Expense Tracker](https://fabiozagaria.com/projects/gestionale-spese): full-stack app to record personal income and expenses, with authentication and a summary dashboard. Angular, Spring Boot, Spring Security, JWT with refresh token, Spring Data JPA, PostgreSQL, Redis. Status: completed (frontend v1.2.0, API v1.3.0). [Live demo](https://gestionale-spese.vercel.app/), [API docs](https://expense-tracker-api-demo-plb9.onrender.com/swagger-ui.html), [frontend repository](https://github.com/fabiozagaria/expense-tracker-angular), [backend repository](https://github.com/fabiozagaria/expense-tracker-api).
+- [AccessDesk](https://fabiozagaria.com/projects/accessdesk): REST API for software access requests; employees create and track their requests, managers approve or reject them. Java 21, Spring Boot, Spring Security, JWT, Spring Data JPA, MapStruct, PostgreSQL with Flyway. Status: in development (v0.1.0-alpha.1). [API docs](https://access-desk-api.onrender.com/swagger-ui.html), [repository](https://github.com/fabiozagaria/accessdesk-api).
+- [JobFlow](https://fabiozagaria.com/projects/jobflow): backend to create and query jobs through a REST API, with validation and JPA persistence on PostgreSQL. Java, Spring Boot, Flyway, Docker, MapStruct. Status: in development (v0.1.0-alpha.1). [API docs](https://jobflow-dbnm.onrender.com/swagger-ui.html), [repository](https://github.com/fabiozagaria/job-flow).
+- [MedTransit](https://fabiozagaria.com/projects/medtransit): microservice system with Kafka for internal transport requests in a hospital, with fictitious data. Status: in design; the design is approved and there is no code yet. [Repository](https://github.com/fabiozagaria/med-transit-msa).
+- [LabTV](https://fabiozagaria.com/projects/labtv): Angular app to explore films, cast and similar titles with data from the TMDB API; LabForWeb course project. Status: completed. [Live demo](https://lab-tv.vercel.app/), [repository](https://github.com/fabiozagaria/labtv-angular).
+- [Fakeflix](https://fabiozagaria.com/projects/fakeflix): responsive landing page in HTML, CSS and vanilla JavaScript; course project. Status: frontend demo. [Live demo](https://fakeflix-vanilla-js.vercel.app/), [repository](https://github.com/fabiozagaria/fakeflix-vanilla-js).
+- [Portfolio](https://fabiozagaria.com/projects/portfolio): this site, built with Angular 21 standalone components, lazy routing and typed content, with attention to accessibility and SEO. [Repository](https://github.com/fabiozagaria/fabio-zagaria-portfolio).
+
+## Documents
+
+- [CV in Italian (PDF)](https://fabiozagaria.com/assets/documents/CV.pdf): current curriculum vitae.
+- [CV in English (PDF)](https://fabiozagaria.com/assets/documents/CV-en.pdf): English translation of the current curriculum vitae.
+- [LabForWeb certificate (PDF, Italian)](https://fabiozagaria.com/assets/documents/Attestato_LabForWeb_Fabio_Zagaria.pdf): certificate of attendance for the Full Stack Web course.
+- [P.C. Academy certificate (PDF, Italian)](https://fabiozagaria.com/assets/documents/Attestato_PCAcademy_Fabio_Zagaria.pdf): certificate of attendance for the Java & Android course.
+
+## Profiles
+
+- [GitHub](https://github.com/fabiozagaria): public repositories, including the projects above.
+- [LinkedIn](https://www.linkedin.com/in/fabiozagaria): professional profile and contact.
+
+## Optional
+
+- [Intelligenza Umana](https://fabiozagaria.com/intelligenza-umana): independent technology lab run by Fabio Zagaria, focused on reliable software, applied research and open-source collaboration. [GitHub organization](https://github.com/Intelligenza-Umana), [website](https://intelligenza-umana-web.vercel.app/).
+- [Idle Project Blackhole](https://fabiozagaria.com/gioco): idle game for Android that Fabio Zagaria is building with Godot (provisional name). In development, not yet in alpha, not playable.
+- [Privacy](https://fabiozagaria.com/assets/privacy.html): privacy information for this site.
+- [Sitemap](https://fabiozagaria.com/sitemap.xml): list of the indexable pages.

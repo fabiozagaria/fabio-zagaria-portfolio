@@ -49,6 +49,13 @@ export const SOFT_DESCEND_SELECTOR = [
   '.c-footer__note',
 ].join(', ');
 
+/** Le animazioni CSS «soft-descend» dell'elemento (lettura: va fatta prima delle scritture). */
+function softDescentOf(element: HTMLElement): Animation[] {
+  return (element.getAnimations?.() ?? []).filter(
+    (animation) => (animation as CSSAnimation).animationName === 'soft-descend',
+  );
+}
+
 /** Pausa tra un blocco e il successivo, e numero massimo di scaglioni. */
 const STEP_MS = 110;
 const MAX_STEPS = 6;
@@ -81,23 +88,31 @@ export class SoftDescendService {
 
   private prepare(): void {
     this.observer?.disconnect();
-    this.observer = new IntersectionObserver((entries) => this.reveal(entries), {
+    const observer = new IntersectionObserver((entries) => this.reveal(entries), {
       rootMargin: '0px 0px -8% 0px',
       threshold: 0.05,
     });
+    this.observer = observer;
 
     const fold = window.innerHeight * 0.9;
+    const elements = Array.from(document.querySelectorAll<HTMLElement>(SOFT_DESCEND_SELECTOR));
+    // Prima tutte le letture, poi tutte le scritture: alternandole, ogni getBoundingClientRect()
+    // dopo una scrittura costringe il browser a ricalcolare stile e layout (forced reflow).
+    const tops = elements.map((element) => element.getBoundingClientRect().top);
+    const descents = elements.map(softDescentOf);
     let rank = 0;
-    for (const element of Array.from(
-      document.querySelectorAll<HTMLElement>(SOFT_DESCEND_SELECTOR),
-    )) {
-      if (element.getBoundingClientRect().top < fold) {
+    elements.forEach((element, index) => {
+      if (tops[index] < fold) {
         element.style.setProperty('--soft-delay', `${Math.min(rank++, MAX_STEPS) * STEP_MS}ms`);
       } else {
         element.dataset['soft'] = 'wait';
-        this.observer.observe(element);
+        // Il footer è nella shell: la sua discesa parte prima che la pagina arrivi e, messa in
+        // pausa a metà, lascerebbe il testo semitrasparente (contrasto insufficiente) finché
+        // non entra nello schermo. Riportata all'inizio, aspetta invisibile e poi scende tutta.
+        for (const descent of descents[index]) descent.currentTime = 0;
+        observer.observe(element);
       }
-    }
+    });
   }
 
   private reveal(entries: IntersectionObserverEntry[]): void {
