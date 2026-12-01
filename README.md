@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="./portfolio-angular/src/assets/img/logo-nav.webp" width="96" height="96" alt="Logo FZ" />
-</p>
-
 <h1 align="center">Fabio Zagaria · Portfolio</h1>
 
 <p align="center">
