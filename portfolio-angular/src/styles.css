@@ -1998,7 +1998,7 @@ button,
 }
 
 /* Inner pages carry a sky band behind their title (SkyComponent, variant band). */
-:where(.c-about, .c-experience, .c-projects, .c-contact).o-section {
+:where(.c-about, .c-experience, .c-projects, .c-contact, .c-not-found).o-section {
   position: relative;
   isolation: isolate;
 }
@@ -2020,7 +2020,7 @@ button,
 
 /* On phones the band's pause button sits above the page title, never under it. */
 @media (max-width: 48em) {
-  :where(.c-about, .c-experience, .c-projects, .c-contact).o-section {
+  :where(.c-about, .c-experience, .c-projects, .c-contact, .c-not-found).o-section {
     padding-top: calc(var(--header-height) + 5rem);
   }
 }

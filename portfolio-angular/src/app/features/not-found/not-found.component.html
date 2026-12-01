@@ -1,0 +1,24 @@
+<section id="not-found" class="c-not-found o-section" aria-labelledby="not-found-title">
+  <app-sky variant="band" />
+  <div class="o-container">
+    <h1 id="not-found-title" class="c-section-title" tabindex="-1">
+      {{ 'Pagina non trovata' | translate }}
+    </h1>
+    <p class="c-section-subtitle">
+      {{
+        'L’indirizzo che hai aperto non esiste o non è più disponibile. Puoi ripartire da una delle pagine principali del portfolio.'
+          | translate
+      }}
+    </p>
+    <p class="c-not-found__path">
+      {{ 'Indirizzo richiesto' | translate }}: <code>{{ requestedPath }}</code>
+    </p>
+    <p class="c-not-found__actions">
+      <a routerLink="/" class="c-btn c-btn--primary">{{ 'Torna alla home' | translate }}</a>
+      <a routerLink="/projects" class="c-btn c-btn--secondary">{{
+        'Progetti software' | translate
+      }}</a>
+      <a routerLink="/contact" class="c-btn c-btn--secondary">{{ 'Contatti' | translate }}</a>
+    </p>
+  </div>
+</section>

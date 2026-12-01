@@ -1,0 +1,20 @@
+/* Pagina 404: stessi blocchi delle altre pagine (fascia di cielo, titolo, sottotitolo, pulsanti).
+   Posizione e spazio sopra il titolo arrivano dalla regola globale delle pagine interne. */
+.c-not-found .c-section-subtitle {
+  margin-bottom: var(--space-md);
+}
+.c-not-found__path {
+  margin: 0 0 var(--space-xl);
+  color: var(--clr-white-subtle);
+  font-size: var(--fs-300);
+  overflow-wrap: anywhere;
+}
+.c-not-found__path code {
+  font-family: var(--ff-mono);
+  color: var(--clr-white);
+}
+.c-not-found__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}

@@ -187,6 +187,43 @@ describe('App', () => {
     );
   });
 
+  it('shows a dedicated not-found page instead of redirecting unknown addresses home', async () => {
+    const fixture = TestBed.createComponent(App);
+    const router = TestBed.inject(Router);
+    const document = TestBed.inject(DOCUMENT);
+    const meta = TestBed.inject(Meta);
+
+    await router.navigateByUrl('/pagina-inesistente?utm=test');
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    const main = fixture.nativeElement.querySelector('main') as HTMLElement;
+    expect(router.url).toBe('/pagina-inesistente?utm=test');
+    expect(main.querySelector('h1')?.textContent?.trim()).toBe('Pagina non trovata');
+    expect(main.querySelector('code')?.textContent).toBe('/pagina-inesistente');
+    expect(main.querySelector('a[href="/"]')).not.toBeNull();
+    expect(document.title).toBe('Pagina non trovata | Fabio Zagaria');
+    expect(meta.getTag("name='robots'")?.content).toBe('noindex');
+    expect(document.querySelector('link[rel="canonical"]')).toBeNull();
+    expect(meta.getTag("property='og:url'")).toBeNull();
+  });
+
+  it('restores indexing and the canonical address after leaving the not-found page', async () => {
+    const router = TestBed.inject(Router);
+    const document = TestBed.inject(DOCUMENT);
+    const meta = TestBed.inject(Meta);
+
+    await router.navigateByUrl('/projects/inesistente');
+    expect(meta.getTag("name='robots'")?.content).toBe('noindex');
+
+    await router.navigateByUrl('/contact');
+    expect(meta.getTag("name='robots'")?.content).toBe('index, follow');
+    expect(document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href).toBe(
+      'https://fabiozagaria.com/contact',
+    );
+    expect(meta.getTag("property='og:url'")?.content).toBe('https://fabiozagaria.com/contact');
+  });
+
   it('updates the SEO description when the visitor switches the page to English', async () => {
     const fixture = TestBed.createComponent(App);
     const router = TestBed.inject(Router);
