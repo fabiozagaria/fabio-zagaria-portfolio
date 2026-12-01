@@ -42,6 +42,29 @@ describe('WordHighlightDirective', () => {
     expect(middle).toBeLessThan(10);
   });
 
+  it('measures the paragraph after a full frame, not right after wrapping the words', () => {
+    stubMotion(false);
+    // Anche lo scheduler di Angular usa requestAnimationFrame: ogni "frame" esegue tutte le
+    // richieste in coda in quel momento, come fa il browser.
+    const frames: FrameRequestCallback[] = [];
+    vi.stubGlobal('requestAnimationFrame', (run: FrameRequestCallback) => frames.push(run));
+    const nextFrame = () => frames.splice(0).forEach((run) => run(performance.now()));
+    const measure = vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect');
+    try {
+      const { paragraph } = render();
+      expect(paragraph.querySelectorAll('.c-wh__word')).toHaveLength(8);
+      expect(measure).not.toHaveBeenCalled();
+
+      nextFrame();
+      expect(measure).not.toHaveBeenCalled();
+
+      nextFrame();
+      expect(measure).toHaveBeenCalled();
+    } finally {
+      measure.mockRestore();
+    }
+  });
+
   it('shows every word in ink under reduced motion', () => {
     stubMotion(true);
     const { paragraph } = render();

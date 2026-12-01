@@ -72,6 +72,25 @@ describe('SoftDescendService', () => {
     expect(observed).toEqual([below]);
   });
 
+  it('measures every block before writing any style, so the layout is computed once', async () => {
+    const blocks = [block('a', 100), block('b', 300), block('c', 5000)];
+    const writtenBeforeARead: string[] = [];
+    for (const element of blocks) {
+      const measure = element.getBoundingClientRect;
+      element.getBoundingClientRect = () => {
+        for (const other of blocks)
+          if (other.style.getPropertyValue('--soft-delay') || other.dataset['soft'])
+            writtenBeforeARead.push(other.id);
+        return measure();
+      };
+    }
+    await open();
+
+    expect(writtenBeforeARead).toEqual([]);
+    expect(blocks[1].style.getPropertyValue('--soft-delay')).toBe('110ms');
+    expect(blocks[2].dataset['soft']).toBe('wait');
+  });
+
   it('lets a paused block go once it comes into view', async () => {
     const below = block('below', 5000);
     await open();

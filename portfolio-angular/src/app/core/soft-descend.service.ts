@@ -81,23 +81,26 @@ export class SoftDescendService {
 
   private prepare(): void {
     this.observer?.disconnect();
-    this.observer = new IntersectionObserver((entries) => this.reveal(entries), {
+    const observer = new IntersectionObserver((entries) => this.reveal(entries), {
       rootMargin: '0px 0px -8% 0px',
       threshold: 0.05,
     });
+    this.observer = observer;
 
     const fold = window.innerHeight * 0.9;
+    const elements = Array.from(document.querySelectorAll<HTMLElement>(SOFT_DESCEND_SELECTOR));
+    // Prima tutte le letture, poi tutte le scritture: alternandole, ogni getBoundingClientRect()
+    // dopo una scrittura costringe il browser a ricalcolare stile e layout (forced reflow).
+    const tops = elements.map((element) => element.getBoundingClientRect().top);
     let rank = 0;
-    for (const element of Array.from(
-      document.querySelectorAll<HTMLElement>(SOFT_DESCEND_SELECTOR),
-    )) {
-      if (element.getBoundingClientRect().top < fold) {
+    elements.forEach((element, index) => {
+      if (tops[index] < fold) {
         element.style.setProperty('--soft-delay', `${Math.min(rank++, MAX_STEPS) * STEP_MS}ms`);
       } else {
         element.dataset['soft'] = 'wait';
-        this.observer.observe(element);
+        observer.observe(element);
       }
-    }
+    });
   }
 
   private reveal(entries: IntersectionObserverEntry[]): void {

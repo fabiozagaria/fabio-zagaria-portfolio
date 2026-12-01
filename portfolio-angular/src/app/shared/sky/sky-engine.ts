@@ -233,7 +233,11 @@ class CanvasSky implements SkyEngine {
   private resize(): void {
     const box = this.canvas.getBoundingClientRect();
     if (!box.width || !box.height) return;
-    this.dpr = Math.min(globalThis.devicePixelRatio || 1, 1.75);
+    const dpr = Math.min(globalThis.devicePixelRatio || 1, 1.75);
+    // ResizeObserver notifica sempre la misura iniziale, uguale a quella appena disegnata dal
+    // costruttore: rigenerare cieli, nuvole e galassie identici costava un'attività lunga in più.
+    if (box.width === this.width && box.height === this.height && dpr === this.dpr) return;
+    this.dpr = dpr;
     this.width = box.width;
     this.height = box.height;
     this.canvas.width = Math.round(box.width * this.dpr);

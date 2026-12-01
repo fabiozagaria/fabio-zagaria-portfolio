@@ -21,10 +21,17 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
     >
       <img
         class="c-place__photo"
-        src="assets/img/io-640.webp"
+        src="assets/img/io-176.webp"
+        srcset="
+          assets/img/io-nav-96.webp  96w,
+          assets/img/io-176.webp    176w,
+          assets/img/io-264.webp    264w,
+          assets/img/io-640.webp    640w
+        "
+        sizes="80px"
         alt=""
-        width="640"
-        height="640"
+        width="176"
+        height="176"
         loading="lazy"
         decoding="async"
       />
