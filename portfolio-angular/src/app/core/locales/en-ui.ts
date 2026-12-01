@@ -1,9 +1,9 @@
 export const enUi: Readonly<Record<string, string>> = {
   'Vai al contenuto principale': 'Skip to main content',
   'Navigazione principale': 'Main navigation',
-  'Profilo professionale': 'Professional profile',
-  'Percorso professionale': 'Career and training',
-  'Progetti software': 'Software projects',
+  'Profilo Professionale': 'Professional Profile',
+  'Percorso Professionale': 'Career and Training',
+  'Progetti Software': 'Software Projects',
   Contatti: 'Contact',
   'Stato di disponibilità': 'Availability status',
   'Caricamento pagina…': 'Loading page…',

@@ -60,12 +60,12 @@
               <article class="c-card" [id]="entry.id">
                 <div class="c-card__content">
                   <div class="c-card__heading">
-                    <h3 class="c-card__title">
-                      {{ entry.title }}
+                    <div class="c-card__title-group">
+                      <h3 class="c-card__title">{{ entry.title }}</h3>
                       <app-recent-badge
                         [update]="repositoryUpdate(entry.repositories, entry.latestUpdate)"
                       />
-                    </h3>
+                    </div>
                   </div>
                   @if (entry.versionTags; as tags) {
                     <app-version-tags [tags]="tags" />
