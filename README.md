@@ -93,14 +93,15 @@ costruire comprensione e autonomia.
 
 ## Cosa dimostra questa repository
 
-| Area                     | Implementazione                                                                                                                                    |
-| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Architettura Angular** | Componenti standalone, route caricate in modo lazy e dati dei progetti centralizzati e tipizzati                                                   |
-| **Qualità del codice**   | TypeScript strict, `ChangeDetectionStrategy.OnPush`, Prettier e test Vitest                                                                        |
-| **Accessibilità**        | HTML semantico, gerarchia dei titoli, skip link, focus visibile e focus sull’intestazione dopo il cambio pagina; navigazione da tastiera           |
-| **Performance**          | Immagini WebP con `srcset`, CSS bloccante, prerendering statico con idratazione e canvas inizializzato dal browser                                 |
-| **SEO**                  | HTML e metadati specifici per route, canonical, Open Graph e Twitter Card, dati strutturati sul profilo, sitemap, robots.txt, llms.txt e 404 reali |
-| **Delivery**             | CI su GitHub Actions e deploy automatico su Vercel                                                                                                 |
+| Area                     | Implementazione                                                                                                                                                                         |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Architettura Angular** | Componenti standalone, route caricate in modo lazy e dati dei progetti centralizzati e tipizzati                                                                                        |
+| **Qualità del codice**   | TypeScript strict, `ChangeDetectionStrategy.OnPush`, Prettier e test Vitest                                                                                                             |
+| **Accessibilità**        | HTML semantico, gerarchia dei titoli, skip link, focus visibile e focus sull’intestazione dopo il cambio pagina; navigazione da tastiera                                                |
+| **Performance**          | Immagini WebP con `srcset`, CSS bloccante, prerendering statico con idratazione e canvas inizializzato dal browser                                                                      |
+| **SEO**                  | HTML e metadati specifici per route, canonical, Open Graph e Twitter Card, dati strutturati sul profilo, sitemap, robots.txt, llms.txt e 404 reali                                      |
+| **AI-ready**             | Versione Markdown di ogni pagina, `llms.txt` e `llms-full.txt` generati dall'HTML pubblicato, discovery con `<link>` e header `Link`, test di parità ([architettura](docs/AI-READY.md)) |
+| **Delivery**             | CI su GitHub Actions e deploy automatico su Vercel                                                                                                                                      |
 
 ## Scelte tecniche principali
 
@@ -112,7 +113,8 @@ costruire comprensione e autonomia.
 - I componenti statici usano `OnPush` per evitare controlli non necessari.
 - I CV italiano e inglese sono PDF testuali a pagina singola, generati con Career Ops.
 - La navigazione mantiene titoli di pagina specifici e ripristina la posizione di scroll tra le route.
-- Angular genera gli HTML canonici e la 404 durante la build. `vercel.json` serve il file di ogni pagina o risorsa pubblicata e risponde 404 con il documento dedicato agli altri percorsi. I test confrontano rotte Angular, rewrite, sitemap, `llms.txt` e HTML della build.
+- Angular genera gli HTML canonici e la 404 durante la build. `vercel.json` serve il file di ogni pagina o risorsa pubblicata e risponde 404 con il documento dedicato agli altri percorsi. I test confrontano rotte Angular, rewrite, sitemap e HTML della build.
+- Dopo la build `scripts/generate-ai-files.mjs` ricava dall'HTML prerenderizzato il Markdown di ogni pagina, `llms.txt` e `llms-full.txt`; `scripts/check-ai-files.mjs` verifica in CI che HTML, Markdown, indice e header raccontino la stessa cosa.
 
 ## Stack
 
@@ -133,7 +135,7 @@ costruire comprensione e autonomia.
 - `portfolio-angular/src/assets/data/repository-updates.json`: ultimi commit dell’allowlist, aggiornati settimanalmente o manualmente da GitHub Actions e pubblicati dal deploy Vercel.
 - `portfolio-angular/scripts/cv-career-ops.json` e `cv-career-ops.en.json`: contenuti dei due CV, impaginati con Career Ops.
 - `portfolio-angular/vercel.json`: pagine servite, 404, redirect e intestazioni dei documenti.
-- `portfolio-angular/src/assets/seo`: `sitemap.xml`, `robots.txt` e `llms.txt`, pubblicati nella radice del sito.
+- `portfolio-angular/src/assets/seo`: `sitemap.xml` e `robots.txt`, pubblicati nella radice del sito. `llms.txt` non è un sorgente: si genera nella build.
 - `.github/workflows/ci.yml`: controlli automatici di qualità, test e build.
 - La pagina Progetti include un indice per raggiungere le sezioni e un collegamento fisso per tornarvi rapidamente; gli esercizi e gli altri repository pubblici sono raggiungibili dal link GitHub in fondo alla pagina.
 - `.github/workflows/update-repository-commits.yml`: aggiornamento settimanale e manuale dei commit mostrati in Progetti.

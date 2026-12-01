@@ -42,6 +42,139 @@
   ],
   "headers": [
     {
+      "source": "/(.*)\\.md",
+      "headers": [
+        { "key": "Content-Type", "value": "text/markdown; charset=utf-8" },
+        { "key": "X-Robots-Tag", "value": "noindex" }
+      ]
+    },
+    {
+      "source": "/",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "</index.html.md>; rel=\"alternate\"; type=\"text/markdown\"; hreflang=\"it\", </llms.txt>; rel=\"describedby\""
+        }
+      ]
+    },
+    {
+      "source": "/about",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "</about.md>; rel=\"alternate\"; type=\"text/markdown\"; hreflang=\"it\", </llms.txt>; rel=\"describedby\""
+        }
+      ]
+    },
+    {
+      "source": "/experience",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "</experience.md>; rel=\"alternate\"; type=\"text/markdown\"; hreflang=\"it\", </llms.txt>; rel=\"describedby\""
+        }
+      ]
+    },
+    {
+      "source": "/projects",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "</projects.md>; rel=\"alternate\"; type=\"text/markdown\"; hreflang=\"it\", </llms.txt>; rel=\"describedby\""
+        }
+      ]
+    },
+    {
+      "source": "/intelligenza-umana",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "</intelligenza-umana.md>; rel=\"alternate\"; type=\"text/markdown\"; hreflang=\"it\", </llms.txt>; rel=\"describedby\""
+        }
+      ]
+    },
+    {
+      "source": "/gioco",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "</gioco.md>; rel=\"alternate\"; type=\"text/markdown\"; hreflang=\"it\", </llms.txt>; rel=\"describedby\""
+        }
+      ]
+    },
+    {
+      "source": "/contact",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "</contact.md>; rel=\"alternate\"; type=\"text/markdown\"; hreflang=\"it\", </llms.txt>; rel=\"describedby\""
+        }
+      ]
+    },
+    {
+      "source": "/projects/gestionale-spese",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "</projects/gestionale-spese.md>; rel=\"alternate\"; type=\"text/markdown\"; hreflang=\"it\", </llms.txt>; rel=\"describedby\""
+        }
+      ]
+    },
+    {
+      "source": "/projects/jobflow",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "</projects/jobflow.md>; rel=\"alternate\"; type=\"text/markdown\"; hreflang=\"it\", </llms.txt>; rel=\"describedby\""
+        }
+      ]
+    },
+    {
+      "source": "/projects/medtransit",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "</projects/medtransit.md>; rel=\"alternate\"; type=\"text/markdown\"; hreflang=\"it\", </llms.txt>; rel=\"describedby\""
+        }
+      ]
+    },
+    {
+      "source": "/projects/accessdesk",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "</projects/accessdesk.md>; rel=\"alternate\"; type=\"text/markdown\"; hreflang=\"it\", </llms.txt>; rel=\"describedby\""
+        }
+      ]
+    },
+    {
+      "source": "/projects/labtv",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "</projects/labtv.md>; rel=\"alternate\"; type=\"text/markdown\"; hreflang=\"it\", </llms.txt>; rel=\"describedby\""
+        }
+      ]
+    },
+    {
+      "source": "/projects/fakeflix",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "</projects/fakeflix.md>; rel=\"alternate\"; type=\"text/markdown\"; hreflang=\"it\", </llms.txt>; rel=\"describedby\""
+        }
+      ]
+    },
+    {
+      "source": "/projects/portfolio",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "</projects/portfolio.md>; rel=\"alternate\"; type=\"text/markdown\"; hreflang=\"it\", </llms.txt>; rel=\"describedby\""
+        }
+      ]
+    },
+    {
       "source": "/(.*)",
       "headers": [
         {

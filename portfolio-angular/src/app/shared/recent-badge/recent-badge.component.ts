@@ -14,7 +14,7 @@ import { recentUpdateAge } from '../recent-update';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (age(); as when) {
-      <span class="c-badge-new">
+      <span class="c-badge-new" data-agent-skip>
         <svg class="c-badge-new__icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
           <path
             fill="currentColor"

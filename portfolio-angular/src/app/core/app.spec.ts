@@ -187,6 +187,9 @@ describe('App', () => {
     expect(meta.getTag("name='twitter:image'")?.content).toBe(
       'https://fabiozagaria.com/assets/img/io-640.webp',
     );
+    const markdown = document.querySelector('link[rel="alternate"][type="text/markdown"]');
+    expect(markdown?.getAttribute('href')).toBe('/projects.md');
+    expect(markdown?.getAttribute('hreflang')).toBe('it');
   });
 
   it('shows a dedicated not-found page instead of redirecting unknown addresses home', async () => {
@@ -207,6 +210,7 @@ describe('App', () => {
     expect(document.title).toBe('Pagina non trovata | Fabio Zagaria');
     expect(meta.getTag("name='robots'")?.content).toBe('noindex');
     expect(document.querySelector('link[rel="canonical"]')).toBeNull();
+    expect(document.querySelector('link[type="text/markdown"]')).toBeNull();
     expect(meta.getTag("property='og:url'")).toBeNull();
   });
 
@@ -224,6 +228,9 @@ describe('App', () => {
       'https://fabiozagaria.com/contact',
     );
     expect(meta.getTag("property='og:url'")?.content).toBe('https://fabiozagaria.com/contact');
+    expect(
+      document.querySelector('link[rel="alternate"][type="text/markdown"]')?.getAttribute('href'),
+    ).toBe('/contact.md');
   });
 
   it('updates the displayed address on consecutive 404s and clears route metadata', async () => {

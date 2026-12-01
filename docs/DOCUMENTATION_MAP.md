@@ -9,7 +9,10 @@
 - portfolio-angular/src/app/core/app.routes.ts: routing effettivo; codice e configurazione prevalgono per fatti tecnici.
 - portfolio-angular/vercel.json: documenti prerenderizzati, 404, redirect e intestazioni. `routing-contract.spec.ts` confronta le rewrite con rotte e sitemap.
 - portfolio-angular/src/main.server.ts: configurazione usata da Angular durante la generazione statica.
-- portfolio-angular/src/assets/seo/: `sitemap.xml`, `robots.txt` e `llms.txt`. I dati JSON-LD sono in `src/app/core/portfolio-identity.json`; `seo-files.spec.ts` verifica il grafo e `llms.txt`.
+- portfolio-angular/src/assets/seo/: `sitemap.xml` e `robots.txt`. I dati JSON-LD sono in `src/app/core/portfolio-identity.json`; `seo-files.spec.ts` verifica il grafo e che la sitemap contenga ogni progetto.
+- docs/AI-READY.md: architettura per LLM e agenti, fonti di ogni rappresentazione e livello di standardizzazione (llms.txt, Markdown, WebMCP, ARD, crawler).
+- portfolio-angular/scripts/ai-files.mjs e generate-ai-files.mjs: generano dopo la build il Markdown delle pagine, `llms.txt` e `llms-full.txt` dall'HTML prerenderizzato.
+- portfolio-angular/scripts/check-ai-files.mjs: verifica la parità tra HTML, Markdown, `llms.txt`, `llms-full.txt` e header `Link` di `vercel.json`.
 - portfolio-angular/scripts/check-prerender.mjs: verifica contenuto e metadati dei documenti emessi dalla build.
 - portfolio-angular/scripts/prepare-static.mjs: dispone gli HTML nelle destinazioni interne delle rewrite Vercel.
 - portfolio-angular/src/app/core/locales/: cataloghi di traduzione dei testi e dei dati del sito.
