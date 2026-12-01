@@ -79,6 +79,16 @@ for (const document of documents) {
   assert.doesNotMatch(markdown, /!\[\]\(/, `Immagine senza testo alternativo in ${document.path}`);
   assert.doesNotMatch(
     markdown,
+    /nuova scheda/i,
+    `Avviso per i lettori di schermo in ${document.path}`,
+  );
+  assert.doesNotMatch(
+    markdown,
+    /\]\([^)\s]+\)\[/,
+    `Link attaccati senza separatore in ${document.path}`,
+  );
+  assert.doesNotMatch(
+    markdown,
     /localhost|vercel\.app\/__|\/__pages\//,
     `Indirizzo interno in ${document.path}`,
   );

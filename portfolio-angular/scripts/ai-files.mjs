@@ -84,6 +84,21 @@ const BLOCK = new Set(
   ),
 );
 
+/** Toglie i commenti di Angular (`<!---->`), che altrimenti separano elementi contigui nel DOM. */
+function removeComments(root) {
+  const walker = root.ownerDocument.createTreeWalker(root, 128 /* NodeFilter.SHOW_COMMENT */);
+  const comments = [];
+  while (walker.nextNode()) comments.push(walker.currentNode);
+  for (const comment of comments) comment.remove();
+}
+
+/** Avvisi per i lettori di schermo dentro i link, come «(apre l'immagine intera in una nuova scheda)». */
+function removeNewTabHints(root) {
+  for (const element of root.querySelectorAll('a *:not(img)')) {
+    if (/^\(?[^()]*nuova scheda\)?$/i.test(element.textContent.trim())) element.remove();
+  }
+}
+
 /** Il CSS separa gli elementi in riga che Angular scrive senza spazi; nel testo li separa un punto mediano. */
 function separateInlineSiblings(root) {
   // I componenti Angular (tag con trattino) contengono blocchi: non sono testo in riga.
@@ -131,6 +146,8 @@ export async function readDocument(directory, { path, file }) {
     for (const link of content.querySelectorAll('a[aria-label]')) {
       link.textContent = accessibleName(link);
     }
+    removeComments(content);
+    removeNewTabHints(content);
     separateInlineSiblings(content);
     const heading = content.querySelector('h1')?.textContent.trim().replace(/\s+/g, ' ') ?? '';
     const body = turndown
