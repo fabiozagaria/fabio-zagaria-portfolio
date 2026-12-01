@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, PLATFORM_ID } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { vi } from 'vitest';
 import { LoadingImageDirective } from './loading-image.directive';
@@ -47,5 +47,14 @@ describe('LoadingImageDirective', () => {
     fixture.detectChanges();
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('a').getAttribute('aria-busy')).toBe('false');
+  });
+
+  it('leaves the prerendered link visible and not busy', () => {
+    TestBed.configureTestingModule({ providers: [{ provide: PLATFORM_ID, useValue: 'server' }] });
+    const fixture = TestBed.createComponent(ImageHost);
+    fixture.detectChanges();
+    const link = fixture.nativeElement.querySelector('a') as HTMLAnchorElement;
+    expect(link.classList.contains('image-loading')).toBe(false);
+    expect(link.getAttribute('aria-busy')).toBe('false');
   });
 });

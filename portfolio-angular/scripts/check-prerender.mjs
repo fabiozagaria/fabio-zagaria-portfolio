@@ -34,6 +34,12 @@ async function checkPage(path) {
     assert.ok(heading, `Missing initial content for ${path}`);
     assert.ok(document.title, `Missing title for ${path}`);
     assert.equal(document.documentElement.lang, 'it');
+    // Uno stato di caricamento nell'HTML statico coprirebbe contenuti già pronti fino all'idratazione.
+    assert.equal(
+      document.querySelector('[aria-busy="true"], .image-loading'),
+      null,
+      `Loading state in the static HTML for ${path}`,
+    );
 
     if (rule.statusCode === 404) {
       assert.equal(heading, 'Pagina non trovata');

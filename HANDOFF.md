@@ -127,4 +127,5 @@ La pagina Intelligenza Umana e la descrizione SEO sono state allineate alla foun
 - La favicon FZ da 96×96 è già in produzione tramite la PR #116, merge `0df20d3`. Il dominio ufficiale serve il nuovo ICO.
 - Branch `fix/portfolio-review-findings`: prerendering delle 14 pagine e della 404, contratto HTTP e SEO, correzioni di accessibilità e del canvas, `llms.txt` v2.1 e pulizia di `dist`.
 - Verifiche locali: 168 test, build, controllo HTML senza JavaScript, Prettier, 8 combinazioni axe su Progetti, Chrome e 12 misure Lighthouse. Dati e compromessi in `docs/CONTEXT.md` e `docs/DECISIONS.md`.
-- La revisione autonoma di Claude Code e la decisione di merge restano successive alla PR. Il CV e la classificazione dei progetti non richiedono modifiche.
+- Verifiche aggiornate: 169 test. La revisione autonoma di Claude Code ha trovato gli screenshot dei progetti coperti dallo shimmer e con `aria-busy="true"` nell'HTML prerenderizzato. Corretto in `loading-image.directive.ts` e protetto da `npm run test:prerender`. Restano aperti tre rilievi minori: date relative dei badge calcolate in build, `/%5F%5Fpages/404.html` con status 200 su Vercel, routing di Netlify diverso da quello di Vercel.
+- La decisione di merge resta successiva alla PR. Il CV e la classificazione dei progetti non richiedono modifiche.
