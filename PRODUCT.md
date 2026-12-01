@@ -38,3 +38,5 @@ README.md, docs/CONTEXT.md, src/app/data sotto portfolio-angular, CV e attestato
 
 ## Accessibility & Inclusion
 HTML semantico con gerarchia dei titoli, navigazione da tastiera, focus visibile e focus sull’intestazione dopo il cambio di route, contrasto WCAG AA, reduced motion e leggibilità su smartphone. Metadati SEO coerenti con la lingua attiva e immagini social dotate di testo alternativo.
+
+L'HTML iniziale di ogni URL canonica contiene pagina e metadati in italiano. Il selettore della lingua aggiorna contenuti e metadati nel browser. Il profilo professionale in `/about` è la pagina identificata come `ProfilePage`.

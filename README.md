@@ -97,14 +97,14 @@ costruire comprensione e autonomia.
 
 ## Cosa dimostra questa repository
 
-| Area                     | Implementazione                                                                                                                                                      |
-| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Architettura Angular** | Componenti standalone, route caricate in modo lazy e dati dei progetti centralizzati e tipizzati                                                                     |
-| **Qualità del codice**   | TypeScript strict, `ChangeDetectionStrategy.OnPush`, Prettier e test Vitest                                                                                          |
-| **Accessibilità**        | HTML semantico, gerarchia dei titoli, skip link, focus visibile e focus sull’intestazione dopo il cambio pagina; navigazione da tastiera                             |
-| **Performance**          | Immagini WebP con `srcset`, foglio di stile bloccante senza spostamenti di layout, bundle iniziale di circa 116 kB trasferiti (1 dicembre 2026)                      |
-| **SEO**                  | Metadati localizzati per route, canonical, Open Graph e Twitter Card, Schema.org collegato (WebSite, ProfilePage, Person), sitemap, robots.txt, llms.txt e 404 reali |
-| **Delivery**             | CI su GitHub Actions e deploy automatico su Vercel                                                                                                                   |
+| Area                     | Implementazione                                                                                                                                    |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Architettura Angular** | Componenti standalone, route caricate in modo lazy e dati dei progetti centralizzati e tipizzati                                                   |
+| **Qualità del codice**   | TypeScript strict, `ChangeDetectionStrategy.OnPush`, Prettier e test Vitest                                                                        |
+| **Accessibilità**        | HTML semantico, gerarchia dei titoli, skip link, focus visibile e focus sull’intestazione dopo il cambio pagina; navigazione da tastiera           |
+| **Performance**          | Immagini WebP con `srcset`, CSS bloccante, prerendering statico con idratazione e canvas inizializzato dal browser                                 |
+| **SEO**                  | HTML e metadati specifici per route, canonical, Open Graph e Twitter Card, dati strutturati sul profilo, sitemap, robots.txt, llms.txt e 404 reali |
+| **Delivery**             | CI su GitHub Actions e deploy automatico su Vercel                                                                                                 |
 
 ## Scelte tecniche principali
 
@@ -116,7 +116,7 @@ costruire comprensione e autonomia.
 - I componenti statici usano `OnPush` per evitare controlli non necessari.
 - I CV italiano e inglese sono PDF testuali a pagina singola, generati con Career Ops.
 - La navigazione mantiene titoli di pagina specifici e ripristina la posizione di scroll tra le route.
-- `vercel.json` serve solo le pagine reali con la shell dell'app e risponde 404 a ogni altro indirizzo, con una pagina dedicata e `noindex`. Un test confronta rotte Angular, rewrite di Vercel, sitemap e `llms.txt`.
+- Angular genera gli HTML canonici e la 404 durante la build. `vercel.json` serve il file di ogni pagina o risorsa pubblicata e risponde 404 con il documento dedicato agli altri percorsi. I test confrontano rotte Angular, rewrite, sitemap, `llms.txt` e HTML della build.
 
 ## Stack
 
@@ -144,7 +144,7 @@ costruire comprensione e autonomia.
 
 ## Avvio locale
 
-Requisiti: Node.js `20.19+`, `22.12+` oppure `24+` e npm.
+Usa Node.js 22 (almeno 22.12) e npm, come in CI e su Vercel.
 
 ```bash
 git clone https://github.com/fabiozagaria/fabio-zagaria-portfolio.git
@@ -161,6 +161,7 @@ L'applicazione sarà disponibile su `http://localhost:4200`.
 npm run format:check
 npm run test:ci
 npm run build
+npm run test:prerender
 ```
 
 La stessa sequenza viene eseguita automaticamente sulle pull request e sui push verso `master`.

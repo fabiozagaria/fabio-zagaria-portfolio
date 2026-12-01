@@ -7,8 +7,10 @@
 - docs/CV-DA-RIGENERARE.md: installazione Career Ops, generazione e archivio. Payload in portfolio-angular/scripts/cv-career-ops.json e cv-career-ops.en.json, date e checksum in src/app/data/cv.data.ts.
 - docs/superpowers/: specifiche e piani storici.
 - portfolio-angular/src/app/core/app.routes.ts: routing effettivo; codice e configurazione prevalgono per fatti tecnici.
-- portfolio-angular/vercel.json: pagine servite con 200, 404 per il resto, redirect e intestazioni. Va aggiornato con le rotte; `routing-contract.spec.ts` lo confronta con rotte e sitemap.
-- portfolio-angular/src/assets/seo/: `sitemap.xml`, `robots.txt` e `llms.txt`; il JSON-LD è in `src/index.html`. `seo-files.spec.ts` controlla grafo JSON-LD e `llms.txt`.
+- portfolio-angular/vercel.json: documenti prerenderizzati, 404, redirect e intestazioni. `routing-contract.spec.ts` confronta le rewrite con rotte e sitemap.
+- portfolio-angular/src/main.server.ts: configurazione usata da Angular durante la generazione statica.
+- portfolio-angular/src/assets/seo/: `sitemap.xml`, `robots.txt` e `llms.txt`. I dati JSON-LD sono in `src/app/core/portfolio-identity.json`; `seo-files.spec.ts` verifica il grafo e `llms.txt`.
+- portfolio-angular/scripts/check-prerender.mjs: verifica contenuto e metadati dei documenti emessi dalla build.
 - portfolio-angular/src/app/core/locales/: cataloghi di traduzione dei testi e dei dati del sito.
 - docs/ASSET-SOURCES.md: provenienza di loghi e bandiere e varianti ridotte del ritratto.
 - portfolio-angular/scripts/repository-updates.mjs, portfolio-angular/src/assets/data/repository-updates.json e .github/workflows/update-repository-commits.yml: aggiornamento automatico dei commit mostrati in Progetti.
