@@ -496,7 +496,7 @@ export const PROJECTS = [
       ],
       note: 'Schema ricavato dal codice. Registrazione e login verificati sullo stack Docker. I controlli sugli endpoint protetti restano da completare.',
     },
-    status: 'In sviluppo',
+    status: 'Concluso',
     statusDetail: {
       summary:
         'Login JWT, filtro e autorizzazioni sono presenti nel codice. PostgreSQL è l’unico database, con schema gestito da migrazioni Flyway e avvio con Docker Compose (PostgreSQL 18 e API). Secondo il README, sullo stack Docker sono verificati build, migrazione V1, avvio, registrazione e login.',
