@@ -44,7 +44,8 @@
       "name": "Expense Tracker",
       "url": "https://gestionale-spese.vercel.app/",
       "tech": "Angular, Spring Boot, PostgreSQL",
-      "description": "Full-stack income and expense tracker with JWT refresh-token rotation, rate limiting, Flyway, Testcontainers, and GitHub Actions CI."
+      "description": "Full-stack income and expense tracker with JWT refresh-token rotation, rate limiting, Flyway, Testcontainers, and GitHub Actions CI.",
+      "badge": "Completed"
     },
     {
       "name": "JobFlow",
@@ -56,9 +57,9 @@
     {
       "name": "AccessDesk",
       "url": "https://github.com/fabiozagaria/accessdesk-api",
-      "badge": "Completed study project",
+      "badge": "Completed",
       "tech": "Java 21, Spring Boot, PostgreSQL",
-      "description": "REST API with JWT, Spring Security and optimistic locking. H2 API tests: isolation, permissions, repeated decisions."
+      "description": "Study project. REST API with JWT, Spring Security and optimistic locking. H2 API tests: isolation, permissions, repeated decisions."
     },
     {
       "name": "MedTransit",
@@ -117,5 +118,6 @@
       "category": "Languages",
       "items": "Italian (native); English (B2 comprehension, B1 production and interaction)"
     }
-  ]
+  ],
+  "consent": "Last updated: 3 December 2026"
 }
