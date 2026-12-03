@@ -266,6 +266,26 @@
 .c-motivation {
   padding-block: clamp(3.5rem, 7vw, 6rem) clamp(1rem, 3vw, 2rem);
 }
+.c-motivation__intro {
+  max-width: 50rem;
+  margin: 0 auto 2.5rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: var(--calm-surface);
+  border: 1px solid var(--calm-line);
+  border-radius: var(--calm-radius-lg);
+}
+.c-motivation__intro h2 {
+  margin: 0 0 0.5rem;
+  font-size: var(--fs-600);
+}
+.c-motivation__intro p {
+  margin: 0;
+  color: var(--calm-body);
+}
+.c-motivation__action {
+  max-width: 50rem;
+  margin: 2rem auto 0;
+}
 .c-motivation__figure {
   max-width: 50rem;
   margin: 0 auto;

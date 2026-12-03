@@ -79,12 +79,36 @@
   </div>
 </section>
 
-<section class="c-motivation" aria-labelledby="motivation-title">
+<section class="c-showcase" aria-labelledby="showcase-title">
   <div class="o-container">
+    <div class="c-showcase__header">
+      <h2 id="showcase-title">{{ 'Il progetto in primo piano' | translate }}</h2>
+      <p
+        [innerHTML]="
+          'Un progetto {b}full stack dal browser al database{/b}, con demo online e codice. Scelte tecniche, esempi e storico sono nella pagina del progetto.'
+            | translate
+            | rich
+        "
+      ></p>
+    </div>
+    <app-project-card [project]="mainProject" />
+  </div>
+</section>
+
+<section class="c-motivation" aria-labelledby="iu-intro-title">
+  <div class="o-container">
+    <div class="c-motivation__intro">
+      <h2 id="iu-intro-title">Intelligenza Umana</h2>
+      <p>
+        {{
+          'L’organizzazione open source che ho fondato per costruire progetti insieme.' | translate
+        }}
+      </p>
+    </div>
     <figure class="c-motivation__figure">
-      <h2 id="motivation-title" class="c-motivation__title">
+      <h3 id="motivation-title" class="c-motivation__title">
         {{ 'Why Intelligenza Umana exists' | translate }}
-      </h2>
+      </h3>
       <blockquote class="c-motivation__quote">
         <p>
           {{
@@ -136,22 +160,11 @@
         >
       </figcaption>
     </figure>
-  </div>
-</section>
-
-<section class="c-showcase" aria-labelledby="showcase-title">
-  <div class="o-container">
-    <div class="c-showcase__header">
-      <h2 id="showcase-title">{{ 'Il progetto in primo piano' | translate }}</h2>
-      <p
-        [innerHTML]="
-          'Un progetto {b}full stack dal browser al database{/b}, con demo online e codice. Scelte tecniche, esempi e storico sono nella pagina del progetto.'
-            | translate
-            | rich
-        "
-      ></p>
+    <div class="c-motivation__action">
+      <a routerLink="/intelligenza-umana" class="c-btn c-btn--primary">{{
+        'Scopri Intelligenza Umana' | translate
+      }}</a>
     </div>
-    <app-project-card [project]="mainProject" />
   </div>
 </section>
 

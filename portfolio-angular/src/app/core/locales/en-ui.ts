@@ -1,4 +1,7 @@
 export const enUi: Readonly<Record<string, string>> = {
+  'L’organizzazione open source che ho fondato per costruire progetti insieme.':
+    'The open-source organization I founded to build projects together.',
+  'Scopri Intelligenza Umana': 'Discover Intelligenza Umana',
   'Vai al contenuto principale': 'Skip to main content',
   'Navigazione principale': 'Main navigation',
   'Profilo Professionale': 'Professional Profile',
