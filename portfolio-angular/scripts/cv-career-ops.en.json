@@ -56,9 +56,9 @@
     {
       "name": "AccessDesk",
       "url": "https://github.com/fabiozagaria/accessdesk-api",
-      "badge": "Independent, in development",
+      "badge": "Completed study project",
       "tech": "Java 21, Spring Boot, PostgreSQL",
-      "description": "REST API for access requests with employee and manager roles, JWT, Spring Security, JPA/Hibernate, Flyway, and optimistic locking."
+      "description": "REST API with JWT, Spring Security and optimistic locking. H2 API tests: isolation, permissions, repeated decisions."
     },
     {
       "name": "MedTransit",
