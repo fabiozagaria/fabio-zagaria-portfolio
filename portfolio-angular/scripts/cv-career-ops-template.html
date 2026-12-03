@@ -317,6 +317,12 @@
     margin-left: 6px;
   }
 
+  .project-title a[href="https://gestionale-spese.vercel.app/"] + .project-badge,
+  .project-title a[href="https://github.com/fabiozagaria/accessdesk-api"] + .project-badge {
+    color: #255e40;
+    background: #e2f2e8;
+  }
+
   .project-desc {
     font-size: 10.5px;
     color: #444;
@@ -450,21 +456,17 @@
     color: #444;
   }
 
-  /* === GDPR / RODO CONSENT (footer) === */
-  /* Opt-in footer slot filled from payload.consent. Empty by default — the
-     :empty rule hides the div (and its border-top) when no consent text is
-     set, so existing CVs render byte-identical to a pre-consent layout.
-     Mirrors the {{PHOTO}} opt-in slot pattern (#264). */
-  .cv-consent {
-    margin-top: 14px;
-    padding-top: 8px;
-    border-top: 1px solid #ddd;
+  /* Revision date supplied through the optional footer field. */
+  .cv-update {
+    position: fixed;
+    bottom: 0;
+    right: 0;
     font-size: 8.5px;
     line-height: 1.4;
-    color: #777;
-    text-align: left;
+    color: #555;
+    text-align: right;
   }
-  .cv-consent:empty { display: none; }
+  .cv-update:empty { display: none; }
 
   /* === SKILLS === */
   .skills-grid {
@@ -813,8 +815,8 @@
 
   <!-- END -->
 
-  <!-- GDPR / RODO consent -->
-  <div class="cv-consent">{{CONSENT}}</div>
+  <!-- Revision date -->
+  <div class="cv-update">{{CONSENT}}</div>
 
 </div>
 </body>
