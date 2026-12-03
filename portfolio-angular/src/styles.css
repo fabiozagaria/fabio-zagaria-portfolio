@@ -648,6 +648,9 @@ app-project-card > .c-card {
   color: var(--clr-cyber-green);
   font-size: var(--fs-300);
 }
+.c-card__status[data-status='Concluso'] {
+  color: var(--calm-good);
+}
 .c-card__status[data-status='In sviluppo'],
 .c-card__status[data-status='In progettazione'] {
   color: var(--clr-accent-yellow);
