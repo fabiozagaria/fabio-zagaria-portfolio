@@ -57,15 +57,15 @@
   },
   {
     "repository": "accessdesk-api",
-    "datetime": "2026-11-30T09:03:10Z",
-    "dateLabel": "30 novembre 2026",
+    "datetime": "2026-12-02T11:04:08Z",
+    "dateLabel": "2 dicembre 2026",
     "items": [
       {
         "kind": "Backend",
-        "hash": "89a8407",
-        "message": "docs: add .env.example for Docker setup (#11)",
-        "dateLabel": "30 novembre 2026",
-        "url": "https://github.com/fabiozagaria/accessdesk-api/commit/89a8407c5714e9427a7dedad407e8b082545ce73"
+        "hash": "529a1a2",
+        "message": "Merge pull request #12 from fabiozagaria/docs/readme-env-example",
+        "dateLabel": "2 dicembre 2026",
+        "url": "https://github.com/fabiozagaria/accessdesk-api/commit/529a1a2c62b0a1431d646c6794e384100625034f"
       }
     ]
   },
