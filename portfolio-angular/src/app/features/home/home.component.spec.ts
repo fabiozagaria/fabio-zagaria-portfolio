@@ -142,7 +142,9 @@ describe('HomeComponent', () => {
     const sections = Array.from(element.querySelectorAll(':scope > section'));
 
     expect(sections.slice(0, 3).map((section) => section.classList[0])).toEqual([
-      'c-hero', 'c-showcase', 'c-motivation',
+      'c-hero',
+      'c-showcase',
+      'c-motivation',
     ]);
     expect(element.querySelector('.c-motivation__intro')?.textContent).toContain(
       'L’organizzazione open source che ho fondato per costruire progetti insieme.',
