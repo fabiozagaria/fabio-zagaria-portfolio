@@ -1,4 +1,29 @@
 export const enUi: Readonly<Record<string, string>> = {
+  'Ricerca e collaborazione open source': 'Open-source research and collaboration',
+  'Che cos’è': 'What it is',
+  'Ho fondato Intelligenza Umana per costruire software insieme. È un laboratorio indipendente di ricerca e ingegneria open source.':
+    'I founded Intelligenza Umana to build software together. It is an independent lab for open-source research and engineering.',
+  'Perché esiste': 'Why it exists',
+  'L’AI può dare una mano. A noi restano le domande, le scelte e la responsabilità di quello che costruiamo.':
+    'AI can lend a hand. The questions, choices and responsibility for what we build remain ours.',
+  'Come lavoriamo': 'How we work',
+  'Partiamo da problemi reali. Studiamo le alternative, rendiamo visibili i limiti e verifichiamo il codice con test riproducibili e revisione umana.':
+    'We start with real problems. We study alternatives, make limitations visible, and verify code through reproducible tests and human review.',
+  'Cosa ci interessa': 'What interests us',
+  'Ci interessano la sicurezza, l’affidabilità del software e degli agenti AI, e le informazioni che possiamo ricondurre a fonti verificabili.':
+    'We care about security, reliable software and AI agents, and information traceable to verifiable sources.',
+  'A che punto siamo': 'Where we are',
+  'Tre direzioni di punta sono in esplorazione iniziale. Per ora sono progetti di ricerca e documentazione, senza prodotti distribuiti.':
+    'Three leading directions are in early exploration. For now, they are research and documentation projects with no products released.',
+  'Studia come aiutare i piccoli team a leggere i rischi legati a vulnerabilità e dipendenze.':
+    'Explores how to help small teams understand risks from vulnerabilities and dependencies.',
+  'Esplora verifiche ripetibili del comportamento degli agenti AI e delle prove a supporto.':
+    'Explores repeatable verification of AI agent behavior and supporting evidence.',
+  'Esplora informazioni con fonti verificabili e revisione editoriale umana, partendo da scienza e tecnologia.':
+    'Explores information with verifiable sources and human editorial review, starting with science and technology.',
+  'Su Discord possiamo seguire l’iniziativa e confrontarci con altre persone.':
+    'On Discord, we can follow the initiative and exchange ideas with others.',
+  'Perché ha una pagina sua': 'Why it has its own page',
   'Dai progetti personali al lavoro condiviso': 'From personal projects to building together',
   'L’organizzazione open source che ho fondato per costruire progetti insieme.':
     'The open-source organization I founded to build projects together.',
