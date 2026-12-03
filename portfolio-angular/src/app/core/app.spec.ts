@@ -189,7 +189,7 @@ describe('App', () => {
     );
     const markdown = document.querySelector('link[rel="alternate"][type="text/markdown"]');
     expect(markdown?.getAttribute('href')).toBe('/projects.md');
-    expect(markdown?.getAttribute('hreflang')).toBe('it');
+    expect(markdown?.getAttribute('hreflang')).toBeNull();
   });
 
   it('shows a dedicated not-found page instead of redirecting unknown addresses home', async () => {

@@ -141,7 +141,7 @@ export class PortfolioSeoStrategy extends TitleStrategy {
       link = this.document.createElement('link');
       link.rel = 'alternate';
       link.type = 'text/markdown';
-      link.hreflang = 'it';
+      link.removeAttribute('hreflang');
       this.document.head.appendChild(link);
     }
     link.href = markdownPath(path);
