@@ -53,7 +53,7 @@
       "headers": [
         {
           "key": "Link",
-          "value": "</index.html.md>; rel=\"alternate\"; type=\"text/markdown\"; hreflang=\"it\", </llms.txt>; rel=\"describedby\""
+          "value": "</index.html.md>; rel=\"alternate\"; type=\"text/markdown\", </llms.txt>; rel=\"describedby\""
         }
       ]
     },
@@ -62,7 +62,7 @@
       "headers": [
         {
           "key": "Link",
-          "value": "</about.md>; rel=\"alternate\"; type=\"text/markdown\"; hreflang=\"it\", </llms.txt>; rel=\"describedby\""
+          "value": "</about.md>; rel=\"alternate\"; type=\"text/markdown\", </llms.txt>; rel=\"describedby\""
         }
       ]
     },
@@ -71,7 +71,7 @@
       "headers": [
         {
           "key": "Link",
-          "value": "</experience.md>; rel=\"alternate\"; type=\"text/markdown\"; hreflang=\"it\", </llms.txt>; rel=\"describedby\""
+          "value": "</experience.md>; rel=\"alternate\"; type=\"text/markdown\", </llms.txt>; rel=\"describedby\""
         }
       ]
     },
@@ -80,7 +80,7 @@
       "headers": [
         {
           "key": "Link",
-          "value": "</projects.md>; rel=\"alternate\"; type=\"text/markdown\"; hreflang=\"it\", </llms.txt>; rel=\"describedby\""
+          "value": "</projects.md>; rel=\"alternate\"; type=\"text/markdown\", </llms.txt>; rel=\"describedby\""
         }
       ]
     },
@@ -89,7 +89,7 @@
       "headers": [
         {
           "key": "Link",
-          "value": "</intelligenza-umana.md>; rel=\"alternate\"; type=\"text/markdown\"; hreflang=\"it\", </llms.txt>; rel=\"describedby\""
+          "value": "</intelligenza-umana.md>; rel=\"alternate\"; type=\"text/markdown\", </llms.txt>; rel=\"describedby\""
         }
       ]
     },
@@ -98,7 +98,7 @@
       "headers": [
         {
           "key": "Link",
-          "value": "</gioco.md>; rel=\"alternate\"; type=\"text/markdown\"; hreflang=\"it\", </llms.txt>; rel=\"describedby\""
+          "value": "</gioco.md>; rel=\"alternate\"; type=\"text/markdown\", </llms.txt>; rel=\"describedby\""
         }
       ]
     },
@@ -107,7 +107,7 @@
       "headers": [
         {
           "key": "Link",
-          "value": "</contact.md>; rel=\"alternate\"; type=\"text/markdown\"; hreflang=\"it\", </llms.txt>; rel=\"describedby\""
+          "value": "</contact.md>; rel=\"alternate\"; type=\"text/markdown\", </llms.txt>; rel=\"describedby\""
         }
       ]
     },
@@ -116,7 +116,7 @@
       "headers": [
         {
           "key": "Link",
-          "value": "</projects/gestionale-spese.md>; rel=\"alternate\"; type=\"text/markdown\"; hreflang=\"it\", </llms.txt>; rel=\"describedby\""
+          "value": "</projects/gestionale-spese.md>; rel=\"alternate\"; type=\"text/markdown\", </llms.txt>; rel=\"describedby\""
         }
       ]
     },
@@ -125,7 +125,7 @@
       "headers": [
         {
           "key": "Link",
-          "value": "</projects/jobflow.md>; rel=\"alternate\"; type=\"text/markdown\"; hreflang=\"it\", </llms.txt>; rel=\"describedby\""
+          "value": "</projects/jobflow.md>; rel=\"alternate\"; type=\"text/markdown\", </llms.txt>; rel=\"describedby\""
         }
       ]
     },
@@ -134,7 +134,7 @@
       "headers": [
         {
           "key": "Link",
-          "value": "</projects/medtransit.md>; rel=\"alternate\"; type=\"text/markdown\"; hreflang=\"it\", </llms.txt>; rel=\"describedby\""
+          "value": "</projects/medtransit.md>; rel=\"alternate\"; type=\"text/markdown\", </llms.txt>; rel=\"describedby\""
         }
       ]
     },
@@ -143,7 +143,7 @@
       "headers": [
         {
           "key": "Link",
-          "value": "</projects/accessdesk.md>; rel=\"alternate\"; type=\"text/markdown\"; hreflang=\"it\", </llms.txt>; rel=\"describedby\""
+          "value": "</projects/accessdesk.md>; rel=\"alternate\"; type=\"text/markdown\", </llms.txt>; rel=\"describedby\""
         }
       ]
     },
@@ -152,7 +152,7 @@
       "headers": [
         {
           "key": "Link",
-          "value": "</projects/labtv.md>; rel=\"alternate\"; type=\"text/markdown\"; hreflang=\"it\", </llms.txt>; rel=\"describedby\""
+          "value": "</projects/labtv.md>; rel=\"alternate\"; type=\"text/markdown\", </llms.txt>; rel=\"describedby\""
         }
       ]
     },
@@ -161,7 +161,7 @@
       "headers": [
         {
           "key": "Link",
-          "value": "</projects/fakeflix.md>; rel=\"alternate\"; type=\"text/markdown\"; hreflang=\"it\", </llms.txt>; rel=\"describedby\""
+          "value": "</projects/fakeflix.md>; rel=\"alternate\"; type=\"text/markdown\", </llms.txt>; rel=\"describedby\""
         }
       ]
     },
@@ -170,7 +170,7 @@
       "headers": [
         {
           "key": "Link",
-          "value": "</projects/portfolio.md>; rel=\"alternate\"; type=\"text/markdown\"; hreflang=\"it\", </llms.txt>; rel=\"describedby\""
+          "value": "</projects/portfolio.md>; rel=\"alternate\"; type=\"text/markdown\", </llms.txt>; rel=\"describedby\""
         }
       ]
     },
