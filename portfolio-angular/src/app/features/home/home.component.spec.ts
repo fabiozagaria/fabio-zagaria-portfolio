@@ -135,6 +135,23 @@ describe('HomeComponent', () => {
     expect(element.querySelector('.c-explore')?.textContent).not.toContain('AccessDesk');
   });
 
+  it('introduces Intelligenza Umana after the featured project and links to its page', () => {
+    const fixture = TestBed.createComponent(HomeComponent);
+    fixture.detectChanges();
+    const element = fixture.nativeElement as HTMLElement;
+    const sections = Array.from(element.querySelectorAll(':scope > section'));
+
+    expect(sections.slice(0, 3).map((section) => section.classList[0])).toEqual([
+      'c-hero', 'c-showcase', 'c-motivation',
+    ]);
+    expect(element.querySelector('.c-motivation__intro')?.textContent).toContain(
+      'L’organizzazione open source che ho fondato per costruire progetti insieme.',
+    );
+    expect(element.querySelector('.c-motivation__action a')?.getAttribute('href')).toBe(
+      '/intelligenza-umana',
+    );
+  });
+
   it('keeps the home focused on role, projects and contact actions', () => {
     const fixture = TestBed.createComponent(HomeComponent);
     fixture.detectChanges();
