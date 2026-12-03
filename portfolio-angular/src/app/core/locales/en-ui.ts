@@ -1,4 +1,5 @@
 export const enUi: Readonly<Record<string, string>> = {
+  'Dai progetti personali al lavoro condiviso': 'From personal projects to building together',
   'L’organizzazione open source che ho fondato per costruire progetti insieme.':
     'The open-source organization I founded to build projects together.',
   'Scopri Intelligenza Umana': 'Discover Intelligenza Umana',
