@@ -16,70 +16,92 @@
     </figure>
 
     <div class="c-iu__text">
-      <p class="c-iu__status">
-        {{ 'Foundation pubblica · Organizzazione GitHub attiva' | translate }}
-      </p>
+      <p class="c-iu__status">{{ 'Ricerca e collaborazione open source' | translate }}</p>
 
       <div class="c-iu__grid">
         <div class="c-iu__block">
-          <h2>{{ 'Che Cos’è' | translate }}</h2>
-          <p
-            [innerHTML]="
-              'Intelligenza Umana è un {b}laboratorio tecnologico indipendente{/b} che unisce ingegneria del software, ricerca applicata e collaborazione. L\'iniziativa è orientata all\'open source ed è attualmente gestita da me.'
+          <h2>{{ 'Che cos’è' | translate }}</h2>
+          <p>
+            {{
+              'Ho fondato Intelligenza Umana per costruire software insieme. È un laboratorio indipendente di ricerca e ingegneria open source.'
                 | translate
-                | rich
-            "
-          ></p>
+            }}
+          </p>
         </div>
-
         <div class="c-iu__block">
-          <h2>{{ 'A Cosa Serve' | translate }}</h2>
-          <p
-            [innerHTML]="
-              'A risolvere problemi concreti con {b}software utile, sicuro, affidabile, comprensibile e verificabile{/b}: librerie, strumenti per sviluppatori, plugin e altri progetti indipendenti.'
+          <h2>{{ 'Perché esiste' | translate }}</h2>
+          <p>
+            {{
+              'L’AI può dare una mano. A noi restano le domande, le scelte e la responsabilità di quello che costruiamo.'
                 | translate
-                | rich
-            "
-          ></p>
+            }}
+          </p>
         </div>
-
         <div class="c-iu__block">
-          <h2>{{ 'Perché Esiste' | translate }}</h2>
-          <p
-            [innerHTML]="
-              '{i}Credo che l\'intelligenza artificiale possa amplificare le capacità umane{/i}. Comprensione, ragionamento e responsabilità restano alle persone che progettano e verificano il software.'
+          <h2>{{ 'Come lavoriamo' | translate }}</h2>
+          <p>
+            {{
+              'Partiamo da problemi reali. Studiamo le alternative, rendiamo visibili i limiti e verifichiamo il codice con test riproducibili e revisione umana.'
                 | translate
-                | rich
-            "
-          ></p>
+            }}
+          </p>
         </div>
-
         <div class="c-iu__block">
-          <h2>{{ 'Come Funziona' | translate }}</h2>
-          <p
-            [innerHTML]="
-              'Si parte da un {b}problema reale{/b}, si studiano alternative e si motivano le scelte. Il codice, anche quando è assistito dall\'IA, richiede comprensione e {b}revisione umana{/b}; controlli riproducibili e trasparenza sui limiti affiancano il giudizio delle persone.'
+          <h2>{{ 'Cosa ci interessa' | translate }}</h2>
+          <p>
+            {{
+              'Ci interessano la sicurezza, l’affidabilità del software e degli agenti AI, e le informazioni che possiamo ricondurre a fonti verificabili.'
                 | translate
-                | rich
-            "
-          ></p>
-          <p
-            [innerHTML]="
-              '{b}Gli ambiti prioritari{/b} comprendono backend, sicurezza, integrità dei dati, algoritmi, sistemi distribuiti e affidabilità dell\'IA.'
-                | translate
-                | rich
-            "
-          ></p>
+            }}
+          </p>
         </div>
       </div>
 
-      <h2 class="c-iu__section">{{ 'A Che Punto È' | translate }}</h2>
+      <h2 class="c-iu__section">{{ 'A che punto siamo' | translate }}</h2>
       <p>
         {{
-          'La foundation documentale e i quattro strumenti sono pubblici nell’organizzazione GitHub Intelligenza Umana; le repository sono state trasferite dall’account personale il 26 novembre 2026. Per consultare i progetti e le relative informazioni aggiornate, visita il sito ufficiale di Intelligenza Umana. La foundation è distribuita con licenza MIT. L’organizzazione ha un profilo pubblico e modelli condivisi per issue e pull request. La foundation è mantenuta dal fondatore e accoglie contributi; la scelta del progetto principale è ancora aperta.'
+          'Tre direzioni di punta sono in esplorazione iniziale. Per ora sono progetti di ricerca e documentazione, senza prodotti distribuiti.'
             | translate
         }}
       </p>
+      <ul class="c-iu__list">
+        <li>
+          <a
+            href="https://github.com/Intelligenza-Umana/iu-aegis"
+            target="_blank"
+            rel="noopener noreferrer"
+            >IU AEGIS</a
+          >
+          <span>{{
+            'Studia come aiutare i piccoli team a leggere i rischi legati a vulnerabilità e dipendenze.'
+              | translate
+          }}</span>
+        </li>
+        <li>
+          <a
+            href="https://github.com/Intelligenza-Umana/iu-agent-assurance"
+            target="_blank"
+            rel="noopener noreferrer"
+            >IU Agent Assurance</a
+          >
+          <span>{{
+            'Esplora verifiche ripetibili del comportamento degli agenti AI e delle prove a supporto.'
+              | translate
+          }}</span>
+        </li>
+        <li>
+          <a
+            href="https://github.com/Intelligenza-Umana/iu-signal"
+            target="_blank"
+            rel="noopener noreferrer"
+            >IU SIGNAL</a
+          >
+          <span>{{
+            'Esplora informazioni con fonti verificabili e revisione editoriale umana, partendo da scienza e tecnologia.'
+              | translate
+          }}</span>
+        </li>
+      </ul>
       <p class="c-iu__site">
         <a href="https://github.com/Intelligenza-Umana" target="_blank" rel="noopener noreferrer">{{
           'Profilo GitHub dell’organizzazione' | translate
@@ -109,7 +131,7 @@
           <h2>{{ 'Community Discord' | translate }}</h2>
           <p>
             {{
-              'Il server di Intelligenza Umana è lo spazio per seguire l’iniziativa e confrontarsi con le altre persone. Il riquadro mostra i canali pubblici e chi è online.'
+              'Su Discord possiamo seguire l’iniziativa e confrontarci con altre persone.'
                 | translate
             }}
           </p>
@@ -134,7 +156,7 @@
         >
       </p>
 
-      <h2 class="c-iu__section">{{ 'Perché Ha una Pagina Sua' | translate }}</h2>
+      <h2 class="c-iu__section">{{ 'Perché ha una pagina sua' | translate }}</h2>
       <p>
         {{
           "Il portfolio presenta il mio percorso professionale. Intelligenza Umana ha una missione e un'identità proprie, aperte nel tempo alla collaborazione con altre persone."

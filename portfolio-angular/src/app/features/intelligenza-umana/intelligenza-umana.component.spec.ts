@@ -21,7 +21,7 @@ describe('IntelligenzaUmanaComponent', () => {
     }).compileComponents();
   });
 
-  it('presents current foundation and organization details without duplicating its project catalog', () => {
+  it('presents the foundation and its early project directions', () => {
     const fixture = TestBed.createComponent(IntelligenzaUmanaComponent);
     fixture.detectChanges();
     const element = fixture.nativeElement as HTMLElement;
@@ -29,37 +29,29 @@ describe('IntelligenzaUmanaComponent', () => {
 
     expect(element.querySelector('h1')?.textContent).toContain('Intelligenza Umana');
     expect(logo?.getAttribute('alt')).toContain('Intelligenza Umana');
-    expect(element.textContent).toContain('laboratorio tecnologico indipendente');
-    expect(element.querySelector('.c-iu__status')?.textContent).toContain(
-      'Organizzazione GitHub attiva',
-    );
-    expect(element.textContent).not.toContain('Lancio editoriale');
-    expect(element.textContent).toContain('modelli condivisi per issue e pull request');
-    expect(element.textContent).toContain('sono state trasferite dall’account personale');
-    expect(element.querySelector('.c-iu__list')).toBeNull();
-    for (const projectName of [
-      'Learning Ledger',
-      'Spring Security Advisor',
-      'Project Lifecycle Skill',
-      'Model Router',
-    ]) {
-      expect(element.textContent).not.toContain(projectName);
-    }
+    expect(element.textContent).toContain('laboratorio indipendente');
+    expect(element.textContent).toContain('in esplorazione iniziale');
+    expect(element.textContent).toContain('senza prodotti distribuiti');
+    expect(element.querySelectorAll('.c-iu__list li')).toHaveLength(3);
+    expect(element.textContent).not.toContain('sono state trasferite dall’account personale');
     expect(
       Array.from(element.querySelectorAll('h2'), (title) => title.textContent?.trim()),
     ).toEqual([
-      'Che Cos’è',
-      'A Cosa Serve',
-      'Perché Esiste',
-      'Come Funziona',
-      'A Che Punto È',
+      'Che cos’è',
+      'Perché esiste',
+      'Come lavoriamo',
+      'Cosa ci interessa',
+      'A che punto siamo',
       'Community Discord',
-      'Perché Ha una Pagina Sua',
+      'Perché ha una pagina sua',
     ]);
     const externalLinks = Array.from(
       element.querySelectorAll<HTMLAnchorElement>('a[href^="https://"]'),
     );
     expect(externalLinks.map((link) => link.getAttribute('href'))).toEqual([
+      'https://github.com/Intelligenza-Umana/iu-aegis',
+      'https://github.com/Intelligenza-Umana/iu-agent-assurance',
+      'https://github.com/Intelligenza-Umana/iu-signal',
       'https://github.com/Intelligenza-Umana',
       'https://github.com/Intelligenza-Umana/.github/blob/main/profile/README.md',
       'https://github.com/Intelligenza-Umana/intelligenza-umana',
