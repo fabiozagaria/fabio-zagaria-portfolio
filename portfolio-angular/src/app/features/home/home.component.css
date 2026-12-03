@@ -264,7 +264,21 @@
 
 /* Motivazione: testo intero in inglese, tipo leggero e grande, tra virgolette. */
 .c-motivation {
-  padding-block: clamp(3.5rem, 7vw, 6rem) clamp(1rem, 3vw, 2rem);
+  padding-block: 0 clamp(1rem, 3vw, 2rem);
+}
+.c-motivation__transition {
+  max-width: 50rem;
+  margin: 0 auto 1.25rem;
+}
+.c-motivation__transition p {
+  margin: 0 0 0.35rem;
+  color: var(--calm-accent-strong);
+  font-size: var(--fs-300);
+  font-weight: 700;
+}
+.c-motivation__transition h2 {
+  margin: 0;
+  font-size: var(--fs-600);
 }
 .c-motivation__intro {
   max-width: 50rem;
@@ -274,7 +288,7 @@
   border: 1px solid var(--calm-line);
   border-radius: var(--calm-radius-lg);
 }
-.c-motivation__intro h2 {
+.c-motivation__intro h3 {
   margin: 0 0 0.5rem;
   font-size: var(--fs-600);
 }
