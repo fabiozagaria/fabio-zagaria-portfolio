@@ -57,15 +57,15 @@
   },
   {
     "repository": "accessdesk-api",
-    "datetime": "2026-12-02T11:04:08Z",
-    "dateLabel": "2 dicembre 2026",
+    "datetime": "2026-12-03T14:55:06Z",
+    "dateLabel": "3 dicembre 2026",
     "items": [
       {
         "kind": "Backend",
-        "hash": "529a1a2",
-        "message": "Merge pull request #12 from fabiozagaria/docs/readme-env-example",
-        "dateLabel": "2 dicembre 2026",
-        "url": "https://github.com/fabiozagaria/accessdesk-api/commit/529a1a2c62b0a1431d646c6794e384100625034f"
+        "hash": "b90c9c0",
+        "message": "Merge pull request #15 from fabiozagaria/docs/consegna-finale-v010",
+        "dateLabel": "3 dicembre 2026",
+        "url": "https://github.com/fabiozagaria/accessdesk-api/commit/b90c9c0cf98fc312836fd7a4836a23cae101aa7a"
       }
     ]
   },
