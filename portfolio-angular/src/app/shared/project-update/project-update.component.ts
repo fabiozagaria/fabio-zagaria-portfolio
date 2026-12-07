@@ -54,6 +54,26 @@ import type { PortfolioLatestUpdate } from '../../data/projects.data';
               >
                 Commit <code>{{ item.hash }}</code>
               </a>
+              @if (item.release; as release) {
+                <a
+                  class="c-update-item__commit"
+                  [href]="release.url"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {{ 'Ultima release' | translate }} <code>{{ release.name }}</code>
+                </a>
+              }
+              @if (item.versionTag; as tag) {
+                <a
+                  class="c-update-item__commit"
+                  [href]="tag.url"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {{ 'Tag di versione' | translate }} <code>{{ tag.name }}</code>
+                </a>
+              }
             </li>
           }
         </ol>

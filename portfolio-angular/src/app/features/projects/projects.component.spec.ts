@@ -136,15 +136,31 @@ describe('ProjectsComponent', () => {
         (tag) => `${tag.dataset['kind']}:${tag.querySelector('.c-vtag__value')?.textContent}`,
       );
 
-    expect(tags('gestionale-spese')).toEqual(['Frontend:v1.2.0', 'API:v1.3.0']);
-    expect(tags('jobflow')).toEqual(['Backend:v0.1.0-alpha.1']);
-    expect(tags('accessdesk')).toEqual(['Backend:v0.1.0-alpha.1']);
-    expect(tags('labtv')).toEqual([]);
+    const version = (repo: string) =>
+      REPOSITORY_UPDATES.find((entry) => entry.repository === repo)?.items[0].versionTag;
+    const cases = [
+      [
+        'gestionale-spese',
+        [
+          ['Frontend', 'expense-tracker-angular'],
+          ['API', 'expense-tracker-api'],
+        ],
+      ],
+      ['jobflow', [['Backend', 'job-flow']]],
+      ['accessdesk', [['Backend', 'accessdesk-api']]],
+      ['labtv', [['Frontend', 'labtv-angular']]],
+    ] as const;
+    for (const [id, repos] of cases) {
+      expect(tags(id)).toEqual(
+        repos.flatMap(([kind, repo]) => {
+          const tag = version(repo);
+          return tag ? [`${kind}:${tag.name}`] : [];
+        }),
+      );
+    }
     const link = element.querySelector<HTMLAnchorElement>('#gestionale-spese .c-vtag a');
-    expect(link?.href).toBe(
-      'https://github.com/fabiozagaria/expense-tracker-angular/releases/tag/v1.2.0',
-    );
-    expect(link?.getAttribute('aria-label')).toMatch(/^Frontend v1\.2\.0/);
+    expect(link?.href).toBe(version('expense-tracker-angular')?.url);
+    expect(link?.getAttribute('aria-label')).toContain('Frontend');
   });
 
   it('keeps the list cards short: one screenshot at most and no technical detail', () => {

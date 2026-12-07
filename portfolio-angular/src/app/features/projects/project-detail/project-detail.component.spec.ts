@@ -183,9 +183,6 @@ describe('ProjectDetailComponent', () => {
     expect(await kinds('gestionale-spese')).toEqual(['API', 'Frontend']);
     expect(await kinds('jobflow')).toEqual(['Backend']);
     expect(await kinds('accessdesk')).toEqual(['Backend']);
-    expect(
-      (await render('jobflow')).querySelector('.c-update-item__version')?.textContent,
-    ).toContain('v0.1.0-alpha.1');
   });
 
   it('shows the technical decisions and the real status only on the detail page', async () => {

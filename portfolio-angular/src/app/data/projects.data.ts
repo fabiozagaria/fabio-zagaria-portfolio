@@ -29,11 +29,18 @@ export interface PortfolioVersionTag {
 
 export type PortfolioUpdateKind = 'API' | 'Frontend' | 'Backend' | 'Plugin' | 'Repository';
 
-/** Ultimo commit reale di un repository, mostrato come riga con chip colorato. */
+export interface PortfolioVersionLink {
+  readonly name: string;
+  readonly url: string;
+}
+
+/** Ultimo commit reale di un repository, con riferimenti di versione separati. */
 export interface PortfolioUpdateItem {
   readonly kind: PortfolioUpdateKind;
   /** Tag o versione del repository, per esempio «v1.0.2». */
   readonly version?: string;
+  readonly release?: PortfolioVersionLink;
+  readonly versionTag?: PortfolioVersionLink;
   /** Hash abbreviato del commit. */
   readonly hash: string;
   /** Prima riga del messaggio del commit, così com'è su GitHub. */
@@ -158,21 +165,7 @@ export const PROJECTS = [
     title: 'Expense Tracker',
     category: 'Full stack',
     icon: 'fas fa-wallet',
-    focus: 'Full stack · frontend 1.2.0 · API 1.3.0',
-    versionTags: [
-      {
-        label: 'Frontend',
-        tag: 'v1.2.0',
-        kind: 'Frontend',
-        url: 'https://github.com/fabiozagaria/expense-tracker-angular/releases/tag/v1.2.0',
-      },
-      {
-        label: 'API',
-        tag: 'v1.3.0',
-        kind: 'API',
-        url: 'https://github.com/fabiozagaria/expense-tracker-api/releases/tag/v1.3.0',
-      },
-    ],
+    focus: 'Full stack · Angular e Spring Boot',
     description:
       '{b}Applicazione full stack{/b} per registrare entrate e spese personali, con {b}autenticazione{/b} e {i}dashboard di riepilogo{/i}.',
     video: {
@@ -318,14 +311,6 @@ export const PROJECTS = [
     category: 'Backend',
     icon: 'fas fa-diagram-project',
     focus: 'Backend · API e persistenza dei job',
-    versionTags: [
-      {
-        label: 'Tag',
-        tag: 'v0.1.0-alpha.1',
-        kind: 'Backend',
-        url: 'https://github.com/fabiozagaria/job-flow/releases/tag/v0.1.0-alpha.1',
-      },
-    ],
     description:
       '{b}Backend{/b} per creare e consultare job tramite {b}API REST{/b}, con validazione e persistenza {b}JPA{/b} su {b}PostgreSQL{/b}. Il lavoro associato descrive {i}una futura generazione di PDF{/i}.',
     highlights: [
@@ -459,14 +444,6 @@ export const PROJECTS = [
     category: 'Backend',
     icon: 'fas fa-user-shield',
     focus: 'Backend · sicurezza e autorizzazione',
-    versionTags: [
-      {
-        label: 'Tag',
-        tag: 'v0.1.0-alpha.1',
-        kind: 'Backend',
-        url: 'https://github.com/fabiozagaria/accessdesk-api/releases/tag/v0.1.0-alpha.1',
-      },
-    ],
     description:
       '{b}API REST{/b} per richieste di accesso software: i dipendenti creano e consultano le proprie richieste, i manager le approvano o le rifiutano. I dati sono salvati in {b}PostgreSQL{/b} con migrazioni {b}Flyway{/b}.',
     highlights: [
