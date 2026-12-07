@@ -67,9 +67,9 @@
                       />
                     </div>
                   </div>
-                  @if (entry.versionTags; as tags) {
-                    <app-version-tags [tags]="tags" />
-                  }
+                  <app-version-tags
+                    [tags]="repositoryVersionTags(entry.repositories, entry.versionTags)"
+                  />
                   <p
                     class="c-card__description"
                     [innerHTML]="entry.description | translate | rich"

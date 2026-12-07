@@ -149,13 +149,13 @@ costruire comprensione e autonomia.
 - `portfolio-angular/src/app/features`: pagine standalone del portfolio.
 - `portfolio-angular/src/assets`: documenti, immagini ottimizzate (compresa l'infografica del flusso API di Expense Tracker) e il video di Expense Tracker (`video/`).
 - `portfolio-angular/src/app/data/portfolio-repositories.json`: allowlist ordinata dei repository curati interrogati da GitHub Actions. Gli altri repository restano raggiungibili dal link «Altri repository su GitHub».
-- `portfolio-angular/src/assets/data/repository-updates.json`: ultimi commit dell’allowlist, aggiornati settimanalmente o manualmente da GitHub Actions e pubblicati dal deploy Vercel.
+- `portfolio-angular/src/assets/data/repository-updates.json`: ultimi commit, release stabili GitHub e tag SemVer di versione più alta dei repository in elenco. GitHub Actions li aggiorna lunedì, mercoledì e venerdì o su avvio manuale; Vercel pubblica i dati del deploy.
 - `portfolio-angular/scripts/cv-career-ops.json` e `cv-career-ops.en.json`: contenuti dei due CV, impaginati con Career Ops.
 - `portfolio-angular/vercel.json`: pagine servite, 404, redirect e intestazioni dei documenti.
 - `portfolio-angular/src/assets/seo`: `sitemap.xml` e `robots.txt`, pubblicati nella radice del sito. `llms.txt` non è un sorgente: si genera nella build.
 - `.github/workflows/ci.yml`: controlli automatici di qualità, test e build.
 - La pagina Progetti include un indice per raggiungere le sezioni e un collegamento fisso per tornarvi rapidamente; gli esercizi e gli altri repository pubblici sono raggiungibili dal link GitHub in fondo alla pagina.
-- `.github/workflows/update-repository-commits.yml`: aggiornamento settimanale e manuale dei commit mostrati in Progetti.
+- `.github/workflows/update-repository-commits.yml`: sincronizzazione programmata e manuale di commit, release e tag mostrati in Progetti.
 
 ## Avvio locale
 

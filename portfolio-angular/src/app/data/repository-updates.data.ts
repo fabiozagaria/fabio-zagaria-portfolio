@@ -4,6 +4,7 @@ import type {
   PortfolioLatestUpdate,
   PortfolioRepository,
   PortfolioUpdateItem,
+  PortfolioVersionTag,
 } from './projects.data';
 
 export interface RepositoryUpdate {
@@ -19,18 +20,45 @@ const portfolioRepositories = repositories as unknown as readonly {
   readonly kind: PortfolioUpdateItem['kind'];
 }[];
 
+const repositoryName = (url: string) =>
+  url
+    .replace(/\/commit\/[^/]+$/, '')
+    .replace(/\/$/, '')
+    .split('/')
+    .at(-1) ?? '';
+
+export function repositoryVersionTags(
+  projectRepositories: readonly PortfolioRepository[] | undefined,
+  staticTags: readonly PortfolioVersionTag[] | undefined,
+): readonly PortfolioVersionTag[] {
+  const matching = (projectRepositories ?? []).flatMap((repository) => {
+    const name = repositoryName(repository.url);
+    const snapshot = REPOSITORY_UPDATES.find((entry) => entry.repository === name);
+    return snapshot ? [snapshot] : [];
+  });
+  if (!matching.length) return staticTags ?? [];
+  return matching.flatMap((snapshot) =>
+    snapshot.items.flatMap(({ kind, versionTag }) =>
+      versionTag
+        ? [
+            {
+              label: matching.length > 1 ? kind : 'Tag',
+              kind,
+              tag: versionTag.name,
+              url: versionTag.url,
+            },
+          ]
+        : [],
+    ),
+  );
+}
+
 export function latestRepositoryUpdate(
   projectRepositories: readonly PortfolioRepository[] | undefined,
   previousUpdate: PortfolioLatestUpdate | undefined,
 ): PortfolioLatestUpdate | undefined {
   if (!projectRepositories?.length) return previousUpdate;
 
-  const repositoryName = (url: string) =>
-    url
-      .replace(/\/commit\/[^/]+$/, '')
-      .replace(/\/$/, '')
-      .split('/')
-      .at(-1) ?? '';
   const projectRepositoryNames = projectRepositories.map((repository) =>
     repositoryName(repository.url),
   );
@@ -50,16 +78,11 @@ export function latestRepositoryUpdate(
     const manifestEntry = portfolioRepositories.find((item) => item.repository === repository);
     if (!projectRepository || !update || !manifestEntry) return [];
 
-    const previousItem = previousUpdate?.items?.find((item) => {
-      return item.url.includes(`/${repository}/commit/`);
-    });
-
     return update.items.map((item) => ({
       update,
       item: {
         ...item,
         kind: manifestEntry.kind,
-        version: previousItem?.version,
       },
     }));
   });
@@ -76,7 +99,6 @@ export function latestRepositoryUpdate(
   return {
     datetime: latestDatetime,
     dateLabel: latestUpdate?.update.dateLabel ?? '',
-    version: previousUpdate?.version,
     items: matchingUpdates.map(({ item }) => item),
   };
 }

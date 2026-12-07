@@ -17,9 +17,7 @@
     </div>
 
     <p class="c-card__focus">{{ project.focus | translate }}</p>
-    @if (project.versionTags; as tags) {
-      <app-version-tags [tags]="tags" />
-    }
+    <app-version-tags [tags]="repositoryVersionTags(project.repositories, project.versionTags)" />
     @let shots = screenshotsToShow(project);
     @if (shots.length) {
       <div class="c-shots" [class.c-shots--multi]="shots.length > 1">

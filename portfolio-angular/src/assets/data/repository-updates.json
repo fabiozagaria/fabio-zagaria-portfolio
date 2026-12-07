@@ -6,6 +6,14 @@
     "items": [
       {
         "kind": "Frontend",
+        "release": {
+          "name": "v1.2.0",
+          "url": "https://github.com/fabiozagaria/expense-tracker-angular/releases/tag/v1.2.0"
+        },
+        "versionTag": {
+          "name": "v1.2.0",
+          "url": "https://github.com/fabiozagaria/expense-tracker-angular/tree/v1.2.0"
+        },
         "hash": "1428573",
         "message": "Add an English overview and project links",
         "dateLabel": "28 novembre 2026",
@@ -20,6 +28,14 @@
     "items": [
       {
         "kind": "API",
+        "release": {
+          "name": "v1.3.0",
+          "url": "https://github.com/fabiozagaria/expense-tracker-api/releases/tag/v1.3.0"
+        },
+        "versionTag": {
+          "name": "v1.3.0",
+          "url": "https://github.com/fabiozagaria/expense-tracker-api/tree/v1.3.0"
+        },
         "hash": "1c255f4",
         "message": "Add an English overview and project links",
         "dateLabel": "28 novembre 2026",
@@ -34,6 +50,10 @@
     "items": [
       {
         "kind": "Backend",
+        "versionTag": {
+          "name": "v0.1.0-alpha.1",
+          "url": "https://github.com/fabiozagaria/job-flow/tree/v0.1.0-alpha.1"
+        },
         "hash": "dcea99d",
         "message": "Add an English overview and project links",
         "dateLabel": "28 novembre 2026",
@@ -43,15 +63,15 @@
   },
   {
     "repository": "med-transit-msa",
-    "datetime": "2026-11-28T18:32:01Z",
-    "dateLabel": "28 novembre 2026",
+    "datetime": "2026-12-05T18:58:58Z",
+    "dateLabel": "5 dicembre 2026",
     "items": [
       {
         "kind": "Backend",
-        "hash": "1be99d1",
-        "message": "Add an English overview and project links",
-        "dateLabel": "28 novembre 2026",
-        "url": "https://github.com/fabiozagaria/med-transit-msa/commit/1be99d13508147ef29e4764428dedec0e6f43118"
+        "hash": "4657180",
+        "message": "docs: align MedTransit design approval status",
+        "dateLabel": "5 dicembre 2026",
+        "url": "https://github.com/fabiozagaria/med-transit-msa/commit/4657180d6983d4f439128cd3f884b41089aacb15"
       }
     ]
   },
@@ -62,6 +82,14 @@
     "items": [
       {
         "kind": "Backend",
+        "release": {
+          "name": "v0.1.0",
+          "url": "https://github.com/fabiozagaria/accessdesk-api/releases/tag/v0.1.0"
+        },
+        "versionTag": {
+          "name": "v0.1.0",
+          "url": "https://github.com/fabiozagaria/accessdesk-api/tree/v0.1.0"
+        },
         "hash": "b90c9c0",
         "message": "Merge pull request #15 from fabiozagaria/docs/consegna-finale-v010",
         "dateLabel": "3 dicembre 2026",

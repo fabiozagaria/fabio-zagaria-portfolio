@@ -10,7 +10,7 @@
     "ai:generate": "node scripts/generate-ai-files.mjs",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "test:ci": "npm run cv:check && ng test --watch=false",
+    "test:ci": "npm run cv:check && node --test scripts/repository-updates.test.mjs && ng test --watch=false",
     "test:prerender": "node scripts/check-prerender.mjs && node scripts/check-ai-files.mjs",
     "cv:install": "node scripts/install-career-ops.mjs",
     "cv:meta": "node scripts/update-cv-meta.mjs",

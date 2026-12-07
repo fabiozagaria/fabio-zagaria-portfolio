@@ -227,6 +227,8 @@ export const enUi: Readonly<Record<string, string>> = {
   'Post in evidenza': 'Featured posts',
   'Apri il post su LinkedIn': 'Open the post on LinkedIn',
   'Ultimo aggiornamento': 'Latest update',
+  'Ultima release': 'Latest release',
+  'Tag di versione': 'Version tag',
   'Fonti dell’aggiornamento': 'Update sources',
   'Commit recente': 'Recent commit',
   'Tag e versioni': 'Tags and versions',
