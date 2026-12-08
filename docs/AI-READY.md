@@ -61,13 +61,24 @@ Ogni controllo è stato provato introducendo apposta una divergenza: Markdown mo
 | WebMCP                                                                 | API sperimentale: bozza di Community Group del 29 novembre 2026, flag in Chromium 146+, origin trial da Chrome 149 | [Chrome](https://developer.chrome.com/docs/ai/webmcp), [W3C CG](https://webmachinelearning.github.io/webmcp/)                                                                                                                                             |
 | ARD (`/.well-known/ard.json`)                                          | Tre bozze IETF individuali -00, nessun gruppo di lavoro                                                            | [architecture](https://datatracker.ietf.org/doc/draft-bu-dawn-ard-architecture/), [discovery](https://datatracker.ietf.org/doc/draft-bu-dawn-ard-discovery/), [initial contact](https://datatracker.ietf.org/doc/draft-jimenez-dawn-ard-initial-contact/) |
 
+## Crawler AI e robots.txt
+
+Tutto il sito è aperto. `robots.txt` lo dichiara per categoria, secondo le pagine ufficiali dei provider consultate il 1 dicembre 2026:
+
+| Categoria                        | Token                                                                                                                                                                                  | Fonte                                                                                                                                                                                                                                                     |
+| -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Indicizzazione per la ricerca AI | `OAI-SearchBot`, `Claude-SearchBot`, `PerplexityBot`                                                                                                                                   | [OpenAI](https://developers.openai.com/api/docs/bots), [Anthropic](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler), [Perplexity](https://docs.perplexity.ai/guides/bots) |
+| Fetcher avviati da un utente     | `ChatGPT-User`, `Claude-User`, `Perplexity-User`                                                                                                                                       | stesse fonti; OpenAI e Perplexity dichiarano che questi fetcher possono non applicare robots.txt                                                                                                                                                          |
+| Addestramento di modelli         | `GPTBot`, `ClaudeBot`, `Google-Extended` (token di controllo senza crawler proprio), `__usage_ai-training` (bozza IETF AIPREF, letta da Bing dal 1 febbraio 2027 e da Google dal 2027) | [Google](https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers), [Bing](https://blogs.bing.com/search/2026/10/your-content-your-choice-clearer-preferences-for-training-and-grounding/)                                      |
+
+Googlebot e Bingbot ricadono nel gruppo `*`. **L'addestramento è permesso per scelta esplicita di Fabio del 1 dicembre 2026.** Le preferenze sull'addestramento cambiano solo con una sua approvazione esplicita; `seo-files.spec.ts` fissa la policy e fallisce se compare un `Disallow`. Le regole per bot non cambiano il comportamento rispetto al vecchio `Allow: /` generale: rendono la scelta leggibile e verificabile.
+
 ## ARD: perché non c'è un manifest
 
 Le bozze ARD descrivono un manifest `application/ard+json` con voci tipizzate da media type di risorse agentiche: MCP server card, A2A agent card, AI skill, registry. Non prevedono pagine web, Markdown, `llms.txt` né strumenti WebMCP, che esistono solo a pagina aperta. Il portfolio non pubblica risorse di quei tipi, quindi un manifest sarebbe vuoto o descriverebbe risorse che il formato non supporta. Da rivalutare se nasce un server MCP pubblico del portfolio o se una skill pubblica di Intelligenza Umana viene pubblicata con un dominio di cui Fabio è editore.
 
 ## Prossime fasi
 
-1. Semantica esplicita di competenze (effettive e in studio), esperienze e ruolo in Intelligenza Umana; JSON-LD dei progetti generato dagli stessi dati. La classificazione delle competenze la decide Fabio.
-2. Policy `robots.txt` per categoria di crawler (ricerca, fetcher avviati da utenti, addestramento). Le preferenze sull'addestramento cambiano solo con approvazione esplicita di Fabio.
-3. Strumenti WebMCP read-only con `document.modelContext.registerTool()`, `readOnlyHint` e rilevamento della funzione: il sito resta identico senza supporto.
-4. Test di navigazione agentica con l'accessibility tree in un browser reale (decisione aperta su Playwright in CI).
+1. Semantica esplicita di competenze (effettive, in studio, previste), esperienze e ruolo in Intelligenza Umana; JSON-LD dei progetti generato dagli stessi dati. Classificazione approvata da Fabio: quella della pagina «Chi sono» pubblicata.
+2. Strumenti WebMCP read-only con `document.modelContext.registerTool()`, `readOnlyHint` e rilevamento della funzione: il sito resta identico senza supporto.
+3. Test di navigazione agentica con l'accessibility tree in un browser reale (decisione aperta su Playwright in CI).
