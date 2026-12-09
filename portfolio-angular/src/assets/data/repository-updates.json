@@ -45,8 +45,8 @@
   },
   {
     "repository": "job-flow",
-    "datetime": "2026-11-28T18:30:47Z",
-    "dateLabel": "28 novembre 2026",
+    "datetime": "2026-12-08T19:24:10Z",
+    "dateLabel": "8 dicembre 2026",
     "items": [
       {
         "kind": "Backend",
@@ -54,24 +54,24 @@
           "name": "v0.1.0-alpha.1",
           "url": "https://github.com/fabiozagaria/job-flow/tree/v0.1.0-alpha.1"
         },
-        "hash": "dcea99d",
-        "message": "Add an English overview and project links",
-        "dateLabel": "28 novembre 2026",
-        "url": "https://github.com/fabiozagaria/job-flow/commit/dcea99d5bc0d45a91fc0dfe6226041914ee8742e"
+        "hash": "45fc279",
+        "message": "Include job status exception in build",
+        "dateLabel": "8 dicembre 2026",
+        "url": "https://github.com/fabiozagaria/job-flow/commit/45fc279cb1eb621f3ca22c0e047daffbc6e20b69"
       }
     ]
   },
   {
     "repository": "med-transit-msa",
-    "datetime": "2026-12-05T18:58:58Z",
-    "dateLabel": "5 dicembre 2026",
+    "datetime": "2026-12-08T22:04:43Z",
+    "dateLabel": "8 dicembre 2026",
     "items": [
       {
         "kind": "Backend",
-        "hash": "4657180",
-        "message": "docs: align MedTransit design approval status",
-        "dateLabel": "5 dicembre 2026",
-        "url": "https://github.com/fabiozagaria/med-transit-msa/commit/4657180d6983d4f439128cd3f884b41089aacb15"
+        "hash": "b894b1c",
+        "message": "Merge pull request #4 from fabiozagaria/docs/keycloak-roadmap",
+        "dateLabel": "8 dicembre 2026",
+        "url": "https://github.com/fabiozagaria/med-transit-msa/commit/b894b1c788026ab859a829b6fc30004f52b02404"
       }
     ]
   },
