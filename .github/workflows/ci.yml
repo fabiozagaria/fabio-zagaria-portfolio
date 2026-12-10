@@ -46,3 +46,9 @@ jobs:
 
       - name: Check prerendered pages and metadata
         run: npm run test:prerender
+
+      - name: Install Chromium for privacy regression checks
+        run: npx playwright install --with-deps chromium
+
+      - name: Check privacy in Chromium
+        run: npm run test:privacy
