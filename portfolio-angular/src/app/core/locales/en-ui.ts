@@ -224,7 +224,6 @@ export const enUi: Readonly<Record<string, string>> = {
   'Indice dei progetti ↑': 'Project index ↑',
   '(si apre in una nuova scheda)': '(opens in a new tab)',
   'Repository principali': 'Main repositories',
-  'Post in evidenza': 'Featured posts',
   'Apri il post su LinkedIn': 'Open the post on LinkedIn',
   'Ultimo aggiornamento': 'Latest update',
   'Ultima release': 'Latest release',
