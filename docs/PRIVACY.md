@@ -65,6 +65,10 @@ SessionStorage. LocalStorage era vuoto a preferenze intatte e conteneva solo le
 due chiavi previste dopo le selezioni. Le risposte pubbliche riportavano
 `x-vercel-id`. Le pagine Angular richiedevano lo script Analytics; la pagina privacy
 serviva solo l’HTML. Nel campione non sono stati osservati POST di Analytics.
+L’API Vercel ha confermato il progetto associato al dominio, ma la query aggregata
+ha risposto `404 Web Analytics not found` e l’endpoint dei log drain ha restituito
+`404`. Questi esiti non dimostrano l’assenza di dati storici o di esportazioni.
+I metadati restituiti dal connettore non espongono il piano del team o il DPA.
 Il browser non può verificare i trattamenti eseguiti dietro il CDN.
 
 ## Riproduzione
