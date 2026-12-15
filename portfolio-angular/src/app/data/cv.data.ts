@@ -2,13 +2,13 @@ import type { PortfolioLanguage } from '../core/language.service';
 
 /** Data dei contenuti e SHA-256 dei PDF, registrati da `npm run cv:meta`. */
 export const CV = {
-  updatedAt: '2026-12-03',
-  sha256: 'e32336b3cd91218e53082c494194360e3f8628731434f8741e1476bd9872d825',
+  updatedAt: '2026-12-15',
+  sha256: '82e71f8637ed3a7e2de1af83d1d1d0b270b0c4ff300e1b0d94f72a7acf79aad4',
 } as const;
 
 export const CV_EN = {
-  updatedAt: '2026-12-03',
-  sha256: '03409f2cade1b4eac504442630e444cc371367c6f15aa56fad13f438a388302e',
+  updatedAt: '2026-12-15',
+  sha256: 'fc78e0eb762b6da6d1e97899524fdf9b5ed57d94d0549ba37e64a76c6bce6a9b',
 } as const;
 
 const italianDate = new Intl.DateTimeFormat('it-IT', {

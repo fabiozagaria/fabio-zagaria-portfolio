@@ -82,6 +82,17 @@ describe('portfolio projects', () => {
     expect(jobFlow?.status).toBe('In sviluppo');
   });
 
+  it('lists Nocturna Parfumes as private full-stack work, with only technical details', () => {
+    const nocturna = PROJECTS.find((project) => project.id === 'nocturna-parfumes');
+
+    expect(nocturna?.category).toBe('Full stack');
+    expect(nocturna?.status).toBe('In sviluppo');
+    expect(nocturna?.repositories).toEqual([]);
+    expect((nocturna as PortfolioProject | undefined)?.liveLink).toBeUndefined();
+    expect(nocturna?.flow?.steps.every((step) => step.pending)).toBe(true);
+    expect(JSON.stringify(nocturna)).not.toMatch(/€|euro|VIP|Martina|vercel\.app/i);
+  });
+
   it('lists MedTransit as a backend project still in design, without code claims', () => {
     const medTransit = PROJECTS.find((project) => project.id === 'medtransit');
 
@@ -148,6 +159,7 @@ describe('portfolio projects', () => {
 
   it('keeps the project order intentional', () => {
     expect(PROJECTS.map((project) => project.id)).toEqual([
+      'nocturna-parfumes',
       'gestionale-spese',
       'jobflow',
       'medtransit',

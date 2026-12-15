@@ -28,7 +28,9 @@ import { ProjectCardComponent } from '../projects/project-card/project-card.comp
 export class HomeComponent {
   protected readonly language = inject(LanguageService);
   protected readonly cvDocument = computed(() => CV_DOCUMENTS[this.language.current()]);
-  readonly mainProject: PortfolioProject = PROJECTS[0];
+  readonly mainProject: PortfolioProject = PROJECTS.find(
+    (project) => project.id === 'gestionale-spese',
+  )!;
   /** Aree della pagina Progetti, con il numero di schede lette dai dati. */
   readonly areas: readonly { id: string; title: string; text: string; count: number }[] = [
     {

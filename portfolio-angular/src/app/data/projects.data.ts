@@ -161,6 +161,90 @@ export interface PortfolioProject {
 
 export const PROJECTS = [
   {
+    id: 'nocturna-parfumes',
+    title: 'Nocturna Parfumes',
+    category: 'Full stack',
+    icon: 'fas fa-store',
+    focus: 'Full stack · software proprietario e-commerce',
+    description:
+      '{b}Software proprietario full stack{/b} per un {b}e-commerce{/b}: vetrina pubblica, pannello di amministrazione e backend. Il progetto è partito il 12 dicembre 2026 e il codice è privato, quindi la scheda descrive {i}solo le scelte tecniche{/i}.',
+    highlights: [
+      '{b}Architettura approvata:{/b} backend Java e Spring Boot come monolite modulare, vetrina e pannello di amministrazione Angular separati, PostgreSQL come unica fonte dei dati',
+      '{b}Già presente:{/b} struttura del backend in Spring Boot con Java 25, configurazione di PostgreSQL con Flyway e un’anteprima Angular 21 della vetrina con dati fittizi',
+      '{b}Checkout progettato lato server:{/b} prezzi e disponibilità ricalcolati dal backend, riserva atomica dei pezzi, chiave idempotente verso il provider di pagamento e conferma solo tramite webhook firmato',
+      '{i}Previsti:{/i} autenticazione OAuth 2.0 / OIDC con Auth0 e MFA per gli amministratori, autorizzazione con Spring Security e pannello di amministrazione protetto da Cloudflare Zero Trust',
+    ],
+    technologies: [
+      'Java 25',
+      'Spring Boot',
+      'PostgreSQL',
+      'Flyway',
+      'OpenAPI',
+      'Angular 21',
+      'TypeScript',
+      'Spring Security (previsto)',
+      'Auth0 (previsto)',
+      'Stripe Checkout (previsto)',
+      'Cloudflare R2 (previsto)',
+      'Brevo (previsto)',
+      'Sentry (previsto)',
+      'Testcontainers (previsto)',
+    ],
+    decision: {
+      problem:
+        'Un e-commerce deve gestire identità, pagamenti, immagini ed email senza reinventare servizi critici, ma tenere sotto controllo dati e regole di vendita.',
+      solution:
+        'Backend Java proprietario per catalogo, magazzino, carrello, ordini e autorizzazioni; autenticazione, pagamenti, media ed email delegati a servizi specializzati (Auth0, Stripe, Cloudflare R2, Brevo).',
+      tradeoff:
+        'Più integrazioni da configurare e verificare (webhook, token, rete privata dell’amministrazione) rispetto a una piattaforma pronta, in cambio del controllo completo sulla logica e sui dati.',
+    },
+    flow: {
+      title: 'Dal carrello all’ordine',
+      steps: [
+        {
+          label: 'Carrello',
+          detail: 'Vetrina Angular, usabile anche senza account',
+          pending: true,
+        },
+        {
+          label: 'Checkout',
+          detail: 'Il backend ricalcola prezzi e disponibilità e riserva i pezzi',
+          pending: true,
+        },
+        {
+          label: 'Pagamento',
+          detail: 'Stripe Checkout, con chiave idempotente legata all’ordine',
+          pending: true,
+        },
+        {
+          label: 'Conferma',
+          detail: 'Webhook firmato e riconciliazione: il browser non può dichiarare il pagamento',
+          pending: true,
+        },
+        {
+          label: 'Evasione',
+          detail: 'Pannello di amministrazione: preparazione, spedizione e tracking',
+          pending: true,
+        },
+      ],
+      note: 'Flusso previsto dall’architettura approvata il 15 dicembre 2026. Nessun passaggio è ancora realizzato.',
+    },
+    status: 'In sviluppo',
+    statusDetail: {
+      summary:
+        'Partito il 12 dicembre 2026; l’architettura è approvata dal 15 dicembre. Esistono la struttura del backend e un’anteprima della vetrina con dati fittizi, senza API collegate, account né pagamenti. Nessun rilascio.',
+      pending: [
+        'Lettura del catalogo da Angular fino a PostgreSQL, passando per controller, service e repository',
+        'Autenticazione e autorizzazione',
+        'Pannello di amministrazione',
+        'Carrello, magazzino, ordini e pagamenti',
+        'Test di concorrenza, ambiente di staging e messa in produzione',
+      ],
+    },
+    /** Codice privato: nessun repository né demo da collegare. */
+    repositories: [],
+  },
+  {
     id: 'gestionale-spese',
     title: 'Expense Tracker',
     category: 'Full stack',

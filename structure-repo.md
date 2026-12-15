@@ -19,11 +19,12 @@ I tre progetti principali restano, nell’ordine: **Expense Tracker**, **JobFlow
 
 ## Full Stack
 
-| Progetto        | Repository                                                                                                                                                      |
-| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Expense Tracker | [expense-tracker-angular](https://github.com/fabiozagaria/expense-tracker-angular) · [expense-tracker-api](https://github.com/fabiozagaria/expense-tracker-api) |
+| Progetto          | Repository                                                                                                                                                      |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Nocturna Parfumes | Codice privato, nessun link                                                                                                                                     |
+| Expense Tracker   | [expense-tracker-angular](https://github.com/fabiozagaria/expense-tracker-angular) · [expense-tracker-api](https://github.com/fabiozagaria/expense-tracker-api) |
 
-Expense Tracker ha una sola scheda, con collegamenti distinti a frontend e backend.
+Nocturna Parfumes (dal 15 dicembre 2026) è la prima scheda di Full Stack: software proprietario e-commerce con codice privato, quindi solo dettagli tecnici, senza repository, demo né dati commerciali. Expense Tracker ha una sola scheda, con collegamenti distinti a frontend e backend e resta il progetto mostrato nella Home.
 
 ## Backend
 
@@ -45,12 +46,12 @@ Il portfolio è concluso dal 21 novembre 2026: la sua scheda dichiara lo stato �
 
 ## Intelligenza Umana (fuori dal portfolio)
 
-| Progetto                 | Repository                                                                                          | Stato registrato                                                                 |
-| ------------------------ | ---------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| Learning Ledger          | [iu-learning-ledger](https://github.com/Intelligenza-Umana/iu-learning-ledger)                             | Pubblico, MIT; test Python automatizzati                                         |
-| Spring Security Advisor  | [iu-spring-security-advisor](https://github.com/Intelligenza-Umana/iu-spring-security-advisor)             | Pubblico, MIT; test Python automatizzati                                         |
-| Project Lifecycle Skill  | [iu-project-lifecycle-skill](https://github.com/Intelligenza-Umana/iu-project-lifecycle-skill)             | Pubblico, MIT, v0.3.0. Test e funzionamento confermati da Fabio                           |
-| Model Router          | [iu-model-router](https://github.com/Intelligenza-Umana/iu-model-router)                                   | Pubblico, MIT, v0.1.0; comportamento negli host da verificare                    |
+| Progetto                | Repository                                                                                     | Stato registrato                                                |
+| ----------------------- | ---------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| Learning Ledger         | [iu-learning-ledger](https://github.com/Intelligenza-Umana/iu-learning-ledger)                 | Pubblico, MIT; test Python automatizzati                        |
+| Spring Security Advisor | [iu-spring-security-advisor](https://github.com/Intelligenza-Umana/iu-spring-security-advisor) | Pubblico, MIT; test Python automatizzati                        |
+| Project Lifecycle Skill | [iu-project-lifecycle-skill](https://github.com/Intelligenza-Umana/iu-project-lifecycle-skill) | Pubblico, MIT, v0.3.0. Test e funzionamento confermati da Fabio |
+| Model Router            | [iu-model-router](https://github.com/Intelligenza-Umana/iu-model-router)                       | Pubblico, MIT, v0.1.0; comportamento negli host da verificare   |
 
 La foundation è [pubblica e MIT](https://github.com/Intelligenza-Umana/intelligenza-umana). La foundation e le quattro repository di strumenti sono state trasferite nell’organizzazione GitHub [Intelligenza-Umana](https://github.com/Intelligenza-Umana), che ha un profilo pubblico e modelli condivisi per issue e pull request. I repository restano in questo catalogo di riferimento, ma non sono più elencati nella pagina del portfolio: la loro presentazione è affidata al [sito ufficiale di Intelligenza Umana](https://intelligenza-umana-web.vercel.app/). La pagina del portfolio include anche il collegamento al [server Discord](https://discord.gg/Zt85ZYEXAA). Il [registro ufficiale](https://github.com/Intelligenza-Umana/intelligenza-umana/blob/main/docs/PROJECT_REGISTRY.md) e il profilo pubblico riportano ancora link con il vecchio owner `fabiozagaria`; GitHub li reindirizza, ma le fonti vanno riallineate. Il repository del sito è privato e non viene collegato.
 
@@ -106,6 +107,5 @@ Le descrizioni tecniche e gli stati dei singoli progetti sono mantenuti nei dati
 L’elenco esplicito dei repository interrogati da GitHub Actions è `portfolio-angular/src/app/data/portfolio-repositories.json`. Ogni voce identifica un repository e il tipo di chip da mostrare. Il flusso esegue un GET dei commit per ciascuna voce e non scopre automaticamente altri repository del profilo. Un nuovo repository entra solo quando viene aggiunto a questo elenco e ai dati della scheda. Il portfolio, gli esercizi e i repository di Intelligenza Umana restano fuori.
 
 La pagina Progetti include un indice collegato alle quattro sezioni e un pulsante fisso per tornare all’indice. Il comportamento è limitato alla route `/projects`; ogni progetto ha anche la sua pagina `/projects/<id>` (componente `project-detail`, rotte generate da `PROJECTS`); per gli altri repository c’è un link diretto all’elenco GitHub.
-
 
 I testi inglesi delle schede, a parità di identificatori e percorsi, si trovano in `portfolio-angular/src/app/core/locales/en-data.ts`. Quando si aggiorna un testo presente nella UI, allineare anche il catalogo inglese.

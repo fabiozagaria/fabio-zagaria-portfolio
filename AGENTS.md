@@ -54,3 +54,6 @@ Eccezione richiesta da Fabio il 28 novembre 2026. Nuova rotta `/gioco` con la pa
 
 
 Eccezione richiesta da Fabio il 29 novembre 2026: la pagina «Intelligenza Umana» non mostra più l’elenco dei quattro strumenti. La loro presentazione e le informazioni aggiornate sono demandate al sito ufficiale di Intelligenza Umana; il portfolio mantiene i collegamenti alla foundation, all’organizzazione e al sito. Non aggiungere schede o descrizioni dei singoli strumenti alla pagina del portfolio.
+
+
+Eccezione richiesta da Fabio il 15 dicembre 2026. La pagina Contatti dichiara, accanto ai ruoli da dipendente, la disponibilità per collaborazioni su singoli progetti (applicazioni web su misura). Fabio non ha la partita IVA: non nominarla e non parlare di consulenze finché non la apre. Nella sezione Full Stack, sopra Expense Tracker, c'è la scheda «Nocturna Parfumes», software proprietario full stack e-commerce partito il 12 dicembre 2026. Il codice è privato: nessun link ai repository `nocturna-*` né all'anteprima, nessun dettaglio commerciale (prezzi, clienti, fornitori, persone, metodi di pagamento offerti); solo scelte tecniche ricavate da `implementazioni/SOFTWARE_DESIGN.md` del repository privato `nocturna-business`, separando ciò che esiste da ciò che è previsto. La Home continua a mostrare Expense Tracker.

@@ -1,3 +1,10 @@
+## Collaborazioni e Nocturna Parfumes — 2026-12-15
+
+- Branch `agent/gracious-heisenberg-u7pxd6`. Contatti: seconda frase sulle collaborazioni su singoli progetti (IT/EN), senza partita IVA. Progetti: scheda «Nocturna Parfumes» sopra Expense Tracker in Full Stack, solo dettagli tecnici, codice privato senza link. Rotta, `vercel.json` (rewrite e header `Link`) e `sitemap.xml` aggiornati.
+- Verificati: 164 test, build statica, prerender e file per agenti (15 pagine), Prettier, screenshot di scheda e Contatti.
+- CV: rigenerati IT (`82e71f86`) e EN (`fc78e0eb`) con Career Ops nel cloud (Chromium locale tramite `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH`, perché la rete blocca il download di Playwright). MedTransit tolto su richiesta di Fabio. Una pagina A4, ATS 81 e 85/100, link verificati; controllo dei fatti di Career Ops non eseguito (manca `cv.md`). Archiviazione nel repository del curriculum in PR separata.
+- Notion: scheda del portfolio aggiornata.
+
 ## Header e accessibilità delle schede — 2026-12-01
 
 ## Audit privacy del 10 dicembre 2026

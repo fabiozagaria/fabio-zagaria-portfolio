@@ -27,7 +27,7 @@
     "education": "Education",
     "skills": "Skills"
   },
-  "summary": "Junior Java Backend Developer with 650 hours of full-stack web training. I build REST APIs with Java, Spring Boot, and PostgreSQL, and interfaces with Angular and TypeScript. My projects cover authentication, authorization, persistence, and integration testing.",
+  "summary": "Junior Java Backend Developer with 650 hours of full-stack web training. I build REST APIs with Java, Spring Boot, and PostgreSQL, and Angular/TypeScript interfaces, with security, persistence, and integration tests. Also open to project-based work.",
   "experience": [
     {
       "company": "Eraclya, Policlinico Gemelli",
@@ -40,6 +40,13 @@
     }
   ],
   "projects": [
+    {
+      "name": "Nocturna Parfumes",
+      "url": "https://fabiozagaria.com/projects/nocturna-parfumes",
+      "badge": "Proprietary, in development",
+      "tech": "",
+      "description": "Full-stack e-commerce: Java 25/Spring Boot modular monolith, PostgreSQL with Flyway, Angular 21 storefront and admin."
+    },
     {
       "name": "Expense Tracker",
       "url": "https://gestionale-spese.vercel.app/",
@@ -60,13 +67,6 @@
       "badge": "Completed",
       "tech": "Java 21, Spring Boot, PostgreSQL",
       "description": "Study project. REST API with JWT, Spring Security and optimistic locking. H2 API tests: isolation, permissions, repeated decisions."
-    },
-    {
-      "name": "MedTransit",
-      "url": "https://github.com/fabiozagaria/med-transit-msa",
-      "badge": "Design only, no code",
-      "tech": "",
-      "description": "Event-driven hospital transport project using fictional data. Planned stack: Spring Boot, Kafka, and PostgreSQL."
     }
   ],
   "education": [
@@ -119,5 +119,5 @@
       "items": "Italian (native); English (B2 comprehension, B1 production and interaction)"
     }
   ],
-  "consent": "Last updated: 3 December 2026"
+  "consent": "Last updated: 15 December 2026"
 }
