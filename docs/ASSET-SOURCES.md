@@ -91,6 +91,7 @@ Lo sfondo `img/gioco-sfondo.webp` (tessera 320×640 senza cuciture, sfondo trasp
 
 - `icons/linkedin-brand.png` e `icons/linkedin-brand-dark.png`: simboli ufficiali blu e bianco dal [pacchetto LinkedIn](https://brand.linkedin.com/downloads).
 - `icons/github-brand.png` e `icons/github-brand-dark.png`: simboli ufficiali Invertocat nero e bianco dal [GitHub Brand Toolkit](https://brand.github.com/).
+- `icons/instagram-brand.svg`, `icons/threads-brand.svg`, `icons/tiktok-brand.svg` e le varianti `-dark`: glifi dei marchi dal catalogo [Simple Icons](https://github.com/simple-icons/simple-icons) (`icons/instagram.svg`, `threads.svg`, `tiktok.svg`, licenza CC0), riempiti con un colore piatto: Instagram nel colore del marchio `#E4405F` in entrambi i temi, Threads e TikTok nero (tema chiaro) e bianco (tema scuro). Instagram, Threads e TikTok restano marchi dei rispettivi titolari.
 
 ## Ritratto in dimensioni ridotte
 
