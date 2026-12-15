@@ -187,6 +187,9 @@ La stessa sequenza viene eseguita automaticamente sulle pull request e sui push 
 - Email: [zagariafabio1999@gmail.com](mailto:zagariafabio1999@gmail.com)
 - LinkedIn: [linkedin.com/in/fabiozagaria](https://www.linkedin.com/in/fabiozagaria)
 - GitHub: [github.com/fabiozagaria](https://github.com/fabiozagaria)
+- Instagram: [@zagariafabio.dev](https://www.instagram.com/zagariafabio.dev/)
+- Threads: [@zagariafabio.java](https://www.threads.com/@zagariafabio.java)
+- TikTok: [@fabiozagaria.dev](https://www.tiktok.com/@fabiozagaria.dev)
 
 ## Tema della pagina
 
