@@ -1,4 +1,54 @@
 export const enData: Readonly<Record<string, string>> = {
+  'Full stack · software proprietario e-commerce': 'Full stack · proprietary e-commerce software',
+  '{b}Software proprietario full stack{/b} per un {b}e-commerce{/b}: vetrina pubblica, pannello di amministrazione e backend. Il progetto è partito il 12 dicembre 2026 e il codice è privato, quindi la scheda descrive {i}solo le scelte tecniche{/i}.':
+    '{b}Proprietary full-stack software{/b} for an {b}e-commerce{/b} store: public storefront, admin panel and backend. The project started on December 12, 2026 and the code is private, so this card covers {i}technical choices only{/i}.',
+  '{b}Architettura approvata:{/b} backend Java e Spring Boot come monolite modulare, vetrina e pannello di amministrazione Angular separati, PostgreSQL come unica fonte dei dati':
+    '{b}Approved architecture:{/b} a Java and Spring Boot modular monolith, separate Angular storefront and admin panel, and PostgreSQL as the single source of data',
+  '{b}Già presente:{/b} struttura del backend in Spring Boot con Java 25, configurazione di PostgreSQL con Flyway e un’anteprima Angular 21 della vetrina con dati fittizi':
+    '{b}Already in place:{/b} the Spring Boot backend skeleton on Java 25, PostgreSQL configured with Flyway, and an Angular 21 storefront preview with sample data',
+  '{b}Checkout progettato lato server:{/b} prezzi e disponibilità ricalcolati dal backend, riserva atomica dei pezzi, chiave idempotente verso il provider di pagamento e conferma solo tramite webhook firmato':
+    '{b}Server-side checkout design:{/b} prices and stock recalculated by the backend, atomic stock reservation, an idempotency key towards the payment provider, and confirmation only through a signed webhook',
+  '{i}Previsti:{/i} autenticazione OAuth 2.0 / OIDC con Auth0 e MFA per gli amministratori, autorizzazione con Spring Security e pannello di amministrazione protetto da Cloudflare Zero Trust':
+    '{i}Planned:{/i} OAuth 2.0 / OIDC authentication with Auth0 and MFA for administrators, authorization with Spring Security, and an admin panel protected by Cloudflare Zero Trust',
+  'Spring Security (previsto)': 'Spring Security (planned)',
+  'Auth0 (previsto)': 'Auth0 (planned)',
+  'Stripe Checkout (previsto)': 'Stripe Checkout (planned)',
+  'Cloudflare R2 (previsto)': 'Cloudflare R2 (planned)',
+  'Brevo (previsto)': 'Brevo (planned)',
+  'Sentry (previsto)': 'Sentry (planned)',
+  'Testcontainers (previsto)': 'Testcontainers (planned)',
+  'Un e-commerce deve gestire identità, pagamenti, immagini ed email senza reinventare servizi critici, ma tenere sotto controllo dati e regole di vendita.':
+    'An e-commerce store has to handle identity, payments, images and email without reinventing critical services, while keeping control of its data and sales rules.',
+  'Backend Java proprietario per catalogo, magazzino, carrello, ordini e autorizzazioni; autenticazione, pagamenti, media ed email delegati a servizi specializzati (Auth0, Stripe, Cloudflare R2, Brevo).':
+    'A proprietary Java backend for catalog, inventory, cart, orders and authorization; authentication, payments, media and email delegated to specialized services (Auth0, Stripe, Cloudflare R2, Brevo).',
+  'Più integrazioni da configurare e verificare (webhook, token, rete privata dell’amministrazione) rispetto a una piattaforma pronta, in cambio del controllo completo sulla logica e sui dati.':
+    'More integrations to configure and verify (webhooks, tokens, the private admin network) than an off-the-shelf platform, in exchange for full control over logic and data.',
+  'Dal carrello all’ordine': 'From cart to order',
+  Carrello: 'Cart',
+  'Vetrina Angular, usabile anche senza account': 'Angular storefront, usable without an account',
+  Checkout: 'Checkout',
+  'Il backend ricalcola prezzi e disponibilità e riserva i pezzi':
+    'The backend recalculates prices and stock and reserves the items',
+  Pagamento: 'Payment',
+  'Stripe Checkout, con chiave idempotente legata all’ordine':
+    'Stripe Checkout, with an idempotency key tied to the order',
+  Conferma: 'Confirmation',
+  'Webhook firmato e riconciliazione: il browser non può dichiarare il pagamento':
+    'Signed webhook and reconciliation: the browser cannot declare a payment',
+  Evasione: 'Fulfillment',
+  'Pannello di amministrazione: preparazione, spedizione e tracking':
+    'Admin panel: packing, shipping and tracking',
+  'Flusso previsto dall’architettura approvata il 15 dicembre 2026. Nessun passaggio è ancora realizzato.':
+    'Flow planned by the architecture approved on December 15, 2026. No step is implemented yet.',
+  'Partito il 12 dicembre 2026; l’architettura è approvata dal 15 dicembre. Esistono la struttura del backend e un’anteprima della vetrina con dati fittizi, senza API collegate, account né pagamenti. Nessun rilascio.':
+    'Started on December 12, 2026; the architecture was approved on December 15. The backend skeleton and a storefront preview with sample data exist, with no connected API, accounts or payments. Not released.',
+  'Lettura del catalogo da Angular fino a PostgreSQL, passando per controller, service e repository':
+    'Catalog reads from Angular to PostgreSQL through controller, service and repository',
+  'Autenticazione e autorizzazione': 'Authentication and authorization',
+  'Pannello di amministrazione': 'Admin panel',
+  'Carrello, magazzino, ordini e pagamenti': 'Cart, inventory, orders and payments',
+  'Test di concorrenza, ambiente di staging e messa in produzione':
+    'Concurrency tests, staging environment and production launch',
   '{b}Applicazione full stack{/b} per registrare entrate e spese personali, con {b}autenticazione{/b} e {i}dashboard di riepilogo{/i}.':
     'A {b}full-stack application{/b} for tracking personal income and expenses, with {b}authentication{/b} and a {i}summary dashboard{/i}.',
   'Il backend spiegato in video': 'The backend explained on video',

@@ -14,6 +14,14 @@
               | rich
           "
         ></p>
+        <p
+          class="c-contact__lead"
+          [innerHTML]="
+            'Accetto anche {b}collaborazioni su singoli progetti{/b}: sviluppo di {b}applicazioni web su misura{/b}, dal backend in {b}Java e Spring Boot{/b} con API REST al frontend in {b}Angular{/b}. Scrivimi per raccontarmi cosa ti serve.'
+              | translate
+              | rich
+          "
+        ></p>
 
         <div class="c-contact__actions">
           <a class="c-btn c-btn--primary" [href]="'mailto:' + email">{{

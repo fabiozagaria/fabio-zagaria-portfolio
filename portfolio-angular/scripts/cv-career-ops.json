@@ -27,7 +27,7 @@
     "education": "Istruzione e formazione",
     "skills": "Competenze tecniche e lingue"
   },
-  "summary": "Junior Java Backend Developer con formazione Full Stack Web di 650 ore. Sviluppo API REST con Java, Spring Boot e PostgreSQL e interfacce Angular/TypeScript. Nei progetti personali applico autenticazione, autorizzazione, persistenza e test di integrazione.",
+  "summary": "Junior Java Backend Developer con formazione Full Stack Web di 650 ore. Sviluppo API REST con Java, Spring Boot e PostgreSQL e interfacce Angular/TypeScript, con sicurezza, persistenza e test di integrazione. Disponibile anche per collaborazioni su progetto.",
   "experience": [
     {
       "company": "Eraclya, Policlinico Gemelli",
@@ -40,6 +40,13 @@
     }
   ],
   "projects": [
+    {
+      "name": "Nocturna Parfumes",
+      "url": "https://fabiozagaria.com/projects/nocturna-parfumes",
+      "badge": "Proprietario, in sviluppo",
+      "tech": "",
+      "description": "E-commerce full stack: monolite modulare Java 25/Spring Boot, PostgreSQL con Flyway, vetrina e admin Angular 21."
+    },
     {
       "name": "Expense Tracker",
       "url": "https://gestionale-spese.vercel.app/",
@@ -60,13 +67,6 @@
       "badge": "Concluso",
       "tech": "Java 21, Spring Boot, PostgreSQL",
       "description": "Progetto di studio. API REST con JWT, Spring Security e locking ottimistico. Test API H2: isolamento, permessi e decisione ripetuta."
-    },
-    {
-      "name": "MedTransit",
-      "url": "https://github.com/fabiozagaria/med-transit-msa",
-      "badge": "In progettazione, nessun codice",
-      "tech": "",
-      "description": "Prossimo progetto di studio (Spring Boot, Kafka, PostgreSQL previsti): trasporti ospedalieri fittizi a eventi. Solo design, nessun codice."
     }
   ],
   "education": [
@@ -119,5 +119,5 @@
       "items": "Italiano madrelingua; inglese: comprensione B2, produzione e interazione B1"
     }
   ],
-  "consent": "Ultimo aggiornamento: 3 dicembre 2026"
+  "consent": "Ultimo aggiornamento: 15 dicembre 2026"
 }

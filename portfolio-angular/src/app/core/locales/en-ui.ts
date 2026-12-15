@@ -81,6 +81,8 @@ export const enUi: Readonly<Record<string, string>> = {
   'Progetti e laboratorio': 'Projects and lab',
   'Ore di formazione': 'Hours of training',
   'Focus professionale': 'Professional focus',
+  'Accetto anche {b}collaborazioni su singoli progetti{/b}: sviluppo di {b}applicazioni web su misura{/b}, dal backend in {b}Java e Spring Boot{/b} con API REST al frontend in {b}Angular{/b}. Scrivimi per raccontarmi cosa ti serve.':
+    "I'm also open to {b}project-based collaborations{/b}: building {b}custom web applications{/b}, from {b}Java and Spring Boot{/b} backends with REST APIs to {b}Angular{/b} frontends. Email me to tell me what you need.",
   'Sono disponibile per ruoli {b}Junior Backend o Full Stack{/b}, a {b}Roma{/b} oppure in modalità {i}ibrida e da remoto in Italia{/i}.':
     "I'm available for {b}junior backend or full-stack roles{/b} in {b}Rome{/b}, or for {i}hybrid or remote work in Italy{/i}.",
   'Scrivimi una email': 'Email me',
