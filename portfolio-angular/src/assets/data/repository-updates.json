@@ -1,8 +1,8 @@
 [
   {
     "repository": "expense-tracker-angular",
-    "datetime": "2026-11-28T18:31:00Z",
-    "dateLabel": "28 novembre 2026",
+    "datetime": "2026-12-13T12:10:12Z",
+    "dateLabel": "13 dicembre 2026",
     "items": [
       {
         "kind": "Frontend",
@@ -14,10 +14,10 @@
           "name": "v1.2.0",
           "url": "https://github.com/fabiozagaria/expense-tracker-angular/tree/v1.2.0"
         },
-        "hash": "1428573",
-        "message": "Add an English overview and project links",
-        "dateLabel": "28 novembre 2026",
-        "url": "https://github.com/fabiozagaria/expense-tracker-angular/commit/1428573e2c5cffc136c83ff48d498eeb480fb728"
+        "hash": "63b4522",
+        "message": "Fix clipped amounts in mobile dashboard (#47)",
+        "dateLabel": "13 dicembre 2026",
+        "url": "https://github.com/fabiozagaria/expense-tracker-angular/commit/63b45229b5f2bc93f0810ba98bd96e21afc4bcea"
       }
     ]
   },
