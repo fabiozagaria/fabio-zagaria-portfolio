@@ -10,7 +10,7 @@ Verifica del 10 dicembre 2026. L’informativa pubblica è in
 | Consegna delle pagine e sicurezza | Richieste HTTP con IP e metadati tecnici a Vercel. Il portfolio genera file statici e non gestisce un archivio di log applicativo. | Si applicano i criteri del fornitore per i dati d’infrastruttura. La durata effettiva per il progetto va verificata. |
 | Lingua e tema | `portfolio-language` (`it`, `en`) e `color-theme` (`light`, `dark`). Solo LocalStorage, tramite scelta esplicita. | Fino a cancellazione dei dati del sito dal browser. |
 | Richieste via email | Indirizzo, messaggio, eventuali allegati e corrispondenza. Il link mailto apre il programma dell’utente. La casella pubblicata è Gmail. | Criterio nell’informativa: gestione e seguito della richiesta, salvi obblighi di legge o tutela di diritti. Fabio deve confermare questo criterio e applicarlo alla casella. |
-| Link esterni | Destinazioni come LinkedIn, GitHub, Instagram, Threads, TikTok e Discord ricevono la richiesta quando si segue il link. Font, immagini, documenti, video e dati dei progetti sono pubblicati con il sito. | Dopo la navigazione si applica l’informativa della destinazione. |
+| Link esterni | Destinazioni come LinkedIn, GitHub, Instagram, Threads, TikTok, YouTube e Discord ricevono la richiesta quando si segue il link. Font, immagini, documenti, video e dati dei progetti sono pubblicati con il sito. | Dopo la navigazione si applica l’informativa della destinazione. |
 
 ## Analytics, hosting e trasferimenti
 

@@ -63,6 +63,7 @@ describe('ContactComponent', () => {
       Instagram: ['https://www.instagram.com/zagariafabio.dev/', 'instagram'],
       Threads: ['https://www.threads.com/@zagariafabio.java', 'threads'],
       TikTok: ['https://www.tiktok.com/@fabiozagaria.dev', 'tiktok'],
+      YouTube: ['https://www.youtube.com/@fabiozagaria', 'youtube'],
     };
 
     for (const [name, [href, icon]] of Object.entries(profiles)) {
@@ -72,6 +73,15 @@ describe('ContactComponent', () => {
         Array.from(link?.querySelectorAll('img') ?? []).map((img) => img.getAttribute('src')),
       ).toEqual([`/assets/icons/${icon}-brand.svg`, `/assets/icons/${icon}-brand-dark.svg`]);
     }
+  });
+
+  it('shows the Discord username without a link, since no public profile URL exists', () => {
+    const card = element.querySelector('.c-contact__static') as HTMLElement;
+
+    expect(card.querySelector('strong')?.textContent?.trim()).toBe('Discord');
+    expect(card.querySelector('.c-contact__profile > span')?.textContent?.trim()).toBe('zaghy_dev');
+    expect(card.closest('a')).toBeNull();
+    expect(card.querySelector('img')?.getAttribute('src')).toBe('/assets/img/discord-symbol.svg');
   });
 
   it('titles the page like the others, without capitals', () => {
