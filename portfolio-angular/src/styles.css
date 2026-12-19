@@ -1211,7 +1211,7 @@ app-recent-badge {
   padding: 0;
   list-style: none;
 }
-.c-contact__places :is(a, .c-contact__static) {
+.c-contact__places :is(a, .c-contact__copy-card) {
   display: flex;
   align-items: center;
   gap: 0.875rem;
@@ -1223,12 +1223,21 @@ app-recent-badge {
   border-radius: var(--radius-md);
   text-decoration: none;
 }
-.c-contact__places a:is(:hover, :focus-visible) {
+.c-contact__places :is(a, .c-contact__copy-card):is(:hover, :focus-visible) {
   background: var(--calm-accent-soft);
 }
-.c-contact__places a:is(:hover, :focus-visible) strong {
+.c-contact__places :is(a, .c-contact__copy-card):is(:hover, :focus-visible) strong {
   text-decoration: underline;
   text-underline-offset: 0.2em;
+}
+.c-contact__copy-card {
+  width: 100%;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.c-contact__copy-card .c-contact__status {
+  min-height: 0;
 }
 .c-contact__brand {
   display: grid;

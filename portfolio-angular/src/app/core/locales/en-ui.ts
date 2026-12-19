@@ -251,6 +251,10 @@ export const enUi: Readonly<Record<string, string>> = {
   'Anteprima non disponibile. Apri l’immagine originale in una nuova scheda.':
     'Preview unavailable. Open the original image in a new tab.',
   'Indirizzo copiato': 'Email address copied',
+  'Nome utente copiato': 'Username copied',
+  'Copia il nome utente Discord negli appunti': 'Copy Discord username to clipboard',
+  'Non sono riuscito a copiare: ho selezionato il nome, copialo a mano':
+    'Could not copy: I selected the name, copy it by hand',
   'Non sono riuscito a copiare: ho selezionato l’indirizzo, copialo a mano':
     'Could not copy automatically. The address is selected for manual copying.',
   'CV aggiornato il': 'CV updated on',
