@@ -183,6 +183,7 @@ const PROFILES = {
   'instagram.com': 'Instagram',
   'threads.com': 'Threads',
   'tiktok.com': 'TikTok',
+  'youtube.com': 'YouTube',
 };
 const profileName = (url) => {
   const host = new URL(url).hostname.replace(/^www\./, '');

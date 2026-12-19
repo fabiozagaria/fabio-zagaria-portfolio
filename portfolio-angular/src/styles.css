@@ -1211,7 +1211,7 @@ app-recent-badge {
   padding: 0;
   list-style: none;
 }
-.c-contact__places a {
+.c-contact__places :is(a, .c-contact__static) {
   display: flex;
   align-items: center;
   gap: 0.875rem;

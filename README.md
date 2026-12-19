@@ -190,6 +190,8 @@ La stessa sequenza viene eseguita automaticamente sulle pull request e sui push 
 - Instagram: [@zagariafabio.dev](https://www.instagram.com/zagariafabio.dev/)
 - Threads: [@zagariafabio.java](https://www.threads.com/@zagariafabio.java)
 - TikTok: [@fabiozagaria.dev](https://www.tiktok.com/@fabiozagaria.dev)
+- YouTube: [@fabiozagaria](https://www.youtube.com/@fabiozagaria)
+- Discord: zaghy_dev (nome utente, senza link)
 
 ## Tema della pagina
 
