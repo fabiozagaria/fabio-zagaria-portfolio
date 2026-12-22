@@ -4,7 +4,9 @@ Aggiornamento 2026-11-27: la pagina «Intelligenza Umana» collega anche al serv
 
 Aggiornamento 2026-11-28: nuova rotta `/gioco`, pagina «Idle Project Blackhole» (nome provvisorio), eccezione richiesta da Fabio e registrata in `AGENTS.md`.
 
-Aggiornato: 2026-12-15
+Aggiornato: 2026-12-22
+
+Aggiornamento 2026-12-22: per Nocturna Parfumes la scheda presenta Angular 21 e Shopify Headless come architettura prevista per la sola V1. La descrizione del 15 dicembre è storica e non rappresenta più il piano della V1. Nessun rilascio attestato.
 
 Aggiornamento 2026-12-15 (richiesta di Fabio): Contatti dichiara anche la disponibilità per collaborazioni su singoli progetti, senza citare la partita IVA (non aperta). Nuova scheda «Nocturna Parfumes» (`nocturna-parfumes`, rotta `/projects/nocturna-parfumes`), prima della sezione Full Stack sopra Expense Tracker: software proprietario full stack e-commerce partito il 12 dicembre 2026, stato «In sviluppo». Fonte: `implementazioni/SOFTWARE_DESIGN.md` del repository privato `nocturna-business` (stato al 15 dicembre 2026). Esistono la struttura del backend Spring Boot con Java 25, la configurazione PostgreSQL con Flyway e un’anteprima Angular 21 con dati fittizi; architettura approvata il 15 dicembre (monolite modulare, vetrina e admin Angular separati); Spring Security, Auth0, Stripe Checkout, Cloudflare R2, Brevo, Sentry e Testcontainers sono marcati «previsto». Nessun link, nessun dettaglio commerciale, flusso dal carrello all’ordine tutto tratteggiato. La Home cerca Expense Tracker per id invece di prendere il primo progetto. CV italiano e inglese rigenerati con Career Ops (Nocturna in testa, MedTransit tolto, frase sulla disponibilità), `cv.data.ts` al 15 dicembre. `npm run test:ci` (164 test), `build:static`, `test:prerender` e `format:check` superati; scheda e Contatti controllati con screenshot Playwright.
 
