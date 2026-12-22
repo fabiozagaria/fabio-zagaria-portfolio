@@ -24,7 +24,7 @@ I tre progetti principali restano, nell’ordine: **Expense Tracker**, **JobFlow
 | Nocturna Parfumes | Codice privato, nessun link                                                                                                                                     |
 | Expense Tracker   | [expense-tracker-angular](https://github.com/fabiozagaria/expense-tracker-angular) · [expense-tracker-api](https://github.com/fabiozagaria/expense-tracker-api) |
 
-Nocturna Parfumes (dal 15 dicembre 2026) è la prima scheda di Full Stack: software proprietario e-commerce con codice privato, quindi solo dettagli tecnici, senza repository, demo né dati commerciali. Expense Tracker ha una sola scheda, con collegamenti distinti a frontend e backend e resta il progetto mostrato nella Home.
+Nocturna Parfumes (dal 15 dicembre 2026) è la prima scheda di Full Stack: e-commerce con codice privato e V1 prevista con Angular 21 e Shopify Headless, quindi solo dettagli tecnici, senza repository, demo né dati commerciali. Expense Tracker ha una sola scheda, con collegamenti distinti a frontend e backend e resta il progetto mostrato nella Home.
 
 ## Backend
 
