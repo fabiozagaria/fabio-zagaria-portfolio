@@ -1,4 +1,22 @@
 export const enData: Readonly<Record<string, string>> = {
+  '{b}E-commerce headless{/b} con codice privato, in sviluppo dal 12 dicembre 2026. Per la sola prima versione (V1) è previsto Angular 21 con Shopify Headless; le versioni successive potranno adottare un’architettura diversa.':
+    '{b}Headless e-commerce{/b} with private source code, in development since December 12, 2026. Angular 21 with headless Shopify is planned for the first version (V1) only; later versions may adopt a different architecture.',
+  '{b}V1 prevista:{/b} vetrina personalizzata in Angular 21 e funzionalità e-commerce affidate a Shopify in modalità headless':
+    '{b}Planned V1:{/b} custom Angular 21 storefront with e-commerce functionality provided by headless Shopify',
+  'Shopify Headless (previsto)':
+    'Shopify Headless (planned)',
+  'Vetrina Angular 21':
+    'Angular 21 storefront',
+  'Integrazione prevista con Shopify':
+    'Planned Shopify integration',
+  'Checkout gestito da Shopify':
+    'Checkout handled by Shopify',
+  'Flusso previsto per la V1, non attestato come implementato.':
+    'Planned V1 flow, not verified as implemented.',
+  'In sviluppo. Angular 21 e Shopify Headless sono previsti per la prima versione; nessun rilascio attestato.':
+    'In development. Angular 21 and headless Shopify are planned for the first version; no verified release.',
+  'Integrazione e verifica del flusso e-commerce della V1':
+    'Integration and verification of the V1 e-commerce flow',
   'Full stack · software proprietario e-commerce': 'Full stack · proprietary e-commerce software',
   '{b}Software proprietario full stack{/b} per un {b}e-commerce{/b}: vetrina pubblica, pannello di amministrazione e backend. Il progetto è partito il 12 dicembre 2026 e il codice è privato, quindi la scheda descrive {i}solo le scelte tecniche{/i}.':
     '{b}Proprietary full-stack software{/b} for an {b}e-commerce{/b} store: public storefront, admin panel and backend. The project started on December 12, 2026 and the code is private, so this card covers {i}technical choices only{/i}.',
