@@ -57,3 +57,5 @@ Eccezione richiesta da Fabio il 29 novembre 2026: la pagina «Intelligenza Umana
 
 
 Eccezione richiesta da Fabio il 15 dicembre 2026. La pagina Contatti dichiara, accanto ai ruoli da dipendente, la disponibilità per collaborazioni su singoli progetti (applicazioni web su misura). Fabio non ha la partita IVA: non nominarla e non parlare di consulenze finché non la apre. Nella sezione Full Stack, sopra Expense Tracker, c'è la scheda «Nocturna Parfumes», software proprietario full stack e-commerce partito il 12 dicembre 2026. Il codice è privato: nessun link ai repository `nocturna-*` né all'anteprima, nessun dettaglio commerciale (prezzi, clienti, fornitori, persone, metodi di pagamento offerti); solo scelte tecniche ricavate da `implementazioni/SOFTWARE_DESIGN.md` del repository privato `nocturna-business`, separando ciò che esiste da ciò che è previsto. La Home continua a mostrare Expense Tracker.
+
+Aggiornamento richiesto da Fabio il 22 dicembre 2026: la scheda Nocturna Parfumes descrive Angular 21 e Shopify Headless come architettura prevista per la sola V1, in sostituzione del piano precedente. Nessuna modifica alle regole di riservatezza.
