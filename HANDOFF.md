@@ -9,6 +9,12 @@
 - La PR #140 (scheda JobFlow 0.1.0, da un'altra sessione) è confluita in questo branch. Resta la sua regola «Notion non si usa più»; per la scheda di JobFlow vale il testo di questo branch, che collega soltanto il tag esistente `v0.1.0-alpha.1`: non serve aspettare il tag `v0.1.0`.
 - Aperto: il README dice in apertura che il portfolio è concluso dal 1° dicembre 2026, gli altri documenti e il sito dicono 21 novembre 2026. Sceglie Fabio.
 
+## JobFlow v0.1.0 — 2026-12-24
+
+- Branch `feature/jobflow-v0.1.0`. Scheda, storico e testi inglesi di JobFlow allineati alla v0.1.0; stato lasciato «In sviluppo» perché Fabio valuta una v0.2.
+- Prima del merge deve esistere su GitHub il tag `v0.1.0` di `job-flow`, altrimenti il link della versione dà 404.
+- CV non modificato: la voce JobFlow dice «Autonomo, in sviluppo», ancora vero.
+
 ## Aggiornamento quotidiano dei repository — 2026-12-24
 
 - Su richiesta di Fabio, `update-repository-commits.yml` passa da lunedì, mercoledì e venerdì a ogni giorno (`17 6 * * *`, UTC), con avvio manuale invariato. GitHub può avviare in ritardo le esecuzioni programmate. Il commit, e quindi il deploy Vercel, parte solo se i dati cambiano.
