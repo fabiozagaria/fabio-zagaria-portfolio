@@ -25,12 +25,13 @@ Un indirizzo che non esiste risponde 404 e mostra una pagina dedicata con il tem
 Testi in italiano e inglese, con selettore nell’header e italiano al primo accesso. Gli identificatori tecnici mantengono la grafia originale. Il PDF del curriculum segue la lingua scelta nell’header. Stile «Cielo dipinto», confermato dal proprietario il 20 novembre 2026: calmo, tenue e morbido, palette Calm acqua e salvia, Nunito, dark mode curata, animazioni lente e continue che rilassano (cielo stellato di notte e sole tra le nuvole di giorno, con pausa; risposte morbide al tocco), ispirate alla passione del proprietario per l'universo, quasi identico su smartphone e desktop. Nome e ruolo restano immediati e i progetti tecnici al centro.
 
 ## Evidence on Hand
-README.md, docs/CONTEXT.md, src/app/data sotto portfolio-angular, CV e attestato nei documenti pubblici. Il portfolio è concluso dal 21 novembre 2026 (modifiche solo per cambiamenti importanti, per scelta del proprietario). Nocturna Parfumes (e-commerce headless, codice privato; V1 prevista con Angular 21 e Shopify Headless) è in sviluppo dal 12 dicembre 2026; Expense Tracker ha scope funzionale concluso; AccessDesk e JobFlow sono in sviluppo; MedTransit è in progettazione, senza codice. Il collaudo dei progetti collegati non è attestato dal redesign.
+README.md, docs/CONTEXT.md, src/app/data sotto portfolio-angular, CV e attestato nei documenti pubblici. Il portfolio è concluso dal 21 novembre 2026 (modifiche solo per cambiamenti importanti, per scelta del proprietario). Nocturna Parfumes (e-commerce headless, codice privato; V1 prevista con Angular 21 e Shopify Headless) è in sviluppo dal 12 dicembre 2026; Expense Tracker ha scope funzionale concluso; JobFlow è in sviluppo, alla versione 0.1.0 con elaborazione simulata; AccessDesk è concluso come progetto di studio dal 3 dicembre 2026. Il collaudo dei progetti collegati non è attestato dal redesign.
 
 ## Product Principles
 - Il portfolio è concluso: non si ritocca, salvo cambiamenti importanti. Evitare nuovi redesign e rifiniture non richieste.
 - Mostrare prove tecniche concrete e lo stato reale di ciascun progetto.
-- Presentare lo stack nel profilo professionale con i marchi delle tecnologie già citate e indicare C++ come studio previsto.
+- Presentare lo stack nel profilo professionale con i marchi delle tecnologie già citate, diviso in linguaggi, framework, architettura, database, test e strumenti.
+- Dire per ogni progetto con quali tecnologie è fatto e come è strutturato, subito dopo la descrizione e con fatti ricavati dal codice.
 - Distinguere lavoro autonomo, formazione e laboratori assistiti.
 - Conservare architettura e funzionalità che già funzionano.
 - Tenere il CV allineato al portfolio: dopo ogni modifica importante si propone di aggiornarlo (regola in `docs/CV-DA-RIGENERARE.md`).

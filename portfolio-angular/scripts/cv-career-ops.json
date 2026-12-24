@@ -4,7 +4,7 @@
   "candidate": {
     "name": "Fabio Zagaria",
     "title": "Junior Java Backend Developer",
-    "location": "Roma",
+    "location": "Roma · Anno di nascita: 1999",
     "phone": "+39 366 719 1008",
     "email": "zagariafabio1999@gmail.com",
     "github": {
@@ -27,12 +27,11 @@
     "education": "Istruzione e formazione",
     "skills": "Competenze tecniche e lingue"
   },
-  "summary": "Junior Java Backend Developer con formazione Full Stack Web di 650 ore. Sviluppo API REST con Java, Spring Boot e PostgreSQL e interfacce Angular/TypeScript, con sicurezza, persistenza e test di integrazione. Disponibile anche per collaborazioni su progetto.",
+  "summary": "Junior Java Backend Developer con formazione Full Stack Web di 650 ore. Sviluppo API REST in Java e Spring Boot con architettura a livelli, sicurezza JWT, persistenza su PostgreSQL e test di integrazione, e le collego a interfacce Angular. Cerco un ruolo Junior Java Backend o Full Stack a Roma, ibrido o da remoto in Italia; disponibile anche per collaborazioni su progetto.",
   "experience": [
     {
-      "company": "Eraclya, Policlinico Gemelli",
+      "company": "Eraclya, Policlinico Gemelli, Roma",
       "role": "Portantino",
-      "location": "Roma",
       "dates": "Giu 2021 - in corso",
       "bullets": [
         "Trasporto pazienti e supporto operativo nel rispetto di procedure, urgenze e priorità variabili; coordinamento quotidiano con personale sanitario, tecnico e amministrativo."
@@ -45,28 +44,28 @@
       "url": "https://fabiozagaria.com/projects/nocturna-parfumes",
       "badge": "Proprietario, in sviluppo",
       "tech": "",
-      "description": "E-commerce full stack: monolite modulare Java 25/Spring Boot, PostgreSQL con Flyway, vetrina e admin Angular 21."
+      "description": "E-commerce con codice privato.\nArchitettura: headless, prevista per la prima versione, con vetrina Angular 21 e vendita affidata a Shopify."
     },
     {
       "name": "Expense Tracker",
       "url": "https://gestionale-spese.vercel.app/",
-      "tech": "Angular, Spring Boot, PostgreSQL",
-      "description": "Full stack per spese ed entrate: JWT con refresh token a rotazione, rate limiting, Flyway, Testcontainers e CI su GitHub Actions.",
+      "tech": "Tecnologie: Java 21, Spring Boot, Spring Security, JPA, PostgreSQL, Flyway, Angular 21, PrimeNG, Testcontainers, Docker, GitHub Actions",
+      "description": "Applicazione full stack per registrare spese ed entrate, con demo online.\nArchitettura: client Angular e API REST a livelli; JWT stateless con refresh token a rotazione; rate limiting; cache Redis.",
       "badge": "Concluso"
     },
     {
       "name": "JobFlow",
       "url": "https://github.com/fabiozagaria/job-flow",
       "badge": "Autonomo, in sviluppo",
-      "tech": "Java 21, Spring Boot, PostgreSQL",
-      "description": "Backend per job asincroni: API REST, JPA, Flyway, Swagger UI, Docker; worker dopo il commit. PDF e stati finali da completare."
+      "tech": "Tecnologie: Java 21, Spring Boot, Spring Data JPA, PostgreSQL, Flyway, MapStruct, Swagger UI, Docker, JUnit, Mockito",
+      "description": "Backend per lavori in background: il client crea un job e un worker lo porta a esito o errore. Elaborazione simulata.\nArchitettura: API REST a livelli; evento interno dopo il commit, worker asincrono e processor scelto dal tipo di job."
     },
     {
       "name": "AccessDesk",
       "url": "https://github.com/fabiozagaria/accessdesk-api",
       "badge": "Concluso",
-      "tech": "Java 21, Spring Boot, PostgreSQL",
-      "description": "Progetto di studio. API REST con JWT, Spring Security e locking ottimistico. Test API H2: isolamento, permessi e decisione ripetuta."
+      "tech": "Tecnologie: Java 21, Spring Boot, Spring Security, JPA/Hibernate, PostgreSQL, Flyway, MapStruct, Docker, test API su H2",
+      "description": "Progetto di studio: API per richieste di accesso ai software, inviate dai dipendenti e decise dai manager.\nArchitettura: API REST a livelli; filtro JWT personalizzato, ruoli e permessi sui metodi, locking ottimistico."
     }
   ],
   "education": [
@@ -86,38 +85,46 @@
       "title": "Diploma",
       "org": "ITIS A. Einstein",
       "year": "2018",
-      "description": "Informatica e Telecomunicazioni. 75/100. Telecomunicazioni."
+      "description": "Informatica e Telecomunicazioni. Voto: 75/100."
     }
   ],
   "skills": [
     {
-      "category": "Backend e dati",
-      "items": "Java 21, Spring Boot, Spring MVC, Spring Security, JWT, REST API, PostgreSQL, MySQL, Flyway, Redis (caching in memoria), SQL, JPA/Hibernate, Spring Data JPA"
+      "category": "Linguaggi",
+      "items": "Java 21, SQL, TypeScript, JavaScript, HTML5, CSS3"
     },
     {
-      "category": "Frontend",
-      "items": "Angular 21, TypeScript, JavaScript, Signals, Reactive Forms, HTML5, CSS3"
+      "category": "Framework backend",
+      "items": "Spring Boot 4.1, Spring MVC, Spring Security, Spring Data JPA, Hibernate, MapStruct"
+    },
+    {
+      "category": "Framework frontend",
+      "items": "Angular 21, RxJS, Signals, Reactive Forms, PrimeNG"
+    },
+    {
+      "category": "Architettura",
+      "items": "livelli controller, service e repository con DTO; API REST con OpenAPI; JWT stateless; eventi interni e worker asincroni"
+    },
+    {
+      "category": "Database",
+      "items": "PostgreSQL (approfondito da autodidatta), MySQL, Redis (cache), migrazioni Flyway"
     },
     {
       "category": "Test",
       "items": "JUnit, Mockito, Testcontainers, test di integrazione con Spring Boot"
     },
     {
-      "category": "Strumenti di sviluppo e DevOps",
+      "category": "Strumenti e DevOps",
       "items": "Git, GitHub, GitHub Actions (CI), Maven, Docker (containerizzazione e ambienti di sviluppo), Postman"
     },
     {
       "category": "AI e sviluppo assistito",
-      "items": "Claude Code (principale) con plugin e skill propri; MCP; ChatGPT; OpenAI Codex Desktop e Skills; coding agent."
-    },
-    {
-      "category": "Studio autonomo",
-      "items": "PostgreSQL in profondità; architettura software; prossimo approfondimento: C++"
+      "items": "Claude Code (principale) con plugin e skill propri; MCP; ChatGPT; OpenAI Codex Desktop e Skills; coding agent"
     },
     {
       "category": "Lingue",
-      "items": "Italiano madrelingua; inglese: comprensione B2, produzione e interazione B1"
+      "items": "Italiano madrelingua; inglese B1"
     }
   ],
-  "consent": "Ultimo aggiornamento: 15 dicembre 2026"
+  "consent": "Autorizzo il trattamento dei miei dati personali per la selezione del personale ai sensi del GDPR (Reg. UE 2016/679). Ultimo aggiornamento: 24 dicembre 2026"
 }

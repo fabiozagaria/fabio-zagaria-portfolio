@@ -13,7 +13,7 @@
       "permanent": true
     },
     {
-      "source": "/projects/:project(nocturna-parfumes|gestionale-spese|jobflow|medtransit|accessdesk|labtv|fakeflix|portfolio)/index.html",
+      "source": "/projects/:project(nocturna-parfumes|gestionale-spese|jobflow|accessdesk|labtv|fakeflix|portfolio)/index.html",
       "destination": "/projects/:project",
       "permanent": true
     },
@@ -37,7 +37,6 @@
       "destination": "/__pages/projects/gestionale-spese.html"
     },
     { "source": "/projects/jobflow", "destination": "/__pages/projects/jobflow.html" },
-    { "source": "/projects/medtransit", "destination": "/__pages/projects/medtransit.html" },
     { "source": "/projects/accessdesk", "destination": "/__pages/projects/accessdesk.html" },
     { "source": "/projects/labtv", "destination": "/__pages/projects/labtv.html" },
     { "source": "/projects/fakeflix", "destination": "/__pages/projects/fakeflix.html" },
@@ -139,15 +138,6 @@
         {
           "key": "Link",
           "value": "</projects/jobflow.md>; rel=\"alternate\"; type=\"text/markdown\", </llms.txt>; rel=\"describedby\""
-        }
-      ]
-    },
-    {
-      "source": "/projects/medtransit",
-      "headers": [
-        {
-          "key": "Link",
-          "value": "</projects/medtransit.md>; rel=\"alternate\"; type=\"text/markdown\", </llms.txt>; rel=\"describedby\""
         }
       ]
     },

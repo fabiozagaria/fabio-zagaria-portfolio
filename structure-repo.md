@@ -1,6 +1,6 @@
 # Struttura dei repository del portfolio
 
-Aggiornato: 29 novembre 2026.
+Aggiornato: 24 dicembre 2026.
 
 Il repository `curriculum-vitae-fabio-zagaria` va aggiornato con ogni nuova versione del CV (vedi `docs/CV-DA-RIGENERARE.md`).
 
@@ -28,11 +28,10 @@ Nocturna Parfumes (dal 15 dicembre 2026) è la prima scheda di Full Stack: e-com
 
 ## Backend
 
-| Progetto   | Repository                                                         |
-| ---------- | ------------------------------------------------------------------ |
-| JobFlow    | [job-flow](https://github.com/fabiozagaria/job-flow)               |
-| MedTransit | [med-transit-msa](https://github.com/fabiozagaria/med-transit-msa) |
-| AccessDesk | [accessdesk-api](https://github.com/fabiozagaria/accessdesk-api)   |
+| Progetto   | Repository                                                       |
+| ---------- | ---------------------------------------------------------------- |
+| JobFlow    | [job-flow](https://github.com/fabiozagaria/job-flow)             |
+| AccessDesk | [accessdesk-api](https://github.com/fabiozagaria/accessdesk-api) |
 
 ## Progetti Frontend del Corso
 
@@ -90,7 +89,7 @@ I due repository C++ sono raccolti in una sola scheda, con collegamenti distinti
 - [curriculum-vitae-fabio-zagaria](https://github.com/fabiozagaria/curriculum-vitae-fabio-zagaria)
 - [about-me](https://github.com/fabiozagaria/about-me)
 
-La pagina Progetti mostra **11 repository dichiarati** in **10 schede**. I sette repository di esercizi, i quattro repository di Intelligenza Umana e i quattro repository esclusi non vengono mostrati nelle schede; gli altri repository pubblici restano raggiungibili dal collegamento al profilo GitHub.
+La pagina Progetti mostra **10 repository dichiarati** in **10 schede**: Expense Tracker ne ha due, Nocturna Parfumes nessuno perché il codice è privato. I sette repository di esercizi, i quattro repository di Intelligenza Umana e i quattro repository esclusi non vengono mostrati nelle schede; gli altri repository pubblici restano raggiungibili dal collegamento al profilo GitHub.
 
 ## Aggiornamento della struttura
 

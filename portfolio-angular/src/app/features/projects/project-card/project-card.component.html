@@ -56,6 +56,30 @@
     }
     <p class="c-card__description" [innerHTML]="project.description | translate | rich"></p>
 
+    @if (detail) {
+      <h2 class="c-card__section-label" [id]="project.id + '-tech-title'">
+        {{ 'Tecnologie' | translate }}
+      </h2>
+    }
+    <div
+      class="c-card__tags"
+      role="group"
+      [attr.aria-label]="detail ? null : ('Tecnologie utilizzate' | translate)"
+      [attr.aria-labelledby]="detail ? project.id + '-tech-title' : null"
+    >
+      @for (tech of project.technologies; track tech) {
+        <span class="c-card__tag">{{ tech | translate }}</span>
+      }
+    </div>
+    @if (detail && project.architecture; as architecture) {
+      <h2 class="c-card__section-label">{{ 'Architettura' | translate }}</h2>
+      <ul class="c-card__highlights">
+        @for (part of architecture; track part) {
+          <li [innerHTML]="part | translate | rich"></li>
+        }
+      </ul>
+    }
+
     @if (detail && project.video; as video) {
       <section class="c-video" [attr.aria-labelledby]="project.id + '-video-title'">
         <figure class="c-video__player">
@@ -134,12 +158,14 @@
     }
 
     @if (detail && project.category !== 'Frontend') {
-      <h2 class="c-card__section-label">{{ 'Responsabilità e scelte tecniche' | translate }}</h2>
-      <ul class="c-card__highlights">
-        @for (highlight of project.highlights; track highlight) {
-          <li [innerHTML]="highlight | translate | rich"></li>
-        }
-      </ul>
+      @if (project.highlights.length) {
+        <h2 class="c-card__section-label">{{ 'Responsabilità e scelte tecniche' | translate }}</h2>
+        <ul class="c-card__highlights">
+          @for (highlight of project.highlights; track highlight) {
+            <li [innerHTML]="highlight | translate | rich"></li>
+          }
+        </ul>
+      }
 
       @if (project.decision; as decision) {
         <div class="c-card__decision">
@@ -184,12 +210,6 @@
         }
       </div>
     }
-
-    <div class="c-card__tags" role="group" [attr.aria-label]="'Tecnologie utilizzate' | translate">
-      @for (tech of project.technologies; track tech) {
-        <span class="c-card__tag">{{ tech | translate }}</span>
-      }
-    </div>
 
     @if (!detail || project.liveLink || project.apiDocsLink || project.repositories?.length) {
       <div class="c-card__actions">

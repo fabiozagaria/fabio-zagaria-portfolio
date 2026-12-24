@@ -48,7 +48,6 @@ export class StackMarqueeComponent {
       { name: 'Claude Code', logo: 'claude-code.svg' },
       { name: 'Codex', logo: 'codex.svg' },
       { name: 'MCP', logo: 'mcp.svg' },
-      { name: 'C++ (studio previsto)', logo: 'cpp.svg' },
     ],
   ];
 }

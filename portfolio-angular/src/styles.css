@@ -651,8 +651,7 @@ app-project-card > .c-card {
 .c-card__status[data-status='Concluso'] {
   color: var(--calm-good);
 }
-.c-card__status[data-status='In sviluppo'],
-.c-card__status[data-status='In progettazione'] {
+.c-card__status[data-status='In sviluppo'] {
   color: var(--clr-accent-yellow);
 }
 .c-card__description {
@@ -2096,6 +2095,12 @@ button,
   margin-top: var(--space-md);
   padding-top: var(--space-md);
   border-top: 1px solid var(--calm-line-soft);
+}
+/* Nella pagina del progetto il filetto e lo spazio li porta già il titolo «Tecnologie». */
+.c-card__section-label + .c-card__tags {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
 }
 .c-card__actions {
   margin-top: var(--space-sm);
