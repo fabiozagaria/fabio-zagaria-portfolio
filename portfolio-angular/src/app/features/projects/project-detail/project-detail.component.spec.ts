@@ -166,7 +166,7 @@ describe('ProjectDetailComponent', () => {
     const accessdesk = await render('accessdesk');
 
     expect(jobflow.querySelectorAll('.c-flow__step')).toHaveLength(6);
-    expect(jobflow.querySelectorAll('.c-flow__step[data-pending="true"]')).toHaveLength(1);
+    expect(jobflow.querySelectorAll('.c-flow__step[data-pending="true"]')).toHaveLength(0);
     expect(jobflow.querySelectorAll('.c-flow__step')[4].textContent).toContain('PROCESSING');
     expect(accessdesk.querySelectorAll('.c-flow__step')).toHaveLength(5);
     expect(accessdesk.querySelector('.c-shot__note')?.textContent).toContain(

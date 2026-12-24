@@ -64,15 +64,15 @@ describe('project history', () => {
     }
   });
 
-  it('records the move of the production database to Neon as the latest JobFlow update', () => {
+  it('records version 0.1.0 as the latest JobFlow update', () => {
     const jobFlow = projects.find((project) => project.id === 'jobflow');
 
-    expect(jobFlow?.latestUpdate?.datetime).toBe('2026-11-19');
-    expect(jobFlow?.latestUpdate?.items?.[0].hash).toBe('7d4e50e');
-    expect(PROJECT_HISTORY['jobflow'][0].datetime.slice(0, 10)).toBe('2026-11-19');
-    expect(PROJECT_HISTORY['jobflow'][0].sources[0].url).toContain('7d4e50e');
-    expect(PROJECT_HISTORY['jobflow'][1].sources[0].url).toContain('bd51a42');
-    expect(PROJECT_HISTORY['jobflow'][2].sources[0].url).toContain('2c1c42d');
+    expect(jobFlow?.latestUpdate?.datetime).toBe('2026-12-24');
+    expect(jobFlow?.latestUpdate?.items?.[0].hash).toBe('1cd0065');
+    expect(PROJECT_HISTORY['jobflow'][0].datetime.slice(0, 10)).toBe('2026-12-24');
+    expect(PROJECT_HISTORY['jobflow'][0].sources[0].url).toContain('1cd0065');
+    expect(PROJECT_HISTORY['jobflow'][1].sources[0].url).toContain('567b383');
+    expect(PROJECT_HISTORY['jobflow'][2].sources[0].url).toContain('7d4e50e');
   });
 });
 

@@ -1,3 +1,9 @@
+## JobFlow v0.1.0 — 2026-12-24
+
+- Branch `feature/jobflow-v0.1.0`. Scheda, storico e testi inglesi di JobFlow allineati alla v0.1.0; stato lasciato «In sviluppo» perché Fabio valuta una v0.2.
+- Prima del merge deve esistere su GitHub il tag `v0.1.0` di `job-flow`, altrimenti il link della versione dà 404.
+- CV non modificato: la voce JobFlow dice «Autonomo, in sviluppo», ancora vero.
+
 ## Collaborazioni e Nocturna Parfumes — 2026-12-15
 
 - Branch `agent/gracious-heisenberg-u7pxd6`. Contatti: seconda frase sulle collaborazioni su singoli progetti (IT/EN), senza partita IVA. Progetti: scheda «Nocturna Parfumes» sopra Expense Tracker in Full Stack, solo dettagli tecnici, codice privato senza link. Rotta, `vercel.json` (rewrite e header `Link`) e `sitemap.xml` aggiornati.

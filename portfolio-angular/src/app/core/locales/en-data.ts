@@ -3,14 +3,10 @@ export const enData: Readonly<Record<string, string>> = {
     '{b}Headless e-commerce{/b} with private source code, in development since December 12, 2026. Angular 21 with headless Shopify is planned for the first version (V1) only; later versions may adopt a different architecture.',
   '{b}V1 prevista:{/b} vetrina personalizzata in Angular 21 e funzionalità e-commerce affidate a Shopify in modalità headless':
     '{b}Planned V1:{/b} custom Angular 21 storefront with e-commerce functionality provided by headless Shopify',
-  'Shopify Headless (previsto)':
-    'Shopify Headless (planned)',
-  'Vetrina Angular 21':
-    'Angular 21 storefront',
-  'Integrazione prevista con Shopify':
-    'Planned Shopify integration',
-  'Checkout gestito da Shopify':
-    'Checkout handled by Shopify',
+  'Shopify Headless (previsto)': 'Shopify Headless (planned)',
+  'Vetrina Angular 21': 'Angular 21 storefront',
+  'Integrazione prevista con Shopify': 'Planned Shopify integration',
+  'Checkout gestito da Shopify': 'Checkout handled by Shopify',
   'Flusso previsto per la V1, non attestato come implementato.':
     'Planned V1 flow, not verified as implemented.',
   'In sviluppo. Angular 21 e Shopify Headless sono previsti per la prima versione; nessun rilascio attestato.':
@@ -131,44 +127,46 @@ export const enData: Readonly<Record<string, string>> = {
   'Pagina di accesso di Expense Tracker nel tema chiaro, con il pulsante Prova la demo, l’avviso sul primo avvio del server e il grafico a barre delle finanze.':
     "Expense Tracker sign-in in light mode, with a Try the demo button, a notice about the server's initial startup, and a finance bar chart.",
   'Demo full stack': 'Full-stack demo',
-  'Backend · API e persistenza dei job': 'Backend · job API and persistence',
-  '{b}Backend{/b} per creare e consultare job tramite {b}API REST{/b}, con validazione e persistenza {b}JPA{/b} su {b}PostgreSQL{/b}. Il lavoro associato descrive {i}una futura generazione di PDF{/i}.':
-    '{b}Backend{/b} for creating and retrieving jobs through a {b}REST API{/b}, with validation and {b}JPA{/b} persistence on {b}PostgreSQL{/b}. The associated work describes {i}future PDF generation{/i}.',
+  'Backend · job asincroni con worker': 'Backend · asynchronous jobs with a worker',
+  '{b}Backend{/b} che accetta job tramite {b}API REST{/b}, li elabora in background con un {b}worker asincrono{/b} e ne conserva esito e risultato su {b}PostgreSQL{/b}. Tre tipi di lavoro (PDF, JPG → PNG, URL YouTube → MP3), {i}simulati{/i}: nessun file viene generato.':
+    '{b}Backend{/b} that accepts jobs through a {b}REST API{/b}, processes them in the background with an {b}asynchronous worker{/b}, and stores outcomes and results in {b}PostgreSQL{/b}. It has three job types (PDF, JPG → PNG, YouTube URL → MP3), all {i}simulated{/i}, so no files are generated.',
   '{b}Dominio Job{/b} con stati CREATED, PROCESSING, COMPLETED e FAILED':
     '{b}Job domain{/b} with CREATED, PROCESSING, COMPLETED, and FAILED states',
-  '{b}POST /jobs{/b} con DTO validato, risposta 201 Created e header Location; GET /jobs/{id} per la consultazione':
-    '{b}POST /jobs{/b} with a validated DTO, a 201 Created response, and a Location header. GET /jobs/{id} retrieves jobs',
-  '{b}Persistenza JPA/PostgreSQL{/b} di Job e GeneratePdfWork con cascade PERSIST; schema versionato con Flyway e Hibernate in validate':
-    '{b}JPA/PostgreSQL persistence{/b} for Job and GeneratePdfWork with cascade PERSIST, schema versioning via Flyway, and Hibernate in validate mode',
-  '{b}JobCreatedEvent{/b} pubblicato dopo il salvataggio e JobWorker asincrono (@Async con @TransactionalEventListener) che porta il job da CREATED a PROCESSING':
-    '{b}JobCreatedEvent{/b} is published after saving. An asynchronous JobWorker (@Async with @TransactionalEventListener) moves the job from CREATED to PROCESSING',
+  '{b}Un endpoint per tipo di lavoro{/b} (/jobs/pdf, /jobs/image, /jobs/audio) con DTO validato, risposta 201 Created e header Location; GET /jobs/{id} per stato e risultato':
+    '{b}One endpoint per job type{/b} (/jobs/pdf, /jobs/image, /jobs/audio) with a validated DTO, a 201 Created response, and a Location header. GET /jobs/{id} returns status and result',
+  '{b}Persistenza JPA/PostgreSQL{/b} di job, input e risultati con ereditarietà JOINED; schema versionato con Flyway e Hibernate in validate':
+    '{b}JPA/PostgreSQL persistence{/b} for jobs, inputs, and results with JOINED inheritance, schema versioning via Flyway, and Hibernate in validate mode',
+  '{b}JobWorker asincrono{/b} (@Async con @TransactionalEventListener) che porta il job fino a COMPLETED o FAILED; {b}ProcessorRegistry{/b} sceglie il processor dal tipo di input':
+    '{b}Asynchronous JobWorker{/b} (@Async with @TransactionalEventListener) that takes each job to COMPLETED or FAILED. {b}ProcessorRegistry{/b} selects the processor from the input type',
   '{b}Immagine Docker{/b} pubblicata su Render con documentazione Swagger UI':
     '{b}Docker image{/b} deployed to Render with Swagger UI documentation',
-  '{b}Mapping{/b} con MapStruct e test unitari di JobService e JobController':
-    '{b}Mapping{/b} with MapStruct and unit tests for JobService and JobController',
-  'Dal POST al worker': 'From POST to the worker',
+  '{b}66 test{/b}, unitari e d’integrazione su PostgreSQL; mapping con MapStruct':
+    '{b}66 tests{/b}, covering units and PostgreSQL integration, with MapStruct mapping',
+  'Dal POST al risultato': 'From POST to result',
   'DTO validato, 201 Created': 'Validated DTO, 201 Created',
   'Persistenza JPA/PostgreSQL': 'JPA/PostgreSQL persistence',
   'Pubblicato dopo il salvataggio': 'Published after saving',
-  'Verificato a runtime': 'Verified at runtime',
+  'ProcessorRegistry sceglie il processor': 'ProcessorRegistry selects the processor',
   'Da realizzare': 'Planned',
-  'Schema ricavato dal codice. Il passaggio a PROCESSING è verificato a runtime; COMPLETED e FAILED restano da realizzare.':
-    'Diagram based on the code. The transition to PROCESSING is verified at runtime. COMPLETED and FAILED are still to be implemented.',
+  'Schema ricavato dal codice. L’intero percorso è verificato in locale; i processor sono simulati.':
+    'Diagram based on the code. The full path is verified locally. The processors are simulated.',
   'In sviluppo': 'In development',
-  'Pubblicato su Render con Swagger UI (piano gratuito: il primo accesso può richiedere attesa), su PostgreSQL con migrazioni Flyway. In locale sono verificati POST /jobs (201), GET /jobs/{id} (200 e 404) e il passaggio asincrono da CREATED a PROCESSING; online sono verificati Swagger UI e la risposta 404 di GET /jobs/{id}.':
-    'Deployed to Render with Swagger UI (the free tier may take time to start) and PostgreSQL with Flyway migrations. Local checks cover POST /jobs (201), GET /jobs/{id} (200 and 404), and the asynchronous transition from CREATED to PROCESSING. Swagger UI and the 404 response from GET /jobs/{id} have been verified online.',
+  'Pubblicato su Render con Swagger UI (piano gratuito: il primo accesso può richiedere attesa), su PostgreSQL con migrazioni Flyway. La v0.1.0 è completa: in locale un job per ogni tipo arriva a COMPLETED e i 66 test passano. Online erano stati verificati Swagger UI e la risposta 404 di GET /jobs/{id} di una versione precedente.':
+    'Deployed to Render with Swagger UI (the free tier may take time to start) and PostgreSQL with Flyway migrations. v0.1.0 is complete, with one job of each type reaching COMPLETED locally and all 66 tests passing. Swagger UI and the 404 response from GET /jobs/{id} were verified online on an earlier version.',
   'Verificare la connessione al database PostgreSQL su Neon e il deploy su Render con il profilo neon, scelto il 19 novembre 2026 al posto del PostgreSQL Free di Render che scadeva dopo 30 giorni':
     'Verify the connection to PostgreSQL on Neon and the Render deployment using the neon profile, chosen on November 19, 2026 to replace Render Free PostgreSQL, which expired after 30 days',
-  'Completamento dei job fino a COMPLETED o FAILED': 'Take jobs through to COMPLETED or FAILED',
-  'ProcessorRegistry e generazione PDF': 'ProcessorRegistry and PDF generation',
-  'Sposta il database di produzione su Neon: profilo neon con TLS verificato e pool ridotto, docker-entrypoint.sh che ricava le credenziali da DATABASE_URL e rifiuta un URL JDBC, render.yaml senza il database di Render, neon.ts per la CLI Neon. La versione nel pom resta 0.1.0-alpha.1 e non ci sono nuovi tag.':
-    'Moves the production database to Neon: neon profile with verified TLS and a smaller pool, docker-entrypoint.sh reading credentials from DATABASE_URL and rejecting JDBC URLs, render.yaml without the Render database, and neon.ts for the Neon CLI. The POM stays at 0.1.0-alpha.1 and there are no new tags.',
-  'Salvare un nuovo job insieme al lavoro che descrive, mantenendo distinte le responsabilità.':
-    'Save a new job with the work it describes while keeping responsibilities separate.',
-  'Job possiede GeneratePdfWork; cascade PERSIST salva il nuovo Work insieme al Job.':
-    'Job owns GeneratePdfWork, and cascade PERSIST saves the new work with the job.',
-  'Il cascade è limitato alla creazione: aggiornamenti e rimozioni richiedono una gestione esplicita.':
-    'The cascade applies only on creation. Updates and deletions require explicit handling.',
+  'Recupero dei job rimasti in attesa o in lavorazione dopo un riavvio':
+    'Recover jobs left waiting or in progress after a restart',
+  'Elaborazioni reali al posto di quelle simulate':
+    'Replace simulated processing with real processing',
+  'Chiude la v0.1: ProcessorRegistry al posto del cast nel worker, job JPG → PNG e URL YouTube → MP3 simulati accanto al PDF, testo del PDF fino a 500 caratteri. POST /jobs è sostituito da un endpoint per tipo di lavoro.':
+    'Completes v0.1 with ProcessorRegistry replacing the cast in the worker, simulated JPG → PNG and YouTube URL → MP3 jobs alongside PDF, and PDF text up to 500 characters. One endpoint per job type replaces POST /jobs.',
+  'Aggiungere nuovi tipi di lavoro senza modificare il worker.':
+    'Adding new job types without changing the worker.',
+  'Ogni processor dichiara il tipo di input che gestisce; ProcessorRegistry li indicizza all’avvio e il worker chiede quello giusto.':
+    'Each processor declares the input type it handles. ProcessorRegistry indexes them at startup, and the worker asks for the right one.',
+  'Un cast non verificabile dal compilatore resta confinato nel registry; i job in coda sono in memoria e un riavvio li lascia fermi.':
+    'One cast the compiler cannot verify stays confined to the registry. Queued jobs are held in memory, so a restart leaves them stuck.',
   'Backend · microservizi ed eventi con Kafka': 'Backend · microservices and Kafka events',
   '{b}Sistema a microservizi{/b} per le richieste di trasporto interno in un ospedale, con {i}dati fittizi{/i}: un reparto chiede un trasporto, il sistema lo assegna a un operatore per priorità e turno e avvisa tutti a ogni cambio di stato. Il progetto è in fase di progettazione: il design è approvato, il codice non c’è ancora.':
     'A {b}microservices system{/b} for internal hospital transport requests, using {i}fictional data{/i}. A department requests transport, the system assigns it by priority and staff shift, and everyone is notified when its status changes. The design is approved. Implementation has yet to start.',
@@ -292,6 +290,14 @@ export const enData: Readonly<Record<string, string>> = {
     'Checks on physical phones, with a screen reader, and with Lighthouse after the redesign are still pending',
   'Home del portfolio nel tema chiaro: nome su un cielo con il sole e nuvole, scheda con stack, sede e formazione.':
     'Portfolio home in light mode: the name against a sunny, cloudy sky, alongside a panel with the tech stack, location, and training.',
+  'Versione v0.1.0': 'Version v0.1.0',
+  'Chiusa la v0.1: ProcessorRegistry trova il processor dal tipo di input, si aggiungono i job simulati JPG → PNG e URL YouTube → MP3 e un endpoint per tipo sostituisce POST /jobs. 66 test passati in locale; migrazioni su Neon non ancora verificate.':
+    'Completes v0.1. ProcessorRegistry finds the processor from the input type, simulated JPG → PNG and YouTube URL → MP3 jobs are added, and one endpoint per type replaces POST /jobs. 66 tests passed locally. The migrations have yet to be verified on Neon.',
+  'Ciclo completo del worker': 'Complete worker lifecycle',
+  'Il worker chiama un processor PDF simulato e registra COMPLETED con il risultato o FAILED con il motivo. Al massimo cinque job in lavorazione insieme; gli altri aspettano in ordine di arrivo.':
+    'The worker calls a simulated PDF processor and records COMPLETED with the result or FAILED with the reason. At most five jobs run at once while the others wait in arrival order.',
+  'POST /jobs/{tipo}': 'POST /jobs/{type}',
+  'Risultato o motivo salvati': 'Result or failure reason saved',
   'Database di produzione su Neon': 'Production database on Neon',
   'Il database di produzione passa dal PostgreSQL Free di Render, che scadeva dopo 30 giorni, a PostgreSQL su Neon: profilo neon con TLS verify-full e al massimo 3 connessioni, docker-entrypoint.sh che ricava le credenziali da DATABASE_URL e ferma l’avvio con un URL JDBC. Connessione al database Neon reale e deploy su Render non ancora verificati.':
     'The production database moves from Render Free PostgreSQL, which expired after 30 days, to PostgreSQL on Neon. The neon profile uses TLS verify-full and at most three connections. docker-entrypoint.sh reads credentials from DATABASE_URL and stops startup if given a JDBC URL. The connection to the live Neon database and deployment to Render have yet to be verified.',

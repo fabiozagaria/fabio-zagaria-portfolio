@@ -16,6 +16,33 @@ export interface PortfolioHistoryEntry {
 export const PROJECT_HISTORY: Readonly<Record<string, readonly PortfolioHistoryEntry[]>> = {
   jobflow: [
     {
+      datetime: '2026-12-24T08:30:50+01:00',
+      dateLabel: '24 dicembre 2026, 08:30',
+      title: 'Versione v0.1.0',
+      version: 'v0.1.0',
+      summary:
+        'Chiusa la v0.1: ProcessorRegistry trova il processor dal tipo di input, si aggiungono i job simulati JPG → PNG e URL YouTube → MP3 e un endpoint per tipo sostituisce POST /jobs. 66 test passati in locale; migrazioni su Neon non ancora verificate.',
+      sources: [
+        {
+          label: 'Commit',
+          url: 'https://github.com/fabiozagaria/job-flow/commit/1cd0065f02a983729cfb2c5a43025125e3288333',
+        },
+      ],
+    },
+    {
+      datetime: '2026-12-22T07:49:00+01:00',
+      dateLabel: '22 dicembre 2026, 07:49',
+      title: 'Ciclo completo del worker',
+      summary:
+        'Il worker chiama un processor PDF simulato e registra COMPLETED con il risultato o FAILED con il motivo. Al massimo cinque job in lavorazione insieme; gli altri aspettano in ordine di arrivo.',
+      sources: [
+        {
+          label: 'Commit',
+          url: 'https://github.com/fabiozagaria/job-flow/commit/567b383bfc9a7e84cbcd6ac8771a9080888282bc',
+        },
+      ],
+    },
+    {
       datetime: '2026-11-19T20:18:10+01:00',
       dateLabel: '19 novembre 2026, 20:18',
       title: 'Database di produzione su Neon',
