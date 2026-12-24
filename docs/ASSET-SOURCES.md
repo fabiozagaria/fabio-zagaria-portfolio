@@ -11,7 +11,6 @@ I percorsi sono relativi a `portfolio-angular/src/assets`. I marchi identificano
 | `stack/angular.svg` | [Sorgente](https://raw.githubusercontent.com/devicons/devicon/master/icons/angular/angular-original.svg) |
 | `stack/claude-code.svg` | [Sorgente](https://raw.githubusercontent.com/lobehub/lobe-icons/master/packages/static-svg/icons/claudecode-color.svg) |
 | `stack/codex.svg` | [Sorgente](https://raw.githubusercontent.com/lobehub/lobe-icons/master/packages/static-svg/icons/codex-color.svg) |
-| `stack/cpp.svg` | [Sorgente](https://raw.githubusercontent.com/devicons/devicon/master/icons/cplusplus/cplusplus-original.svg) |
 | `stack/css.svg` | [Sorgente](https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/css.svg) |
 | `stack/docker.svg` | [Sorgente](https://raw.githubusercontent.com/devicons/devicon/master/icons/docker/docker-original.svg) |
 | `stack/flyway.svg` | [Sorgente](https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/flyway.svg) |

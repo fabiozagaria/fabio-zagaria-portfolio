@@ -19,7 +19,7 @@ template Angular (profilo, percorso, IU, contatti) ───┘                 
 
 - Nessun file Markdown o JSON si scrive a mano. `llms.txt` non è più un sorgente: si genera dall'HTML prerenderizzato a ogni build, su Vercel (`npm run build:static`) e su Netlify (`npm run ai:generate` dopo la build).
 - Il Markdown di una pagina contiene ciò che la pagina espone all'accessibility tree. Sono esclusi `aria-hidden="true"`, `hidden`, immagini con `alt=""`, `nav`, pulsanti, canvas, SVG, iframe e video. Il nome dei link è il loro nome accessibile, senza l'avviso «nuova scheda».
-- `data-agent-skip` esclude contenuti veri solo nel momento della build o puramente di interfaccia. Oggi lo usa il badge «Commit recente · N giorni fa», la cui età è calcolata durante il prerender (decisione nella scheda Notion del 1 dicembre 2026). La data assoluta dell'ultimo aggiornamento resta nel Markdown.
+- `data-agent-skip` esclude contenuti veri solo nel momento della build o puramente di interfaccia. Oggi lo usa il badge «Commit recente · N giorni fa», la cui età è calcolata durante il prerender (decisione del 1 dicembre 2026 in `docs/DECISIONS.md`). La data assoluta dell'ultimo aggiornamento resta nel Markdown.
 - `data-link-kind` (`demo`, `api-docs`, `repository`) e `data-status` sulle schede progetto rendono esplicita la semantica che `llms.txt` riporta.
 
 ## Cosa trova un agente

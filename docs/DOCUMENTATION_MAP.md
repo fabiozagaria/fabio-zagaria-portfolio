@@ -15,7 +15,8 @@
 - portfolio-angular/scripts/check-ai-files.mjs: verifica la parità tra HTML, Markdown, `llms.txt`, `llms-full.txt` e header `Link` di `vercel.json`.
 - portfolio-angular/scripts/check-prerender.mjs: verifica contenuto e metadati dei documenti emessi dalla build.
 - portfolio-angular/scripts/prepare-static.mjs: dispone gli HTML nelle destinazioni interne delle rewrite Vercel.
-- portfolio-angular/src/app/core/locales/: cataloghi di traduzione dei testi e dei dati del sito.
+- portfolio-angular/src/app/core/locales/: cataloghi di traduzione dei testi e dei dati del sito. `language.service.spec.ts` verifica che le frasi di progetti e storico abbiano la traduzione inglese.
+- portfolio-angular/src/app/data/projects.data.ts: schede dei progetti; il campo `architecture` descrive come è fatto ogni progetto e va ricavato dal suo repository.
 - docs/ASSET-SOURCES.md: provenienza di loghi e bandiere e varianti ridotte del ritratto.
 - portfolio-angular/scripts/repository-updates.mjs, portfolio-angular/src/assets/data/repository-updates.json e .github/workflows/update-repository-commits.yml: aggiornamento automatico dei commit mostrati in Progetti.
 - portfolio-angular/src/app/data/portfolio-repositories.json: elenco ordinato esplicito dei repository interrogati dall’aggiornamento GitHub.
