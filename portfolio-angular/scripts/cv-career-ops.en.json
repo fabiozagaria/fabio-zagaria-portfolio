@@ -27,12 +27,11 @@
     "education": "Education",
     "skills": "Skills"
   },
-  "summary": "Junior Java Backend Developer with 650 hours of full-stack web training. I build REST APIs with Java, Spring Boot, and PostgreSQL, and Angular/TypeScript interfaces, with security, persistence, and integration tests. Also open to project-based work.",
+  "summary": "Junior Java Backend Developer with 650 hours of full-stack web training. I build layered REST APIs with Java and Spring Boot, JWT security, PostgreSQL persistence, and integration tests, and connect them to Angular interfaces. Seeking a Junior Java Backend or Full Stack role in Rome, hybrid or remote within Italy. Also open to project-based work.",
   "experience": [
     {
-      "company": "Eraclya, Policlinico Gemelli",
+      "company": "Eraclya, Policlinico Gemelli, Rome",
       "role": "Hospital Porter",
-      "location": "Rome, Italy",
       "dates": "Jun 2021 - Present",
       "bullets": [
         "Transport patients and support hospital operations under changing priorities and procedures. Coordinate daily with clinical, technical, and administrative staff."
@@ -45,28 +44,28 @@
       "url": "https://fabiozagaria.com/projects/nocturna-parfumes",
       "badge": "Proprietary, in development",
       "tech": "",
-      "description": "Full-stack e-commerce: Java 25/Spring Boot modular monolith, PostgreSQL with Flyway, Angular 21 storefront and admin."
+      "description": "E-commerce store with private source code.\nArchitecture: headless, planned for the first version, with an Angular 21 storefront and sales handled by Shopify."
     },
     {
       "name": "Expense Tracker",
       "url": "https://gestionale-spese.vercel.app/",
-      "tech": "Angular, Spring Boot, PostgreSQL",
-      "description": "Full-stack income and expense tracker with JWT refresh-token rotation, rate limiting, Flyway, Testcontainers, and GitHub Actions CI.",
+      "tech": "Technologies: Java 21, Spring Boot, Spring Security, JPA, PostgreSQL, Flyway, Angular 21, PrimeNG, Testcontainers, Docker, GitHub Actions",
+      "description": "Full-stack application for tracking income and expenses, with a live demo.\nArchitecture: Angular client and layered REST API; stateless JWT with refresh-token rotation; rate limiting; Redis cache.",
       "badge": "Completed"
     },
     {
       "name": "JobFlow",
       "url": "https://github.com/fabiozagaria/job-flow",
       "badge": "Independent, in development",
-      "tech": "Java 21, Spring Boot, PostgreSQL",
-      "description": "Asynchronous job API with JPA, Flyway, Swagger UI, and Docker. Worker runs after commit. PDF generation and final states are pending."
+      "tech": "Technologies: Java 21, Spring Boot, Spring Data JPA, PostgreSQL, Flyway, MapStruct, Swagger UI, Docker, JUnit, Mockito",
+      "description": "Backend for background jobs: a client creates a job and a worker takes it to completion or failure. Processing is simulated.\nArchitecture: layered REST API; internal event after commit, asynchronous worker, and a processor selected by job type."
     },
     {
       "name": "AccessDesk",
       "url": "https://github.com/fabiozagaria/accessdesk-api",
       "badge": "Completed",
-      "tech": "Java 21, Spring Boot, PostgreSQL",
-      "description": "Study project. REST API with JWT, Spring Security and optimistic locking. H2 API tests: isolation, permissions, repeated decisions."
+      "tech": "Technologies: Java 21, Spring Boot, Spring Security, JPA/Hibernate, PostgreSQL, Flyway, MapStruct, Docker, API tests on H2",
+      "description": "Study project: API for software access requests, submitted by employees and decided by managers.\nArchitecture: layered REST API; custom JWT filter, method-level roles and permissions, optimistic locking."
     }
   ],
   "education": [
@@ -91,19 +90,31 @@
   ],
   "skills": [
     {
-      "category": "Backend and Data",
-      "items": "Java 21, Spring Boot, Spring MVC, Spring Security, JWT, REST APIs, PostgreSQL, MySQL, Flyway, Redis caching, SQL, JPA/Hibernate, Spring Data JPA"
+      "category": "Programming Languages",
+      "items": "Java 21, SQL, TypeScript, JavaScript, HTML5, CSS3"
     },
     {
-      "category": "Frontend",
-      "items": "Angular 21, TypeScript, JavaScript, Signals, Reactive Forms, HTML5, CSS3"
+      "category": "Backend Frameworks",
+      "items": "Spring Boot 4.1, Spring MVC, Spring Security, Spring Data JPA, Hibernate, MapStruct"
+    },
+    {
+      "category": "Frontend Frameworks",
+      "items": "Angular 21, RxJS, Signals, Reactive Forms, PrimeNG"
+    },
+    {
+      "category": "Architecture",
+      "items": "controller, service, and repository layers with DTOs; REST APIs with OpenAPI; stateless JWT; internal events and async workers"
+    },
+    {
+      "category": "Databases",
+      "items": "PostgreSQL (studied independently in depth), MySQL, Redis (caching), Flyway migrations"
     },
     {
       "category": "Testing",
       "items": "JUnit, Mockito, Testcontainers, Spring Boot integration tests"
     },
     {
-      "category": "Development Tools and DevOps",
+      "category": "Tools and DevOps",
       "items": "Git, GitHub, GitHub Actions (CI), Maven, Docker for containers and development environments, Postman"
     },
     {
@@ -111,13 +122,9 @@
       "items": "Claude Code (primary), custom plugins and skills, MCP, ChatGPT, OpenAI Codex Desktop/Skills, coding agents"
     },
     {
-      "category": "Independent Study",
-      "items": "PostgreSQL in depth and software architecture. C++ is planned."
-    },
-    {
       "category": "Languages",
-      "items": "Italian (native); English (B2 comprehension, B1 production and interaction)"
+      "items": "Italian (native); English (B1)"
     }
   ],
-  "consent": "Last updated: 15 December 2026"
+  "consent": "I consent to the processing of my personal data for recruitment purposes under the GDPR (Regulation (EU) 2016/679). Last updated: 24 December 2026"
 }
