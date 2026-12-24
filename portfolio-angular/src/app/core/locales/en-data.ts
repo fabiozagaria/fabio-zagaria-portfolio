@@ -3,14 +3,10 @@ export const enData: Readonly<Record<string, string>> = {
     '{b}Headless e-commerce{/b} with private source code, in development since December 12, 2026. Angular 21 with headless Shopify is planned for the first version (V1) only; later versions may adopt a different architecture.',
   '{b}V1 prevista:{/b} vetrina personalizzata in Angular 21 e funzionalità e-commerce affidate a Shopify in modalità headless':
     '{b}Planned V1:{/b} custom Angular 21 storefront with e-commerce functionality provided by headless Shopify',
-  'Shopify Headless (previsto)':
-    'Shopify Headless (planned)',
-  'Vetrina Angular 21':
-    'Angular 21 storefront',
-  'Integrazione prevista con Shopify':
-    'Planned Shopify integration',
-  'Checkout gestito da Shopify':
-    'Checkout handled by Shopify',
+  'Shopify Headless (previsto)': 'Shopify Headless (planned)',
+  'Vetrina Angular 21': 'Angular 21 storefront',
+  'Integrazione prevista con Shopify': 'Planned Shopify integration',
+  'Checkout gestito da Shopify': 'Checkout handled by Shopify',
   'Flusso previsto per la V1, non attestato come implementato.':
     'Planned V1 flow, not verified as implemented.',
   'In sviluppo. Angular 21 e Shopify Headless sono previsti per la prima versione; nessun rilascio attestato.':

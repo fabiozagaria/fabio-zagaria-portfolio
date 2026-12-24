@@ -1,3 +1,9 @@
+## Aggiornamento quotidiano dei repository — 2026-12-24
+
+- Su richiesta di Fabio, `update-repository-commits.yml` passa da lunedì, mercoledì e venerdì a ogni giorno (`17 6 * * *`, UTC), con avvio manuale invariato. GitHub può avviare in ritardo le esecuzioni programmate. Il commit, e quindi il deploy Vercel, parte solo se i dati cambiano.
+- README e `docs/CONTEXT.md` aggiornati.
+- La CI su `master` falliva dal 22 dicembre per la formattazione di `README.md` e `en-data.ts`: applicato Prettier, senza cambiare i testi. Elenco dei repository, dati, script, stile e CV invariati.
+
 ## Collaborazioni e Nocturna Parfumes — 2026-12-15
 
 - Branch `agent/gracious-heisenberg-u7pxd6`. Contatti: seconda frase sulle collaborazioni su singoli progetti (IT/EN), senza partita IVA. Progetti: scheda «Nocturna Parfumes» sopra Expense Tracker in Full Stack, solo dettagli tecnici, codice privato senza link. Rotta, `vercel.json` (rewrite e header `Link`) e `sitemap.xml` aggiornati.

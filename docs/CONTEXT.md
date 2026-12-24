@@ -19,7 +19,7 @@ Presentare in modo professionale e verificabile il profilo di Fabio Zagaria come
 - Portfolio Angular 21 / TypeScript 5.9.
 - Deploy su Vercel.
 - CI GitHub Actions con controlli di formato, test e build.
-- Workflow GitHub Actions settimanale per aggiornare gli ultimi commit dei repository dichiarati in allowlist; il JSON versionato viene pubblicato dal normale deploy Vercel.
+- Workflow GitHub Actions quotidiano per aggiornare gli ultimi commit dei repository dichiarati in allowlist; il JSON versionato viene pubblicato dal normale deploy Vercel.
 - La pagina Progetti mostra quattro sezioni curate, con indice e collegamento fisso «Indice dei progetti» per tornare all’indice. Plugin, skill ed esercizi non sono inclusi: i primi sono presentati nel progetto Intelligenza Umana, mentre gli esercizi e gli altri repository si raggiungono dal link GitHub. I link interni usano RouterLink e frammenti Angular con target reali sulle sezioni della route `/projects`.
 - `portfolio-angular/src/app/data/portfolio-repositories.json` è la allowlist ordinata delle repository interrogate. L’Action esegue un GET per ogni voce; i repository nuovi non entrano automaticamente.
 - Struttura con componenti standalone, routing lazy, dati tipizzati, attenzione a SEO, accessibilità e performance.
