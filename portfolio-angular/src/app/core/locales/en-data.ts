@@ -13,56 +13,12 @@ export const enData: Readonly<Record<string, string>> = {
     'In development. Angular 21 and headless Shopify are planned for the first version; no verified release.',
   'Integrazione e verifica del flusso e-commerce della V1':
     'Integration and verification of the V1 e-commerce flow',
+  'Full stack · Angular e Spring Boot': 'Full stack · Angular and Spring Boot',
   'Full stack · software proprietario e-commerce': 'Full stack · proprietary e-commerce software',
-  '{b}Software proprietario full stack{/b} per un {b}e-commerce{/b}: vetrina pubblica, pannello di amministrazione e backend. Il progetto è partito il 12 dicembre 2026 e il codice è privato, quindi la scheda descrive {i}solo le scelte tecniche{/i}.':
-    '{b}Proprietary full-stack software{/b} for an {b}e-commerce{/b} store: public storefront, admin panel and backend. The project started on December 12, 2026 and the code is private, so this card covers {i}technical choices only{/i}.',
-  '{b}Architettura approvata:{/b} backend Java e Spring Boot come monolite modulare, vetrina e pannello di amministrazione Angular separati, PostgreSQL come unica fonte dei dati':
-    '{b}Approved architecture:{/b} a Java and Spring Boot modular monolith, separate Angular storefront and admin panel, and PostgreSQL as the single source of data',
-  '{b}Già presente:{/b} struttura del backend in Spring Boot con Java 25, configurazione di PostgreSQL con Flyway e un’anteprima Angular 21 della vetrina con dati fittizi':
-    '{b}Already in place:{/b} the Spring Boot backend skeleton on Java 25, PostgreSQL configured with Flyway, and an Angular 21 storefront preview with sample data',
-  '{b}Checkout progettato lato server:{/b} prezzi e disponibilità ricalcolati dal backend, riserva atomica dei pezzi, chiave idempotente verso il provider di pagamento e conferma solo tramite webhook firmato':
-    '{b}Server-side checkout design:{/b} prices and stock recalculated by the backend, atomic stock reservation, an idempotency key towards the payment provider, and confirmation only through a signed webhook',
-  '{i}Previsti:{/i} autenticazione OAuth 2.0 / OIDC con Auth0 e MFA per gli amministratori, autorizzazione con Spring Security e pannello di amministrazione protetto da Cloudflare Zero Trust':
-    '{i}Planned:{/i} OAuth 2.0 / OIDC authentication with Auth0 and MFA for administrators, authorization with Spring Security, and an admin panel protected by Cloudflare Zero Trust',
-  'Spring Security (previsto)': 'Spring Security (planned)',
-  'Auth0 (previsto)': 'Auth0 (planned)',
-  'Stripe Checkout (previsto)': 'Stripe Checkout (planned)',
-  'Cloudflare R2 (previsto)': 'Cloudflare R2 (planned)',
-  'Brevo (previsto)': 'Brevo (planned)',
-  'Sentry (previsto)': 'Sentry (planned)',
-  'Testcontainers (previsto)': 'Testcontainers (planned)',
-  'Un e-commerce deve gestire identità, pagamenti, immagini ed email senza reinventare servizi critici, ma tenere sotto controllo dati e regole di vendita.':
-    'An e-commerce store has to handle identity, payments, images and email without reinventing critical services, while keeping control of its data and sales rules.',
-  'Backend Java proprietario per catalogo, magazzino, carrello, ordini e autorizzazioni; autenticazione, pagamenti, media ed email delegati a servizi specializzati (Auth0, Stripe, Cloudflare R2, Brevo).':
-    'A proprietary Java backend for catalog, inventory, cart, orders and authorization; authentication, payments, media and email delegated to specialized services (Auth0, Stripe, Cloudflare R2, Brevo).',
-  'Più integrazioni da configurare e verificare (webhook, token, rete privata dell’amministrazione) rispetto a una piattaforma pronta, in cambio del controllo completo sulla logica e sui dati.':
-    'More integrations to configure and verify (webhooks, tokens, the private admin network) than an off-the-shelf platform, in exchange for full control over logic and data.',
   'Dal carrello all’ordine': 'From cart to order',
   Carrello: 'Cart',
-  'Vetrina Angular, usabile anche senza account': 'Angular storefront, usable without an account',
   Checkout: 'Checkout',
-  'Il backend ricalcola prezzi e disponibilità e riserva i pezzi':
-    'The backend recalculates prices and stock and reserves the items',
   Pagamento: 'Payment',
-  'Stripe Checkout, con chiave idempotente legata all’ordine':
-    'Stripe Checkout, with an idempotency key tied to the order',
-  Conferma: 'Confirmation',
-  'Webhook firmato e riconciliazione: il browser non può dichiarare il pagamento':
-    'Signed webhook and reconciliation: the browser cannot declare a payment',
-  Evasione: 'Fulfillment',
-  'Pannello di amministrazione: preparazione, spedizione e tracking':
-    'Admin panel: packing, shipping and tracking',
-  'Flusso previsto dall’architettura approvata il 15 dicembre 2026. Nessun passaggio è ancora realizzato.':
-    'Flow planned by the architecture approved on December 15, 2026. No step is implemented yet.',
-  'Partito il 12 dicembre 2026; l’architettura è approvata dal 15 dicembre. Esistono la struttura del backend e un’anteprima della vetrina con dati fittizi, senza API collegate, account né pagamenti. Nessun rilascio.':
-    'Started on December 12, 2026; the architecture was approved on December 15. The backend skeleton and a storefront preview with sample data exist, with no connected API, accounts or payments. Not released.',
-  'Lettura del catalogo da Angular fino a PostgreSQL, passando per controller, service e repository':
-    'Catalog reads from Angular to PostgreSQL through controller, service and repository',
-  'Autenticazione e autorizzazione': 'Authentication and authorization',
-  'Pannello di amministrazione': 'Admin panel',
-  'Carrello, magazzino, ordini e pagamenti': 'Cart, inventory, orders and payments',
-  'Test di concorrenza, ambiente di staging e messa in produzione':
-    'Concurrency tests, staging environment and production launch',
   '{b}Applicazione full stack{/b} per registrare entrate e spese personali, con {b}autenticazione{/b} e {i}dashboard di riepilogo{/i}.':
     'A {b}full-stack application{/b} for tracking personal income and expenses, with {b}authentication{/b} and a {i}summary dashboard{/i}.',
   'Il backend spiegato in video': 'The backend explained on video',
@@ -100,6 +56,16 @@ export const enData: Readonly<Record<string, string>> = {
     '{b}Online registration{/b} with email verification via the Brevo HTTPS API, JWT, and an HttpOnly refresh token',
   '{b}Cache Redis{/b} delle liste e della ricerca spese, separata per utente e invalidata dopo le scritture':
     'Per-user {b}Redis caching{/b} for expense lists and searches, invalidated after writes',
+  '{b}Backend:{/b} API REST in Spring Boot divisa in controller, service e repository; i dati entrano ed escono come DTO, validati in ingresso e convertiti con MapStruct':
+    '{b}Backend:{/b} a Spring Boot REST API split into controllers, services, and repositories; data goes in and out as DTOs, validated on input and mapped with MapStruct',
+  '{b}Frontend:{/b} Angular 21 con componenti standalone e pagine caricate su richiesta; una guard protegge le aree private e un interceptor HTTP aggiunge il token e lo rinnova quando scade':
+    '{b}Frontend:{/b} Angular 21 with standalone components and lazy-loaded pages; a guard protects private areas, and an HTTP interceptor attaches the token and refreshes it when it expires',
+  '{b}Sicurezza:{/b} Spring Security senza sessioni sul server, con JWT da 15 minuti, refresh token in cookie HttpOnly sostituito a ogni rinnovo e limite di richieste per indirizzo IP':
+    '{b}Security:{/b} Spring Security with no server-side sessions, 15-minute JWTs, a refresh token in an HttpOnly cookie replaced on every refresh, and per-IP rate limiting',
+  '{b}Dati:{/b} PostgreSQL con schema versionato da Flyway; la cache Redis delle spese è nel codice e resta da attivare nella demo online':
+    '{b}Data:{/b} PostgreSQL with a Flyway-versioned schema; the Redis cache for expenses is in the code and has yet to be enabled in the live demo',
+  '{b}Distribuzione:{/b} frontend su Vercel, API in un container Docker su Render e database su Neon; GitHub Actions esegue i test del backend con Testcontainers a ogni pull request':
+    '{b}Deployment:{/b} frontend on Vercel, API in a Docker container on Render, and database on Neon; GitHub Actions runs the backend tests with Testcontainers on every pull request',
   Concluso: 'Completed',
   'Frontend 1.2.0 (release v1.2.0) con pagina Impostazioni e API 1.3.0 (release v1.3.0) con GET /api/me; il proprietario ha confermato il cambio password dal sito pubblico. Dal 19 novembre 2026 l’API usa PostgreSQL e, secondo il README del backend, la demo online usa il database Neon con il profilo neon: schema creato da Flyway e un login demo sul backend pubblico ha scritto il refresh token nel database, quindi i dati restano dopo un riavvio.':
     'Frontend 1.2.0 (release v1.2.0) has a Settings page, and API 1.3.0 (release v1.3.0) includes GET /api/me. The owner confirmed that password changes work on the public site. The API has used PostgreSQL since November 19, 2026. According to the backend README, the live demo uses Neon with the neon profile. Flyway created the schema, and a demo login on the public backend wrote a refresh token to the database, so data persists across restarts.',
@@ -127,102 +93,87 @@ export const enData: Readonly<Record<string, string>> = {
   'Pagina di accesso di Expense Tracker nel tema chiaro, con il pulsante Prova la demo, l’avviso sul primo avvio del server e il grafico a barre delle finanze.':
     "Expense Tracker sign-in in light mode, with a Try the demo button, a notice about the server's initial startup, and a finance bar chart.",
   'Demo full stack': 'Full-stack demo',
-  'Backend · API e persistenza dei job': 'Backend · job API and persistence',
-  '{b}Backend{/b} per creare e consultare job tramite {b}API REST{/b}, con validazione e persistenza {b}JPA{/b} su {b}PostgreSQL{/b}. Il lavoro associato descrive {i}una futura generazione di PDF{/i}.':
-    '{b}Backend{/b} for creating and retrieving jobs through a {b}REST API{/b}, with validation and {b}JPA{/b} persistence on {b}PostgreSQL{/b}. The associated work describes {i}future PDF generation{/i}.',
-  '{b}Dominio Job{/b} con stati CREATED, PROCESSING, COMPLETED e FAILED':
-    '{b}Job domain{/b} with CREATED, PROCESSING, COMPLETED, and FAILED states',
-  '{b}POST /jobs{/b} con DTO validato, risposta 201 Created e header Location; GET /jobs/{id} per la consultazione':
-    '{b}POST /jobs{/b} with a validated DTO, a 201 Created response, and a Location header. GET /jobs/{id} retrieves jobs',
-  '{b}Persistenza JPA/PostgreSQL{/b} di Job e GeneratePdfWork con cascade PERSIST; schema versionato con Flyway e Hibernate in validate':
-    '{b}JPA/PostgreSQL persistence{/b} for Job and GeneratePdfWork with cascade PERSIST, schema versioning via Flyway, and Hibernate in validate mode',
-  '{b}JobCreatedEvent{/b} pubblicato dopo il salvataggio e JobWorker asincrono (@Async con @TransactionalEventListener) che porta il job da CREATED a PROCESSING':
-    '{b}JobCreatedEvent{/b} is published after saving. An asynchronous JobWorker (@Async with @TransactionalEventListener) moves the job from CREATED to PROCESSING',
+  'Backend · job asincroni con Spring Boot': 'Backend · asynchronous jobs with Spring Boot',
+  '{b}Backend{/b} che esegue in background i lavori lunghi: l’{b}API REST{/b} registra la richiesta e risponde subito, un {b}worker asincrono{/b} la elabora e il client ne segue lo stato fino al risultato. I tre tipi di lavoro (PDF, immagine, audio) sono {i}simulati{/i}: nessun file viene generato davvero.':
+    'A {b}backend{/b} that runs long tasks in the background: the {b}REST API{/b} records the request and responds right away, an {b}asynchronous worker{/b} processes it, and the client follows its status until the result is ready. The three task types (PDF, image, audio) are {i}simulated{/i}: no real file is generated.',
+  '{b}Un endpoint per ogni tipo di lavoro:{/b} POST /jobs/pdf, /jobs/image e /jobs/audio con DTO validato, risposta 201 Created e header Location; GET /jobs/{id} per stato e risultato':
+    '{b}One endpoint per task type:{/b} POST /jobs/pdf, /jobs/image, and /jobs/audio with a validated DTO, a 201 Created response, and a Location header; GET /jobs/{id} returns status and result',
+  '{b}Ciclo di vita completo:{/b} da CREATED a PROCESSING, poi COMPLETED con il risultato o FAILED con il motivo; le transizioni non ammesse vengono rifiutate':
+    '{b}Full life cycle:{/b} from CREATED to PROCESSING, then COMPLETED with the result or FAILED with the reason; invalid transitions are rejected',
+  '{b}Carico controllato:{/b} al massimo cinque job in lavorazione insieme, gli altri partono in ordine di arrivo':
+    '{b}Controlled load:{/b} at most five jobs run at once, and the others start in order of arrival',
+  '{b}Test automatici{/b} su API, service, worker e processor, con test di integrazione su PostgreSQL':
+    '{b}Automated tests{/b} for the API, service, worker, and processors, with integration tests on PostgreSQL',
+  '{b}Livelli:{/b} controller, service e repository separati; DTO validati in ingresso e risposta costruita con MapStruct':
+    '{b}Layers:{/b} separate controllers, services, and repositories; DTOs validated on input and a response built with MapStruct',
+  '{b}Esecuzione asincrona:{/b} il service salva il job e pubblica un evento; il worker lo riceve dopo il commit e lavora su un altro thread (@TransactionalEventListener e @Async)':
+    '{b}Asynchronous execution:{/b} the service saves the job and publishes an event; the worker receives it after the commit and runs on another thread (@TransactionalEventListener and @Async)',
+  '{b}Processor intercambiabili:{/b} ogni tipo di lavoro ha il suo Processor e un registro sceglie quello giusto in base all’input':
+    '{b}Interchangeable processors:{/b} each task type has its own Processor, and a registry picks the right one based on the input',
+  '{b}Dati:{/b} PostgreSQL con schema versionato da Flyway; input e risultati sono gerarchie JPA, con una tabella per ogni tipo':
+    '{b}Data:{/b} PostgreSQL with a Flyway-versioned schema; inputs and results are JPA hierarchies with one table per type',
+  'Dal POST al risultato': 'From POST to the result',
+  'Ricevuto dopo il commit': 'Received after the commit',
+  '@Async con @TransactionalEventListener': '@Async with @TransactionalEventListener',
+  'Processor scelto dal registro': 'Processor picked by the registry',
+  'Risultato o motivo dell’errore': 'Result or failure reason',
+  'Schema ricavato dal codice; per immagini e audio cambia solo l’endpoint. Il lavoro è simulato: il processor attende cinque secondi e poi riesce o fallisce a caso.':
+    'Diagram based on the code; for images and audio only the endpoint changes. The work is simulated: the processor waits five seconds, then succeeds or fails at random.',
+  'La versione 0.1.0, del 24 dicembre 2026, porta i job fino a COMPLETED o FAILED. Nello stesso giorno i 66 test sono passati tutti, compresi quelli di integrazione su PostgreSQL. L’elaborazione resta simulata e non produce file. La demo con Swagger UI usa il piano gratuito di Render: il primo accesso può richiedere attesa.':
+    "Version 0.1.0, dated December 24, 2026, takes jobs through to COMPLETED or FAILED. All 66 tests passed that same day, including the integration tests on PostgreSQL. Processing is still simulated and produces no files. The demo with Swagger UI runs on Render's free tier, so the first request may take a while.",
+  'Verificare online la versione 0.1.0: deploy su Render e migrazioni Flyway da V2 a V6 sul database Neon':
+    'Verify version 0.1.0 online: deployment to Render and Flyway migrations V2 to V6 on the Neon database',
+  'Recuperare i job rimasti in attesa o in lavorazione dopo un riavvio: oggi la coda è in memoria':
+    'Recover jobs left waiting or in progress after a restart: the queue is currently in memory',
+  'Eseguire i test in automatico a ogni pull request':
+    'Run the tests automatically on every pull request',
+  'Aggiunge i job immagine e audio, un endpoint per ogni tipo di lavoro e ProcessorRegistry. La versione nel pom passa a 0.1.0; il tag v0.1.0 non è ancora pubblicato.':
+    'Adds image and audio jobs, one endpoint per task type, and ProcessorRegistry. The POM version moves to 0.1.0; the v0.1.0 tag has not been published yet.',
+  'Aggiungere nuovi tipi di lavoro senza riempire il worker di condizioni.':
+    'Add new task types without filling the worker with conditionals.',
+  'Ogni Processor dichiara il tipo di input che gestisce e ProcessorRegistry li raccoglie all’avvio: il worker chiede quello giusto e non conosce i singoli lavori.':
+    'Each Processor declares the input type it handles, and ProcessorRegistry collects them at startup. The worker asks for the right one without knowing the individual tasks.',
+  'Due Processor per lo stesso input fermano l’avvio, ma uno mancante si scopre solo quando arriva un job di quel tipo, che finisce in FAILED.':
+    'Two Processors for the same input stop the application from starting, but a missing one only surfaces when a job of that type arrives and ends up FAILED.',
   '{b}Immagine Docker{/b} pubblicata su Render con documentazione Swagger UI':
     '{b}Docker image{/b} deployed to Render with Swagger UI documentation',
-  '{b}Mapping{/b} con MapStruct e test unitari di JobService e JobController':
-    '{b}Mapping{/b} with MapStruct and unit tests for JobService and JobController',
-  'Dal POST al worker': 'From POST to the worker',
   'DTO validato, 201 Created': 'Validated DTO, 201 Created',
   'Persistenza JPA/PostgreSQL': 'JPA/PostgreSQL persistence',
-  'Pubblicato dopo il salvataggio': 'Published after saving',
-  'Verificato a runtime': 'Verified at runtime',
-  'Da realizzare': 'Planned',
-  'Schema ricavato dal codice. Il passaggio a PROCESSING è verificato a runtime; COMPLETED e FAILED restano da realizzare.':
-    'Diagram based on the code. The transition to PROCESSING is verified at runtime. COMPLETED and FAILED are still to be implemented.',
   'In sviluppo': 'In development',
-  'Pubblicato su Render con Swagger UI (piano gratuito: il primo accesso può richiedere attesa), su PostgreSQL con migrazioni Flyway. In locale sono verificati POST /jobs (201), GET /jobs/{id} (200 e 404) e il passaggio asincrono da CREATED a PROCESSING; online sono verificati Swagger UI e la risposta 404 di GET /jobs/{id}.':
-    'Deployed to Render with Swagger UI (the free tier may take time to start) and PostgreSQL with Flyway migrations. Local checks cover POST /jobs (201), GET /jobs/{id} (200 and 404), and the asynchronous transition from CREATED to PROCESSING. Swagger UI and the 404 response from GET /jobs/{id} have been verified online.',
-  'Verificare la connessione al database PostgreSQL su Neon e il deploy su Render con il profilo neon, scelto il 19 novembre 2026 al posto del PostgreSQL Free di Render che scadeva dopo 30 giorni':
-    'Verify the connection to PostgreSQL on Neon and the Render deployment using the neon profile, chosen on November 19, 2026 to replace Render Free PostgreSQL, which expired after 30 days',
-  'Completamento dei job fino a COMPLETED o FAILED': 'Take jobs through to COMPLETED or FAILED',
-  'ProcessorRegistry e generazione PDF': 'ProcessorRegistry and PDF generation',
-  'Sposta il database di produzione su Neon: profilo neon con TLS verificato e pool ridotto, docker-entrypoint.sh che ricava le credenziali da DATABASE_URL e rifiuta un URL JDBC, render.yaml senza il database di Render, neon.ts per la CLI Neon. La versione nel pom resta 0.1.0-alpha.1 e non ci sono nuovi tag.':
-    'Moves the production database to Neon: neon profile with verified TLS and a smaller pool, docker-entrypoint.sh reading credentials from DATABASE_URL and rejecting JDBC URLs, render.yaml without the Render database, and neon.ts for the Neon CLI. The POM stays at 0.1.0-alpha.1 and there are no new tags.',
-  'Salvare un nuovo job insieme al lavoro che descrive, mantenendo distinte le responsabilità.':
-    'Save a new job with the work it describes while keeping responsibilities separate.',
-  'Job possiede GeneratePdfWork; cascade PERSIST salva il nuovo Work insieme al Job.':
-    'Job owns GeneratePdfWork, and cascade PERSIST saves the new work with the job.',
-  'Il cascade è limitato alla creazione: aggiornamenti e rimozioni richiedono una gestione esplicita.':
-    'The cascade applies only on creation. Updates and deletions require explicit handling.',
-  'Backend · microservizi ed eventi con Kafka': 'Backend · microservices and Kafka events',
-  '{b}Sistema a microservizi{/b} per le richieste di trasporto interno in un ospedale, con {i}dati fittizi{/i}: un reparto chiede un trasporto, il sistema lo assegna a un operatore per priorità e turno e avvisa tutti a ogni cambio di stato. Il progetto è in fase di progettazione: il design è approvato, il codice non c’è ancora.':
-    'A {b}microservices system{/b} for internal hospital transport requests, using {i}fictional data{/i}. A department requests transport, the system assigns it by priority and staff shift, and everyone is notified when its status changes. The design is approved. Implementation has yet to start.',
-  '{b}Design approvato:{/b} tre servizi indipendenti (richieste, assegnazione, notifiche), un database per servizio e nessun codice condiviso':
-    '{b}Approved design:{/b} three independent services (requests, dispatch, and notifications), one database per service, and no shared code',
-  '{b}Eventi previsti:{/b} richiesta creata, assegnata, presa in carico e completata, con una chiave per richiesta per mantenere l’ordine':
-    '{b}Planned events:{/b} request created, assigned, accepted, and completed, keyed by request to preserve ordering',
-  '{i}Da dimostrare:{/i} outbox pattern, consumer idempotenti, dead-letter topic e tracciamento di una richiesta con correlationId':
-    '{i}Still to demonstrate:{/i} the outbox pattern, idempotent consumers, a dead-letter topic, and request tracing with correlationId',
-  '{i}Test previsti{/i} su evento duplicato, consumer che si ferma e riparte, messaggio in dead-letter e assegnazione concorrente':
-    '{i}Planned tests{/i} for a duplicate event, consumer restart, dead-letter message, and concurrent assignment',
-  'Java (previsto)': 'Java (planned)',
-  'Spring Boot (previsto)': 'Spring Boot (planned)',
-  'Kafka (previsto)': 'Kafka (planned)',
-  'PostgreSQL (previsto)': 'PostgreSQL (planned)',
-  'Docker (previsto)': 'Docker (planned)',
-  'Dalla richiesta al completamento': 'From request to completion',
-  'request-service, lato reparto': 'request-service, on the department side',
-  'dispatch-service: operatore libero e in turno, altrimenti coda per priorità':
-    'dispatch-service assigns available on-shift staff or queues by priority',
-  'L’operatore agisce su dispatch-service': 'The staff member acts through dispatch-service',
-  'Lo stato torna a request-service': 'The status returns to request-service',
-  Notifiche: 'Notifications',
-  'notification-service consuma gli eventi (simulate)':
-    'notification-service consumes events for simulated notifications',
-  'Schema ricavato dal design doc del repository. Nessun passaggio è ancora realizzato.':
-    "Diagram based on the repository's design document. Implementation has yet to start.",
-  'In progettazione': 'In design',
-  'Dal 17 novembre 2026 il design è approvato e documentato nel repository. Non c’è ancora codice né test: l’implementazione parte dopo JobFlow. Autenticazione, interfaccia grafica e notifiche reali restano fuori dalla prima versione.':
-    'The design was approved on November 17, 2026 and is documented in the repository. Code and tests are still pending, with implementation planned after JobFlow. Authentication, a graphical interface, and real notifications are outside the first release.',
-  'Backend · sicurezza e autorizzazione': 'Backend · security and authorization',
   '{b}API REST{/b} per richieste di accesso software: i dipendenti creano e consultano le proprie richieste, i manager le approvano o le rifiutano. I dati sono salvati in {b}PostgreSQL{/b} con migrazioni {b}Flyway{/b}.':
     'A {b}REST API{/b} for software access requests. Employees create and view their own requests, and managers approve or reject them. Data is stored in {b}PostgreSQL{/b} with {b}Flyway{/b} migrations.',
+  'Backend · sicurezza e autorizzazione con Spring Security':
+    'Backend · security and authorization with Spring Security',
+  '{b}Regole coperte dai test:{/b} 404 sulla richiesta di un altro dipendente, 403 se un dipendente prova a decidere, 409 sulla seconda decisione':
+    "{b}Rules covered by tests:{/b} 404 on another employee's request, 403 when an employee tries to decide, 409 on a second decision",
   '{b}Login con JWT HS256{/b} e filtro personalizzato OncePerRequestFilter per il Bearer token':
     '{b}JWT HS256 sign-in{/b} and a custom OncePerRequestFilter for the Bearer token',
-  '{b}Spring Security stateless{/b}, ruoli e permessi, autorizzazione con @PreAuthorize':
-    '{b}Stateless Spring Security{/b}, roles and permissions, and @PreAuthorize authorization',
   'Errori del filtro delegati a HandlerExceptionResolver e gestione globale delle eccezioni':
     'Filter errors delegated to HandlerExceptionResolver, with global exception handling',
-  '{b}JPA/Hibernate{/b}, MapStruct, transazioni, locking ottimistico e paginazione Page/Pageable':
-    '{b}JPA/Hibernate{/b}, MapStruct, transactions, optimistic locking, and Page/Pageable pagination',
+  '{b}Livelli:{/b} controller, service e repository separati; DTO come record Java e conversioni con MapStruct':
+    '{b}Layers:{/b} separate controllers, services, and repositories; DTOs as Java records, mapped with MapStruct',
+  '{b}Sicurezza:{/b} Spring Security senza sessioni sul server; un filtro legge il JWT e @PreAuthorize riserva ogni operazione a dipendenti o manager':
+    '{b}Security:{/b} Spring Security with no server-side sessions; a filter reads the JWT, and @PreAuthorize restricts each operation to employees or managers',
+  '{b}Dati:{/b} PostgreSQL con schema versionato da Flyway, transazioni, locking ottimistico con @Version ed elenchi paginati':
+    '{b}Data:{/b} PostgreSQL with a Flyway-versioned schema, transactions, optimistic locking with @Version, and paginated lists',
+  '{b}Avvio:{/b} Docker Compose fa partire insieme PostgreSQL 18 e API; Swagger UI documenta gli endpoint':
+    '{b}Startup:{/b} Docker Compose starts PostgreSQL 18 and the API together; Swagger UI documents the endpoints',
   'Dal login ai dati': 'From sign-in to persistence',
   'Stateless, ruoli e permessi': 'Stateless, with roles and permissions',
   'Autorizzazione per metodo': 'Method-level authorization',
   'Schema gestito da Flyway': 'Flyway-managed schema',
-  'Schema ricavato dal codice. Registrazione e login verificati sullo stack Docker. I controlli sugli endpoint protetti restano da completare.':
-    'Diagram based on the code. Registration and sign-in are verified on the Docker stack. Protected endpoint checks are still pending.',
-  'Login JWT, filtro e autorizzazioni sono presenti nel codice. PostgreSQL è l’unico database, con schema gestito da migrazioni Flyway e avvio con Docker Compose (PostgreSQL 18 e API). Secondo il README, sullo stack Docker sono verificati build, migrazione V1, avvio, registrazione e login.':
-    'JWT sign-in, the filter, and authorization are implemented. PostgreSQL is the only database, with Flyway migrations and startup via Docker Compose (PostgreSQL 18 and the API). According to the README, the build, V1 migration, startup, registration, and sign-in have been verified on Docker.',
-  'Verifica del flusso JWT e degli altri endpoint': 'Verify the JWT flow and remaining endpoints',
-  'Estendere i test automatici agli endpoint protetti':
-    'Extend automated tests to protected endpoints',
+  'Schema ricavato dal codice. Registrazione e login sono verificati sullo stack Docker con PostgreSQL; i tre test sulle regole usano un database H2 e l’accesso HTTP Basic.':
+    'Diagram based on the code. Registration and sign-in are verified on the Docker stack with PostgreSQL. The three rule tests use an H2 database and HTTP Basic access.',
+  'Concluso come progetto di studio il 3 dicembre 2026, con la release v0.1.0. Registrazione e login sono verificati sullo stack Docker con PostgreSQL 18. Tre test delle API, su database H2 in memoria, coprono isolamento delle richieste, permessi e seconda decisione.':
+    'Completed as a study project on December 3, 2026, with release v0.1.0. Registration and sign-in are verified on the Docker stack with PostgreSQL 18. Three API tests on an in-memory H2 database cover request isolation, permissions, and second decisions.',
+  'Ripetere su PostgreSQL le prove sulle regole, che oggi usano H2, e provare decisioni concorrenti sulla stessa richiesta: due verifiche lasciate fuori dalla consegna':
+    'Repeat the rule tests on PostgreSQL, since they currently use H2, and test concurrent decisions on the same request; both checks were left out of the submission',
+  'Test automatici del flusso JWT con token valido, scaduto e alterato':
+    'Automated tests of the JWT flow with valid, expired, and tampered tokens',
+  'Aggiorna i documenti alla consegna finale: esiti verificati e prove lasciate fuori. Il tag e la release v0.1.0 sono sul commit d0a6d55; la versione nel pom resta 0.1.0-alpha.1.':
+    'Updates the documents for the final submission, covering verified results and the checks left out. The v0.1.0 tag and release point to commit d0a6d55; the POM version is still 0.1.0-alpha.1.',
   'Verificare la connessione al database PostgreSQL su Neon e il deploy su Render con il profilo neon':
     'Verify the PostgreSQL connection on Neon and deployment to Render with the neon profile',
-  'Chiusura della consegna: la prova autonoma è ancora da completare':
-    'Complete the independent assessment to close out the submission',
-  'Il 19 novembre 2026 il progetto resta solo su PostgreSQL (rimossi profilo, driver e migrazioni MySQL) e aggiunge il profilo neon per una demo persistente, con DemoDataSeeder idempotente e un nuovo test; l’ultimo commit collega il progetto Neon con neon.ts. La versione nel pom resta 0.1.0-alpha.1 e non ci sono nuovi tag.':
-    'On November 19, 2026, PostgreSQL became the sole database after the MySQL profile, driver, and migrations were removed. The neon profile adds a persistent demo with an idempotent DemoDataSeeder and a new test. The latest commit connects the Neon project through neon.ts. The POM stays at 0.1.0-alpha.1 and there are no new tags.',
   'Gestire gli errori del token nel filtro, prima che la richiesta raggiunga Spring MVC.':
     'Handle token errors in the filter before the request reaches Spring MVC.',
   'Il filtro pulisce il SecurityContext e delega le eccezioni a HandlerExceptionResolver per riutilizzare la gestione globale.':
@@ -238,6 +189,10 @@ export const enData: Readonly<Record<string, string>> = {
     '{b}Parameterized routing{/b} for details, cast, directors, and similar films',
   '{b}Stati di caricamento ed errore{/b} gestiti nei flussi asincroni':
     '{b}Loading and error states{/b} for asynchronous flows',
+  '{b}Struttura:{/b} una route Angular per ogni pagina, con componenti, servizi e modelli TypeScript in cartelle separate':
+    '{b}Structure:{/b} one Angular route per page, with components, services, and TypeScript models in separate folders',
+  '{b}Dati:{/b} MovieService raccoglie le chiamate alla TMDB API e restituisce Observable tipizzati; i componenti tengono caricamento ed errori in Signals':
+    '{b}Data:{/b} MovieService gathers the TMDB API calls and returns typed Observables; components keep loading and error states in Signals',
   'Release frontend conclusa, realizzata durante il percorso LabForWeb: applicazione Angular che integra la TMDB API per catalogo e dettaglio.':
     'Completed frontend release from the LabForWeb program. The Angular application integrates the TMDB API for the catalog and detail pages.',
   'Aggiunto un selettore accessibile per il tema chiaro e scuro, con preferenza salvata nel browser.':
@@ -265,6 +220,8 @@ export const enData: Readonly<Record<string, string>> = {
     '{b}Dynamic cards{/b} for episodes, trailers, and plans',
   '{b}Validazione email{/b} e modale trailer riutilizzabile':
     '{b}Email validation{/b} and reusable trailer modal',
+  '{b}Nessun framework:{/b} una pagina HTML, un foglio di stile e JavaScript nativo; i contenuti stanno in array e le funzioni di rendering li trasformano in elementi della pagina':
+    '{b}No framework:{/b} one HTML page, one stylesheet, and native JavaScript; content lives in arrays, and rendering functions turn it into page elements',
   'Demo frontend': 'Frontend demo',
   'Progetto realizzato durante il percorso LabForWeb / Nerd Academy per consolidare DOM, eventi e rendering in JavaScript vanilla.':
     'Built during the LabForWeb / Nerd Academy program to practice DOM manipulation, events, and rendering in vanilla JavaScript.',
@@ -282,12 +239,26 @@ export const enData: Readonly<Record<string, string>> = {
     '{b}Sky drawn on a 2D canvas:{/b} a starry night in dark mode, sunshine and clouds in light mode, with a pause button and support for reduced motion',
   '{b}Accessibilità controllata{/b} con axe-core su cinque pagine, due temi e due larghezze, senza violazioni':
     '{b}Accessibility checked{/b} with axe-core across five pages, two themes, and two viewport widths, with no violations',
+  '{b}Rendering:{/b} durante la build Angular genera l’HTML di ogni pagina; il browser lo mostra subito e poi lo rende interattivo (prerender e hydration)':
+    '{b}Rendering:{/b} Angular generates the HTML of every page at build time; the browser shows it right away and then makes it interactive (prerendering and hydration)',
+  '{b}Struttura:{/b} componenti standalone, pagine caricate su richiesta e contenuti tipizzati in TypeScript, in italiano e in inglese':
+    '{b}Structure:{/b} standalone components, lazy-loaded pages, and content typed in TypeScript, in Italian and English',
+  '{b}Pubblicazione:{/b} GitHub Actions esegue test e build a ogni pull request, Vercel pubblica i file statici':
+    '{b}Publishing:{/b} GitHub Actions runs tests and the build on every pull request, and Vercel serves the static files',
   'Progetto frontend del corso, evoluto nel portfolio professionale attuale. Concluso dal 21 novembre 2026, per scelta del proprietario: stile, sezioni e animazioni sono definitivi e si modificano soltanto per cambiamenti importanti.':
     'A frontend course project that evolved into the current professional portfolio. The owner marked it complete on November 21, 2026. Style, sections, and motion are settled, with changes reserved for significant updates.',
   'Controllo su telefoni reali, con screen reader e con Lighthouse dopo il redesign, non eseguito':
     'Checks on physical phones, with a screen reader, and with Lighthouse after the redesign are still pending',
   'Home del portfolio nel tema chiaro: nome su un cielo con il sole e nuvole, scheda con stack, sede e formazione.':
     'Portfolio home in light mode: the name against a sunny, cloudy sky, alongside a panel with the tech stack, location, and training.',
+  'Versione 0.1.0: tre tipi di job e ProcessorRegistry':
+    'Version 0.1.0: three job types and ProcessorRegistry',
+  'Un endpoint per PDF, immagine e audio, ciascuno con la propria validazione; POST /jobs non esiste più. ProcessorRegistry sceglie il Processor in base all’input, quindi il worker non conosce i singoli lavori. Le tre elaborazioni sono simulate.':
+    'PDF, image, and audio each have their own endpoint and validation; POST /jobs no longer exists. ProcessorRegistry picks the Processor based on the input, so the worker does not need to know the individual tasks. All three are simulated.',
+  'Ciclo completo del worker, fino a COMPLETED o FAILED':
+    'Full worker cycle, through to COMPLETED or FAILED',
+  'Il worker esegue il lavoro e salva il risultato oppure il motivo dell’errore; una transizione di stato non ammessa lancia un’eccezione. Work e Result diventano JobInput e JobResult, con le migrazioni Flyway V2 e V3.':
+    'The worker runs the task and saves either the result or the failure reason. An invalid status transition throws an exception. Work and Result become JobInput and JobResult, with Flyway migrations V2 and V3.',
   'Database di produzione su Neon': 'Production database on Neon',
   'Il database di produzione passa dal PostgreSQL Free di Render, che scadeva dopo 30 giorni, a PostgreSQL su Neon: profilo neon con TLS verify-full e al massimo 3 connessioni, docker-entrypoint.sh che ricava le credenziali da DATABASE_URL e ferma l’avvio con un URL JDBC. Connessione al database Neon reale e deploy su Render non ancora verificati.':
     'The production database moves from Render Free PostgreSQL, which expired after 30 days, to PostgreSQL on Neon. The neon profile uses TLS verify-full and at most three connections. docker-entrypoint.sh reads credentials from DATABASE_URL and stops startup if given a JDBC URL. The connection to the live Neon database and deployment to Render have yet to be verified.',
@@ -322,6 +293,10 @@ export const enData: Readonly<Record<string, string>> = {
   'Primo codice del progetto': 'First project code',
   'Primo commit di codice dopo la definizione dell’architettura iniziale.':
     'First code commit after the initial architecture was defined.',
+  'Consegna finale e release v0.1.0': 'Final submission and v0.1.0 release',
+  'AccessDesk è concluso come progetto di studio. Tre test delle API verificano che un dipendente riceva 404 sulla richiesta di un altro e 403 se prova a decidere, e che una seconda decisione venga respinta con 409. Le stesse prove su PostgreSQL e le decisioni concorrenti restano fuori dalla consegna.':
+    "AccessDesk is complete as a study project. Three API tests verify that an employee gets a 404 on someone else's request and a 403 when trying to decide, and that a second decision is rejected with a 409. Repeating those checks on PostgreSQL and testing concurrent decisions were left out of the submission.",
+  'Test delle API': 'API tests',
   'Solo PostgreSQL e profilo per la demo su Neon': 'PostgreSQL only and a Neon demo profile',
   'Rimossi profilo, driver, flyway-mysql e migrazioni MySQL, mai eseguite su un server reale; nuovo profilo neon per una demo persistente su PostgreSQL Neon e DemoDataSeeder idempotente, con un nuovo test. Connessione al database Neon reale e deploy su Render non ancora verificati.':
     'Removed the MySQL profile, driver, flyway-mysql, and migrations, which had never run on a live server. Added a neon profile for a persistent PostgreSQL demo on Neon and an idempotent DemoDataSeeder with a new test. The live Neon connection and Render deployment have yet to be verified.',
@@ -413,6 +388,7 @@ export const enData: Readonly<Record<string, string>> = {
   'API: controllo della lunghezza della chiave JWT': 'API: JWT key length check',
   'L’avvio dell’API fallisce subito se SECRET_KEY è più corta di 32 byte.':
     'The API fails immediately on startup if SECRET_KEY is shorter than 32 bytes.',
+  'API 1.0.2: mapping MapStruct': 'API 1.0.2: MapStruct mappings',
   'Mapper MapStruct per spese ed entrate nell’API.':
     'MapStruct mappers for expenses and income in the API.',
   'Frontend 1.0.2: password visibile e tema scuro':

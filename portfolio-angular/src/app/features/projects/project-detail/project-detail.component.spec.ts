@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
-import { PROJECTS } from '../../../data/projects.data';
+import { PortfolioProject, PROJECTS } from '../../../data/projects.data';
 import { ProjectDetailComponent } from './project-detail.component';
 
 describe('ProjectDetailComponent', () => {
@@ -161,17 +161,60 @@ describe('ProjectDetailComponent', () => {
     );
   });
 
-  it('draws a flow diagram for the backend projects, marking unfinished steps', async () => {
-    const jobflow = await render('jobflow');
-    const accessdesk = await render('accessdesk');
+  it('draws a flow diagram for the backend projects, marking only the planned steps', async () => {
+    const steps = async (id: string) => {
+      const element = await render(id);
+      return {
+        labels: Array.from(element.querySelectorAll('.c-flow__step')).map(
+          (step) => step.textContent ?? '',
+        ),
+        pending: element.querySelectorAll('.c-flow__step[data-pending="true"]').length,
+      };
+    };
+    const jobflow = await steps('jobflow');
+    const accessdesk = await steps('accessdesk');
+    const nocturna = await steps('nocturna-parfumes');
 
-    expect(jobflow.querySelectorAll('.c-flow__step')).toHaveLength(6);
-    expect(jobflow.querySelectorAll('.c-flow__step[data-pending="true"]')).toHaveLength(1);
-    expect(jobflow.querySelectorAll('.c-flow__step')[4].textContent).toContain('PROCESSING');
-    expect(accessdesk.querySelectorAll('.c-flow__step')).toHaveLength(5);
-    expect(accessdesk.querySelector('.c-shot__note')?.textContent).toContain(
-      'restano da completare',
+    expect(jobflow.labels).toHaveLength(6);
+    expect(jobflow.labels[4]).toContain('PROCESSING');
+    expect(jobflow.labels[5]).toContain('COMPLETED');
+    expect(jobflow.pending).toBe(0);
+    expect(accessdesk.labels).toHaveLength(5);
+    expect(accessdesk.pending).toBe(0);
+    expect(nocturna.pending).toBe(nocturna.labels.length);
+  });
+
+  /** Il titolo h2 con quel testo, se la pagina lo mostra. */
+  const section = (element: HTMLElement, title: string) =>
+    Array.from(element.querySelectorAll('h2')).find(
+      (heading) => heading.textContent?.trim() === title,
     );
+
+  it('explains the architecture of every project under its own heading', async () => {
+    for (const project of PROJECTS as readonly PortfolioProject[]) {
+      const list = section(await render(project.id), 'Architettura')?.nextElementSibling;
+      const parts = Array.from(list?.querySelectorAll('li') ?? []);
+
+      expect(parts.length, project.id).toBeGreaterThan(0);
+      expect(parts, project.id).toHaveLength(project.architecture?.length ?? 0);
+    }
+  });
+
+  it('names the technologies with a visible heading that labels their group', async () => {
+    const element = await render('jobflow');
+    const group = element.querySelector('.c-card__tags');
+    const heading = section(element, 'Tecnologie');
+
+    expect(heading?.id).toBeTruthy();
+    expect(group?.getAttribute('aria-labelledby')).toBe(heading?.id);
+    expect(group?.hasAttribute('aria-label')).toBe(false);
+  });
+
+  it('leaves out the responsibilities section when a project has none to list', async () => {
+    const title = 'Responsabilità e scelte tecniche';
+
+    expect(section(await render('jobflow'), title)).toBeDefined();
+    expect(section(await render('nocturna-parfumes'), title)).toBeUndefined();
   });
 
   it('shows each latest update as chips: API before frontend and backends with their own kind', async () => {

@@ -16,6 +16,33 @@ export interface PortfolioHistoryEntry {
 export const PROJECT_HISTORY: Readonly<Record<string, readonly PortfolioHistoryEntry[]>> = {
   jobflow: [
     {
+      datetime: '2026-12-24T08:30:50+01:00',
+      dateLabel: '24 dicembre 2026, 08:30',
+      version: 'v0.1.0',
+      title: 'Versione 0.1.0: tre tipi di job e ProcessorRegistry',
+      summary:
+        'Un endpoint per PDF, immagine e audio, ciascuno con la propria validazione; POST /jobs non esiste più. ProcessorRegistry sceglie il Processor in base all’input, quindi il worker non conosce i singoli lavori. Le tre elaborazioni sono simulate.',
+      sources: [
+        {
+          label: 'Commit',
+          url: 'https://github.com/fabiozagaria/job-flow/commit/1cd0065f02a983729cfb2c5a43025125e3288333',
+        },
+      ],
+    },
+    {
+      datetime: '2026-12-22T07:49:00+01:00',
+      dateLabel: '22 dicembre 2026, 07:49',
+      title: 'Ciclo completo del worker, fino a COMPLETED o FAILED',
+      summary:
+        'Il worker esegue il lavoro e salva il risultato oppure il motivo dell’errore; una transizione di stato non ammessa lancia un’eccezione. Work e Result diventano JobInput e JobResult, con le migrazioni Flyway V2 e V3.',
+      sources: [
+        {
+          label: 'Commit',
+          url: 'https://github.com/fabiozagaria/job-flow/commit/567b383bfc9a7e84cbcd6ac8771a9080888282bc',
+        },
+      ],
+    },
+    {
       datetime: '2026-11-19T20:18:10+01:00',
       dateLabel: '19 novembre 2026, 20:18',
       title: 'Database di produzione su Neon',
@@ -144,6 +171,24 @@ export const PROJECT_HISTORY: Readonly<Record<string, readonly PortfolioHistoryE
     },
   ],
   accessdesk: [
+    {
+      datetime: '2026-12-03T13:39:52+01:00',
+      dateLabel: '3 dicembre 2026, 13:39',
+      version: 'v0.1.0',
+      title: 'Consegna finale e release v0.1.0',
+      summary:
+        'AccessDesk è concluso come progetto di studio. Tre test delle API verificano che un dipendente riceva 404 sulla richiesta di un altro e 403 se prova a decidere, e che una seconda decisione venga respinta con 409. Le stesse prove su PostgreSQL e le decisioni concorrenti restano fuori dalla consegna.',
+      sources: [
+        {
+          label: 'Commit',
+          url: 'https://github.com/fabiozagaria/accessdesk-api/commit/d0a6d553c18ebf527bb30907e3313f2d39d131f1',
+        },
+        {
+          label: 'Test delle API',
+          url: 'https://github.com/fabiozagaria/accessdesk-api/commit/4391be10ee9e5e9148077b33bff96b49fb3bb5d8',
+        },
+      ],
+    },
     {
       datetime: '2026-11-19T09:29:05+01:00',
       dateLabel: '19 novembre 2026, 09:29',

@@ -1,9 +1,4 @@
-export type ProjectStatus =
-  | 'Concluso'
-  | 'In sviluppo'
-  | 'In progettazione'
-  | 'Laboratorio attivo'
-  | 'Demo frontend';
+export type ProjectStatus = 'Concluso' | 'In sviluppo' | 'Laboratorio attivo' | 'Demo frontend';
 export type ProjectCategory = 'Full stack' | 'Backend' | 'Frontend';
 
 export interface PortfolioRepository {
@@ -134,6 +129,8 @@ export interface PortfolioProject {
   readonly focus: string;
   readonly description: string;
   readonly highlights: readonly string[];
+  /** Com'è costruito il progetto, una parte per voce: «{b}Sicurezza:{/b} …». */
+  readonly architecture?: readonly string[];
   readonly technologies: readonly string[];
   readonly status: ProjectStatus;
   readonly statusDetail: PortfolioStatusDetail;
@@ -168,7 +165,8 @@ export const PROJECTS = [
     focus: 'Full stack · software proprietario e-commerce',
     description:
       '{b}E-commerce headless{/b} con codice privato, in sviluppo dal 12 dicembre 2026. Per la sola prima versione (V1) è previsto Angular 21 con Shopify Headless; le versioni successive potranno adottare un’architettura diversa.',
-    highlights: [
+    highlights: [],
+    architecture: [
       '{b}V1 prevista:{/b} vetrina personalizzata in Angular 21 e funzionalità e-commerce affidate a Shopify in modalità headless',
     ],
     technologies: ['Angular 21', 'TypeScript', 'Shopify Headless (previsto)'],
@@ -238,17 +236,27 @@ export const PROJECTS = [
       '{b}Registrazione online{/b} con verifica email tramite API Brevo HTTPS, JWT e refresh token HttpOnly',
       '{b}Cache Redis{/b} delle liste e della ricerca spese, separata per utente e invalidata dopo le scritture',
     ],
+    architecture: [
+      '{b}Backend:{/b} API REST in Spring Boot divisa in controller, service e repository; i dati entrano ed escono come DTO, validati in ingresso e convertiti con MapStruct',
+      '{b}Frontend:{/b} Angular 21 con componenti standalone e pagine caricate su richiesta; una guard protegge le aree private e un interceptor HTTP aggiunge il token e lo rinnova quando scade',
+      '{b}Sicurezza:{/b} Spring Security senza sessioni sul server, con JWT da 15 minuti, refresh token in cookie HttpOnly sostituito a ogni rinnovo e limite di richieste per indirizzo IP',
+      '{b}Dati:{/b} PostgreSQL con schema versionato da Flyway; la cache Redis delle spese è nel codice e resta da attivare nella demo online',
+      '{b}Distribuzione:{/b} frontend su Vercel, API in un container Docker su Render e database su Neon; GitHub Actions esegue i test del backend con Testcontainers a ogni pull request',
+    ],
     technologies: [
-      'Angular',
-      'TypeScript',
+      'Java 21',
       'Spring Boot',
       'Spring Security',
       'JWT',
-      'Refresh token',
       'Spring Data JPA',
       'PostgreSQL',
+      'Flyway',
       'Redis',
-      'REST API',
+      'Angular 21',
+      'TypeScript',
+      'PrimeNG',
+      'Testcontainers',
+      'Docker',
     ],
     status: 'Concluso',
     statusDetail: {
@@ -340,157 +348,112 @@ export const PROJECTS = [
     title: 'JobFlow',
     category: 'Backend',
     icon: 'fas fa-diagram-project',
-    focus: 'Backend · API e persistenza dei job',
+    focus: 'Backend · job asincroni con Spring Boot',
     description:
-      '{b}Backend{/b} per creare e consultare job tramite {b}API REST{/b}, con validazione e persistenza {b}JPA{/b} su {b}PostgreSQL{/b}. Il lavoro associato descrive {i}una futura generazione di PDF{/i}.',
+      '{b}Backend{/b} che esegue in background i lavori lunghi: l’{b}API REST{/b} registra la richiesta e risponde subito, un {b}worker asincrono{/b} la elabora e il client ne segue lo stato fino al risultato. I tre tipi di lavoro (PDF, immagine, audio) sono {i}simulati{/i}: nessun file viene generato davvero.',
     highlights: [
-      '{b}Dominio Job{/b} con stati CREATED, PROCESSING, COMPLETED e FAILED',
-      '{b}POST /jobs{/b} con DTO validato, risposta 201 Created e header Location; GET /jobs/{id} per la consultazione',
-      '{b}Persistenza JPA/PostgreSQL{/b} di Job e GeneratePdfWork con cascade PERSIST; schema versionato con Flyway e Hibernate in validate',
-      '{b}JobCreatedEvent{/b} pubblicato dopo il salvataggio e JobWorker asincrono (@Async con @TransactionalEventListener) che porta il job da CREATED a PROCESSING',
+      '{b}Un endpoint per ogni tipo di lavoro:{/b} POST /jobs/pdf, /jobs/image e /jobs/audio con DTO validato, risposta 201 Created e header Location; GET /jobs/{id} per stato e risultato',
+      '{b}Ciclo di vita completo:{/b} da CREATED a PROCESSING, poi COMPLETED con il risultato o FAILED con il motivo; le transizioni non ammesse vengono rifiutate',
+      '{b}Carico controllato:{/b} al massimo cinque job in lavorazione insieme, gli altri partono in ordine di arrivo',
+      '{b}Test automatici{/b} su API, service, worker e processor, con test di integrazione su PostgreSQL',
       '{b}Immagine Docker{/b} pubblicata su Render con documentazione Swagger UI',
-      '{b}Mapping{/b} con MapStruct e test unitari di JobService e JobController',
+    ],
+    architecture: [
+      '{b}Livelli:{/b} controller, service e repository separati; DTO validati in ingresso e risposta costruita con MapStruct',
+      '{b}Esecuzione asincrona:{/b} il service salva il job e pubblica un evento; il worker lo riceve dopo il commit e lavora su un altro thread (@TransactionalEventListener e @Async)',
+      '{b}Processor intercambiabili:{/b} ogni tipo di lavoro ha il suo Processor e un registro sceglie quello giusto in base all’input',
+      '{b}Dati:{/b} PostgreSQL con schema versionato da Flyway; input e risultati sono gerarchie JPA, con una tabella per ogni tipo',
     ],
     technologies: [
-      'Java',
+      'Java 21',
       'Spring Boot',
-      'REST API',
       'Spring Data JPA',
+      'Bean Validation',
+      'MapStruct',
       'PostgreSQL',
       'Flyway',
       'Docker',
-      'Bean Validation',
-      'MapStruct',
+      'Swagger UI',
+      'JUnit',
+      'Mockito',
     ],
     flow: {
-      title: 'Dal POST al worker',
+      title: 'Dal POST al risultato',
       steps: [
-        { label: 'POST /jobs', detail: 'DTO validato, 201 Created' },
+        { label: 'POST /jobs/pdf', detail: 'DTO validato, 201 Created' },
         { label: 'Job CREATED', detail: 'Persistenza JPA/PostgreSQL' },
-        { label: 'JobCreatedEvent', detail: 'Pubblicato dopo il salvataggio' },
+        { label: 'JobCreatedEvent', detail: 'Ricevuto dopo il commit' },
         { label: 'JobWorker', detail: '@Async con @TransactionalEventListener' },
-        { label: 'PROCESSING', detail: 'Verificato a runtime' },
-        { label: 'COMPLETED · FAILED', detail: 'Da realizzare', pending: true },
+        { label: 'PROCESSING', detail: 'Processor scelto dal registro' },
+        { label: 'COMPLETED · FAILED', detail: 'Risultato o motivo dell’errore' },
       ],
-      note: 'Schema ricavato dal codice. Il passaggio a PROCESSING è verificato a runtime; COMPLETED e FAILED restano da realizzare.',
+      note: 'Schema ricavato dal codice; per immagini e audio cambia solo l’endpoint. Il lavoro è simulato: il processor attende cinque secondi e poi riesce o fallisce a caso.',
     },
     status: 'In sviluppo',
     statusDetail: {
       summary:
-        'Pubblicato su Render con Swagger UI (piano gratuito: il primo accesso può richiedere attesa), su PostgreSQL con migrazioni Flyway. In locale sono verificati POST /jobs (201), GET /jobs/{id} (200 e 404) e il passaggio asincrono da CREATED a PROCESSING; online sono verificati Swagger UI e la risposta 404 di GET /jobs/{id}.',
+        'La versione 0.1.0, del 24 dicembre 2026, porta i job fino a COMPLETED o FAILED. Nello stesso giorno i 66 test sono passati tutti, compresi quelli di integrazione su PostgreSQL. L’elaborazione resta simulata e non produce file. La demo con Swagger UI usa il piano gratuito di Render: il primo accesso può richiedere attesa.',
       pending: [
-        'Verificare la connessione al database PostgreSQL su Neon e il deploy su Render con il profilo neon, scelto il 19 novembre 2026 al posto del PostgreSQL Free di Render che scadeva dopo 30 giorni',
-        'Completamento dei job fino a COMPLETED o FAILED',
-        'ProcessorRegistry e generazione PDF',
+        'Verificare online la versione 0.1.0: deploy su Render e migrazioni Flyway da V2 a V6 sul database Neon',
+        'Recuperare i job rimasti in attesa o in lavorazione dopo un riavvio: oggi la coda è in memoria',
+        'Eseguire i test in automatico a ogni pull request',
       ],
     },
     latestUpdate: {
-      dateLabel: '19 novembre 2026',
-      datetime: '2026-11-19',
+      dateLabel: '24 dicembre 2026',
+      datetime: '2026-12-24',
       items: [
         {
           kind: 'Backend',
-          version: 'v0.1.0-alpha.1',
-          hash: '7d4e50e',
-          message: 'Database di produzione su Neon al posto del PostgreSQL Free di Render (#8)',
-          dateLabel: '19 novembre 2026',
-          note: 'Sposta il database di produzione su Neon: profilo neon con TLS verificato e pool ridotto, docker-entrypoint.sh che ricava le credenziali da DATABASE_URL e rifiuta un URL JDBC, render.yaml senza il database di Render, neon.ts per la CLI Neon. La versione nel pom resta 0.1.0-alpha.1 e non ci sono nuovi tag.',
-          url: 'https://github.com/fabiozagaria/job-flow/commit/7d4e50ec001f2c3f001fbb701fb62584433a3cb0',
+          version: 'v0.1.0',
+          hash: '1cd0065',
+          message: 'JobFlow v0.1.0: ProcessorRegistry, job immagine e audio (#12)',
+          dateLabel: '24 dicembre 2026',
+          note: 'Aggiunge i job immagine e audio, un endpoint per ogni tipo di lavoro e ProcessorRegistry. La versione nel pom passa a 0.1.0; il tag v0.1.0 non è ancora pubblicato.',
+          url: 'https://github.com/fabiozagaria/job-flow/commit/1cd0065f02a983729cfb2c5a43025125e3288333',
         },
       ],
     },
     decision: {
-      problem:
-        'Salvare un nuovo job insieme al lavoro che descrive, mantenendo distinte le responsabilità.',
-      solution: 'Job possiede GeneratePdfWork; cascade PERSIST salva il nuovo Work insieme al Job.',
+      problem: 'Aggiungere nuovi tipi di lavoro senza riempire il worker di condizioni.',
+      solution:
+        'Ogni Processor dichiara il tipo di input che gestisce e ProcessorRegistry li raccoglie all’avvio: il worker chiede quello giusto e non conosce i singoli lavori.',
       tradeoff:
-        'Il cascade è limitato alla creazione: aggiornamenti e rimozioni richiedono una gestione esplicita.',
+        'Due Processor per lo stesso input fermano l’avvio, ma uno mancante si scopre solo quando arriva un job di quel tipo, che finisce in FAILED.',
     },
     apiDocsLink: 'https://jobflow-dbnm.onrender.com/swagger-ui.html',
     repositories: [{ label: 'Repository', url: 'https://github.com/fabiozagaria/job-flow' }],
-  },
-  {
-    id: 'medtransit',
-    title: 'MedTransit',
-    category: 'Backend',
-    icon: 'fas fa-truck-medical',
-    focus: 'Backend · microservizi ed eventi con Kafka',
-    description:
-      '{b}Sistema a microservizi{/b} per le richieste di trasporto interno in un ospedale, con {i}dati fittizi{/i}: un reparto chiede un trasporto, il sistema lo assegna a un operatore per priorità e turno e avvisa tutti a ogni cambio di stato. Il progetto è in fase di progettazione: il design è approvato, il codice non c’è ancora.',
-    highlights: [
-      '{b}Design approvato:{/b} tre servizi indipendenti (richieste, assegnazione, notifiche), un database per servizio e nessun codice condiviso',
-      '{b}Eventi previsti:{/b} richiesta creata, assegnata, presa in carico e completata, con una chiave per richiesta per mantenere l’ordine',
-      '{i}Da dimostrare:{/i} outbox pattern, consumer idempotenti, dead-letter topic e tracciamento di una richiesta con correlationId',
-      '{i}Test previsti{/i} su evento duplicato, consumer che si ferma e riparte, messaggio in dead-letter e assegnazione concorrente',
-    ],
-    technologies: [
-      'Java (previsto)',
-      'Spring Boot (previsto)',
-      'Kafka (previsto)',
-      'PostgreSQL (previsto)',
-      'Docker (previsto)',
-    ],
-    flow: {
-      title: 'Dalla richiesta al completamento',
-      steps: [
-        {
-          label: 'richiesta.creata',
-          detail: 'request-service, lato reparto',
-          pending: true,
-        },
-        {
-          label: 'richiesta.assegnata',
-          detail: 'dispatch-service: operatore libero e in turno, altrimenti coda per priorità',
-          pending: true,
-        },
-        {
-          label: 'richiesta.presa-in-carico',
-          detail: 'L’operatore agisce su dispatch-service',
-          pending: true,
-        },
-        {
-          label: 'richiesta.completata',
-          detail: 'Lo stato torna a request-service',
-          pending: true,
-        },
-        {
-          label: 'Notifiche',
-          detail: 'notification-service consuma gli eventi (simulate)',
-          pending: true,
-        },
-      ],
-      note: 'Schema ricavato dal design doc del repository. Nessun passaggio è ancora realizzato.',
-    },
-    status: 'In progettazione',
-    statusDetail: {
-      summary:
-        'Dal 17 novembre 2026 il design è approvato e documentato nel repository. Non c’è ancora codice né test: l’implementazione parte dopo JobFlow. Autenticazione, interfaccia grafica e notifiche reali restano fuori dalla prima versione.',
-    },
-    repositories: [{ label: 'Repository', url: 'https://github.com/fabiozagaria/med-transit-msa' }],
   },
   {
     id: 'accessdesk',
     title: 'AccessDesk',
     category: 'Backend',
     icon: 'fas fa-user-shield',
-    focus: 'Backend · sicurezza e autorizzazione',
+    focus: 'Backend · sicurezza e autorizzazione con Spring Security',
     description:
       '{b}API REST{/b} per richieste di accesso software: i dipendenti creano e consultano le proprie richieste, i manager le approvano o le rifiutano. I dati sono salvati in {b}PostgreSQL{/b} con migrazioni {b}Flyway{/b}.',
     highlights: [
+      '{b}Regole coperte dai test:{/b} 404 sulla richiesta di un altro dipendente, 403 se un dipendente prova a decidere, 409 sulla seconda decisione',
       '{b}Login con JWT HS256{/b} e filtro personalizzato OncePerRequestFilter per il Bearer token',
-      '{b}Spring Security stateless{/b}, ruoli e permessi, autorizzazione con @PreAuthorize',
       'Errori del filtro delegati a HandlerExceptionResolver e gestione globale delle eccezioni',
-      '{b}JPA/Hibernate{/b}, MapStruct, transazioni, locking ottimistico e paginazione Page/Pageable',
+    ],
+    architecture: [
+      '{b}Livelli:{/b} controller, service e repository separati; DTO come record Java e conversioni con MapStruct',
+      '{b}Sicurezza:{/b} Spring Security senza sessioni sul server; un filtro legge il JWT e @PreAuthorize riserva ogni operazione a dipendenti o manager',
+      '{b}Dati:{/b} PostgreSQL con schema versionato da Flyway, transazioni, locking ottimistico con @Version ed elenchi paginati',
+      '{b}Avvio:{/b} Docker Compose fa partire insieme PostgreSQL 18 e API; Swagger UI documenta gli endpoint',
     ],
     technologies: [
       'Java 21',
       'Spring Boot',
       'Spring Security',
       'JWT',
-      'PostgreSQL',
       'Spring Data JPA',
       'MapStruct',
+      'PostgreSQL',
       'Flyway',
+      'Docker',
+      'Swagger UI',
     ],
     flow: {
       title: 'Dal login ai dati',
@@ -501,31 +464,30 @@ export const PROJECTS = [
         { label: '@PreAuthorize', detail: 'Autorizzazione per metodo' },
         { label: 'JPA · PostgreSQL', detail: 'Schema gestito da Flyway' },
       ],
-      note: 'Schema ricavato dal codice. Registrazione e login verificati sullo stack Docker. I controlli sugli endpoint protetti restano da completare.',
+      note: 'Schema ricavato dal codice. Registrazione e login sono verificati sullo stack Docker con PostgreSQL; i tre test sulle regole usano un database H2 e l’accesso HTTP Basic.',
     },
     status: 'Concluso',
     statusDetail: {
       summary:
-        'Login JWT, filtro e autorizzazioni sono presenti nel codice. PostgreSQL è l’unico database, con schema gestito da migrazioni Flyway e avvio con Docker Compose (PostgreSQL 18 e API). Secondo il README, sullo stack Docker sono verificati build, migrazione V1, avvio, registrazione e login.',
+        'Concluso come progetto di studio il 3 dicembre 2026, con la release v0.1.0. Registrazione e login sono verificati sullo stack Docker con PostgreSQL 18. Tre test delle API, su database H2 in memoria, coprono isolamento delle richieste, permessi e seconda decisione.',
       pending: [
-        'Verifica del flusso JWT e degli altri endpoint',
-        'Estendere i test automatici agli endpoint protetti',
+        'Ripetere su PostgreSQL le prove sulle regole, che oggi usano H2, e provare decisioni concorrenti sulla stessa richiesta: due verifiche lasciate fuori dalla consegna',
+        'Test automatici del flusso JWT con token valido, scaduto e alterato',
         'Verificare la connessione al database PostgreSQL su Neon e il deploy su Render con il profilo neon',
-        'Chiusura della consegna: la prova autonoma è ancora da completare',
       ],
     },
     latestUpdate: {
-      dateLabel: '19 novembre 2026',
-      datetime: '2026-11-19',
+      dateLabel: '3 dicembre 2026',
+      datetime: '2026-12-03',
       items: [
         {
           kind: 'Backend',
-          version: 'v0.1.0-alpha.1',
-          hash: '961b920',
-          message: 'Progetto Neon collegato (neon.ts) (#9)',
-          dateLabel: '19 novembre 2026',
-          note: 'Il 19 novembre 2026 il progetto resta solo su PostgreSQL (rimossi profilo, driver e migrazioni MySQL) e aggiunge il profilo neon per una demo persistente, con DemoDataSeeder idempotente e un nuovo test; l’ultimo commit collega il progetto Neon con neon.ts. La versione nel pom resta 0.1.0-alpha.1 e non ci sono nuovi tag.',
-          url: 'https://github.com/fabiozagaria/accessdesk-api/commit/961b920f66524b4b93870b586f31f885b45734a5',
+          version: 'v0.1.0',
+          hash: 'b90c9c0',
+          message: 'Merge pull request #15 from fabiozagaria/docs/consegna-finale-v010',
+          dateLabel: '3 dicembre 2026',
+          note: 'Aggiorna i documenti alla consegna finale: esiti verificati e prove lasciate fuori. Il tag e la release v0.1.0 sono sul commit d0a6d55; la versione nel pom resta 0.1.0-alpha.1.',
+          url: 'https://github.com/fabiozagaria/accessdesk-api/commit/b90c9c0cf98fc312836fd7a4836a23cae101aa7a',
         },
       ],
     },
@@ -553,7 +515,11 @@ export const PROJECTS = [
       '{b}Routing parametrico{/b} per dettaglio, cast, regista e film simili',
       '{b}Stati di caricamento ed errore{/b} gestiti nei flussi asincroni',
     ],
-    technologies: ['Angular', 'TypeScript', 'RxJS', 'Signals', 'TMDB API', 'Bootstrap'],
+    architecture: [
+      '{b}Struttura:{/b} una route Angular per ogni pagina, con componenti, servizi e modelli TypeScript in cartelle separate',
+      '{b}Dati:{/b} MovieService raccoglie le chiamate alla TMDB API e restituisce Observable tipizzati; i componenti tengono caricamento ed errori in Signals',
+    ],
+    technologies: ['Angular 21', 'TypeScript', 'RxJS', 'Signals', 'TMDB API', 'Bootstrap'],
     status: 'Concluso',
     statusDetail: {
       summary:
@@ -624,6 +590,9 @@ export const PROJECTS = [
       '{b}Schede dinamiche{/b} per episodi, trailer e piani',
       '{b}Validazione email{/b} e modale trailer riutilizzabile',
     ],
+    architecture: [
+      '{b}Nessun framework:{/b} una pagina HTML, un foglio di stile e JavaScript nativo; i contenuti stanno in array e le funzioni di rendering li trasformano in elementi della pagina',
+    ],
     technologies: ['HTML5', 'CSS3', 'JavaScript ES6+', 'DOM API'],
     status: 'Demo frontend',
     statusDetail: {
@@ -680,6 +649,11 @@ export const PROJECTS = [
       '{b}Metadati specifici per route{/b} e dati tipizzati',
       '{b}Cielo disegnato su canvas 2D:{/b} notte stellata col tema scuro, giorno con sole e nuvole col tema chiaro, con pulsante di pausa e movimento ridotto rispettato',
       '{b}Accessibilità controllata{/b} con axe-core su cinque pagine, due temi e due larghezze, senza violazioni',
+    ],
+    architecture: [
+      '{b}Rendering:{/b} durante la build Angular genera l’HTML di ogni pagina; il browser lo mostra subito e poi lo rende interattivo (prerender e hydration)',
+      '{b}Struttura:{/b} componenti standalone, pagine caricate su richiesta e contenuti tipizzati in TypeScript, in italiano e in inglese',
+      '{b}Pubblicazione:{/b} GitHub Actions esegue test e build a ogni pull request, Vercel pubblica i file statici',
     ],
     technologies: ['Angular 21', 'TypeScript 5.9', 'HTML', 'CSS', 'Canvas 2D', 'Vitest', 'Vercel'],
     status: 'Concluso',

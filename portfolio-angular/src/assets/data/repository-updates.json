@@ -45,8 +45,8 @@
   },
   {
     "repository": "job-flow",
-    "datetime": "2026-12-22T06:49:00Z",
-    "dateLabel": "22 dicembre 2026",
+    "datetime": "2026-12-24T07:30:50Z",
+    "dateLabel": "24 dicembre 2026",
     "items": [
       {
         "kind": "Backend",
@@ -54,24 +54,10 @@
           "name": "v0.1.0-alpha.1",
           "url": "https://github.com/fabiozagaria/job-flow/tree/v0.1.0-alpha.1"
         },
-        "hash": "567b383",
-        "message": "JobInput/JobResult e ciclo completo del worker (#11)",
-        "dateLabel": "22 dicembre 2026",
-        "url": "https://github.com/fabiozagaria/job-flow/commit/567b383bfc9a7e84cbcd6ac8771a9080888282bc"
-      }
-    ]
-  },
-  {
-    "repository": "med-transit-msa",
-    "datetime": "2026-12-08T22:04:43Z",
-    "dateLabel": "8 dicembre 2026",
-    "items": [
-      {
-        "kind": "Backend",
-        "hash": "b894b1c",
-        "message": "Merge pull request #4 from fabiozagaria/docs/keycloak-roadmap",
-        "dateLabel": "8 dicembre 2026",
-        "url": "https://github.com/fabiozagaria/med-transit-msa/commit/b894b1c788026ab859a829b6fc30004f52b02404"
+        "hash": "1cd0065",
+        "message": "JobFlow v0.1.0: ProcessorRegistry, job immagine e audio (#12)",
+        "dateLabel": "24 dicembre 2026",
+        "url": "https://github.com/fabiozagaria/job-flow/commit/1cd0065f02a983729cfb2c5a43025125e3288333"
       }
     ]
   },
