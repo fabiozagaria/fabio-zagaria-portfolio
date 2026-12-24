@@ -23,7 +23,7 @@
           ></p>
           <p
             [innerHTML]="
-              'Cerco un\'{b}opportunità junior{/b} in cui contribuire a progetti concreti, ricevere feedback da sviluppatori esperti e crescere scrivendo {i}codice leggibile e ben organizzato{/i}.'
+              'Cerco un {b}ruolo junior, Java backend o full stack{/b}, in cui contribuire a progetti concreti, ricevere feedback da sviluppatori esperti e crescere scrivendo {i}codice leggibile e ben organizzato{/i}.'
                 | translate
                 | rich
             "
@@ -35,33 +35,36 @@
           <app-stack-marquee />
           <dl class="c-about__stack">
             <div>
-              <dt>Backend</dt>
+              <dt>{{ 'Linguaggi' | translate }}</dt>
+              <dd>Java 21, SQL, TypeScript, JavaScript, HTML, CSS</dd>
+            </div>
+            <div>
+              <dt>{{ 'Framework backend' | translate }}</dt>
               <dd>
-                Java, Spring Boot, Spring Security, REST API, Spring Data JPA, Hibernate,
-                PostgreSQL, Flyway, MySQL, Redis
+                Spring Boot, Spring MVC, Spring Security, Spring Data JPA, Hibernate, MapStruct
               </dd>
             </div>
             <div>
-              <dt>{{ 'PostgreSQL · autodidatta' | translate }}</dt>
+              <dt>{{ 'Framework frontend' | translate }}</dt>
+              <dd>Angular 21, RxJS, Signals, Reactive Forms, PrimeNG</dd>
+            </div>
+            <div>
+              <dt>{{ 'Architettura' | translate }}</dt>
               <dd>
                 {{
-                  'Studiato da autodidatta e applicato, con migrazioni Flyway, in Expense Tracker (demo online su Neon), AccessDesk e JobFlow. MySQL resta quello del percorso LabForWeb e dei primi progetti.'
+                  'Livelli controller, service e repository con DTO; API REST documentate con OpenAPI; sicurezza stateless con JWT; eventi interni e worker asincroni in JobFlow, cache Redis in Expense Tracker.'
                     | translate
                 }}
               </dd>
             </div>
             <div>
-              <dt>{{ 'Altri studi autonomi' | translate }}</dt>
+              <dt>{{ 'Database' | translate }}</dt>
               <dd>
                 {{
-                  "Utilizzo dell'AI nello sviluppo e architettura software; prossimo approfondimento: C++."
+                  'PostgreSQL, studiato da autodidatta e usato con migrazioni Flyway in Expense Tracker (demo online su Neon), AccessDesk e JobFlow; Redis per la cache; MySQL nel percorso LabForWeb e nei primi progetti.'
                     | translate
                 }}
               </dd>
-            </div>
-            <div>
-              <dt>Frontend</dt>
-              <dd>Angular, TypeScript, JavaScript, HTML, CSS</dd>
             </div>
             <div>
               <dt>{{ 'Test' | translate }}</dt>
@@ -72,8 +75,10 @@
               </dd>
             </div>
             <div>
-              <dt>{{ 'Strumenti' | translate }}</dt>
-              <dd>Git, GitHub, GitHub Actions (CI), Maven, Docker, Vercel, Render, Neon</dd>
+              <dt>{{ 'Strumenti e DevOps' | translate }}</dt>
+              <dd>
+                Git, GitHub, GitHub Actions (CI), Maven, Docker, Postman, Vercel, Render, Neon
+              </dd>
             </div>
             <div>
               <dt>{{ 'Sviluppo assistito da AI' | translate }}</dt>
@@ -82,6 +87,12 @@
                   'Claude Code e Codex, con skill, plugin e integrazioni MCP, anche realizzati in proprio (vedi Progetti).'
                     | translate
                 }}
+              </dd>
+            </div>
+            <div>
+              <dt>{{ 'Altri studi autonomi' | translate }}</dt>
+              <dd>
+                {{ "Utilizzo dell'AI nello sviluppo e architettura software." | translate }}
               </dd>
             </div>
           </dl>
@@ -110,6 +121,11 @@
                 | rich
             "
           ></p>
+        </div>
+
+        <div class="c-about__text-block">
+          <h2>{{ 'Lingue' | translate }}</h2>
+          <p>{{ 'Italiano madrelingua, inglese B1.' | translate }}</p>
         </div>
       </div>
 
