@@ -2,6 +2,8 @@
 import indexHtml from '../../index.html' with { loader: 'text' };
 // @ts-expect-error TypeScript non ricava i tipi dagli import attributes
 import sitemapXml from '../../assets/seo/sitemap.xml' with { loader: 'text' };
+// @ts-expect-error TypeScript non ricava i tipi dagli import attributes
+import robotsTxt from '../../assets/seo/robots.txt' with { loader: 'text' };
 import { PROJECTS } from '../data/projects.data';
 import identity from './portfolio-identity.json';
 
@@ -61,5 +63,32 @@ describe('sitemap', () => {
   it('lists every project of the data with its own page, from which the AI files are generated', () => {
     for (const project of PROJECTS) expect(sitemapUrls).toContain(`${SITE}/projects/${project.id}`);
     expect(html).toContain('<link rel="describedby" href="/llms.txt" />');
+  });
+});
+
+describe('robots.txt', () => {
+  // Gruppi RFC 9309: righe User-agent consecutive seguite dalle loro regole.
+  const groups = (robotsTxt as string)
+    .split(/\r?\n\s*\r?\n/)
+    .map((block) => block.split(/\r?\n/).filter((line) => line.trim()))
+    .filter((lines) => lines.some((line) => /^user-agent:/i.test(line)))
+    .map((lines) => ({
+      agents: lines.filter((l) => /^user-agent:/i.test(l)).map((l) => l.split(':')[1].trim()),
+      rules: lines.filter((l) => !/^user-agent:/i.test(l)),
+    }));
+  const rulesFor = (agent: string) => groups.find((group) => group.agents.includes(agent))?.rules;
+
+  it('keeps the whole site open to search, user-triggered fetchers and training, as chosen by Fabio', () => {
+    const categories = {
+      search: ['OAI-SearchBot', 'Claude-SearchBot', 'PerplexityBot'],
+      fetchers: ['ChatGPT-User', 'Claude-User', 'Perplexity-User'],
+      // Cambiare queste preferenze richiede l'approvazione esplicita di Fabio (docs/AI-READY.md).
+      training: ['GPTBot', 'ClaudeBot', 'Google-Extended', '__usage_ai-training'],
+    };
+    for (const agent of ['*', ...Object.values(categories).flat()]) {
+      expect(rulesFor(agent), agent).toEqual(['Allow: /']);
+    }
+    expect(robotsTxt as string).not.toMatch(/^disallow:/im);
+    expect(robotsTxt as string).toMatch(/^Sitemap: https:\/\/fabiozagaria\.com\/sitemap\.xml$/m);
   });
 });
