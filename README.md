@@ -198,7 +198,7 @@ La stessa sequenza viene eseguita automaticamente sulle pull request e sui push 
 - Threads: [@zagariafabio.java](https://www.threads.com/@zagariafabio.java)
 - TikTok: [@fabiozagaria.dev](https://www.tiktok.com/@fabiozagaria.dev)
 - YouTube: [@fabiozagaria](https://www.youtube.com/@fabiozagaria)
-- Discord: zaghy_dev (nome utente, senza link)
+- Discord: zaghy_dev (nome utente; nella pagina Contatti un pulsante lo copia)
 
 ## Tema della pagina
 

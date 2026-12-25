@@ -206,15 +206,23 @@
             </a>
           </li>
           <li>
-            <div class="c-contact__static">
+            <button
+              type="button"
+              class="c-contact__copy-card"
+              (click)="copyDiscord()"
+              [attr.aria-label]="'Copia il nome utente Discord negli appunti' | translate"
+            >
               <span class="c-contact__brand">
                 <img src="/assets/img/discord-symbol.svg" width="28" height="28" alt="" />
               </span>
               <span class="c-contact__profile">
                 <strong>Discord</strong>
-                <span>zaghy_dev</span>
+                <span #discord>{{ discordUser }}</span>
+                <span class="c-contact__status" role="status">{{
+                  discordMessage() | translate
+                }}</span>
               </span>
-            </div>
+            </button>
           </li>
         </ul>
 

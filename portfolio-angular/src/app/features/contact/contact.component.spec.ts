@@ -75,13 +75,41 @@ describe('ContactComponent', () => {
     }
   });
 
-  it('shows the Discord username without a link, since no public profile URL exists', () => {
-    const card = element.querySelector('.c-contact__static') as HTMLElement;
+  it('offers the Discord username as a button, since no public profile URL exists', () => {
+    const card = element.querySelector<HTMLButtonElement>('.c-contact__copy-card')!;
 
+    expect(card.tagName).toBe('BUTTON');
     expect(card.querySelector('strong')?.textContent?.trim()).toBe('Discord');
     expect(card.querySelector('.c-contact__profile > span')?.textContent?.trim()).toBe('zaghy_dev');
-    expect(card.closest('a')).toBeNull();
+    expect(card.getAttribute('aria-label')).toBe('Copia il nome utente Discord negli appunti');
     expect(card.querySelector('img')?.getAttribute('src')).toBe('/assets/img/discord-symbol.svg');
+  });
+
+  it('copies the Discord username and confirms it', async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    mockClipboard(writeText);
+
+    element.querySelector<HTMLButtonElement>('.c-contact__copy-card')?.click();
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      expect(element.querySelector('.c-contact__copy-card .c-contact__status')?.textContent).toBe(
+        'Nome utente copiato',
+      );
+    });
+    expect(writeText).toHaveBeenCalledWith('zaghy_dev');
+  });
+
+  it('selects the Discord username if the browser refuses the copy', async () => {
+    mockClipboard(() => Promise.reject(new Error('NotAllowedError')));
+
+    element.querySelector<HTMLButtonElement>('.c-contact__copy-card')?.click();
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      expect(
+        element.querySelector('.c-contact__copy-card .c-contact__status')?.textContent,
+      ).toContain('copialo a mano');
+    });
+    expect(window.getSelection()?.toString()).toBe('zaghy_dev');
   });
 
   it('titles the page like the others, without capitals', () => {

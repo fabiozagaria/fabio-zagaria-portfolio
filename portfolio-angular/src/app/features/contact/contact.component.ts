@@ -28,13 +28,21 @@ export class ContactComponent {
   /** Link e data vengono da `cv.data.ts`: l'unico posto da aggiornare a ogni nuovo CV. */
   protected readonly language = inject(LanguageService);
   protected readonly cvDocument = computed(() => CV_DOCUMENTS[this.language.current()]);
+  /** Discord non ha un URL di profilo per nome utente: la scheda copia il nome negli appunti. */
+  readonly discordUser = 'zaghy_dev';
   readonly copyMessage = signal('');
+  readonly discordMessage = signal('');
 
   private readonly address = viewChild.required<ElementRef<HTMLElement>>('address');
+  private readonly discord = viewChild.required<ElementRef<HTMLElement>>('discord');
   private timer: ReturnType<typeof setTimeout> | undefined;
+  private discordTimer: ReturnType<typeof setTimeout> | undefined;
 
   constructor() {
-    inject(DestroyRef).onDestroy(() => clearTimeout(this.timer));
+    inject(DestroyRef).onDestroy(() => {
+      clearTimeout(this.timer);
+      clearTimeout(this.discordTimer);
+    });
   }
 
   /**
@@ -52,13 +60,34 @@ export class ContactComponent {
     }
   }
 
+  /** Come per l'email: se gli appunti sono negati, il nome utente viene selezionato. */
+  async copyDiscord(): Promise<void> {
+    try {
+      await navigator.clipboard.writeText(this.discordUser);
+      this.sayDiscord('Nome utente copiato');
+    } catch {
+      this.select(this.discord().nativeElement);
+      this.sayDiscord('Non sono riuscito a copiare: ho selezionato il nome, copialo a mano');
+    }
+  }
+
   private selectAddress(): void {
+    this.select(this.address().nativeElement);
+  }
+
+  private select(element: HTMLElement): void {
     const selection = window.getSelection();
     if (!selection) return;
     const range = document.createRange();
-    range.selectNodeContents(this.address().nativeElement);
+    range.selectNodeContents(element);
     selection.removeAllRanges();
     selection.addRange(range);
+  }
+
+  private sayDiscord(message: string): void {
+    this.discordMessage.set(message);
+    clearTimeout(this.discordTimer);
+    this.discordTimer = setTimeout(() => this.discordMessage.set(''), MESSAGE_VISIBLE_MS);
   }
 
   private say(message: string): void {
