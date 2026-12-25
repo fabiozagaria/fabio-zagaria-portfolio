@@ -1,9 +1,50 @@
+## Tecnologie, architettura e CV — 2026-12-24
+
+- Branch `agent/practical-ptolemy-2qvtxv`. Richieste di Fabio dopo il controllo di CV e portfolio: tecnologie, framework e architettura più chiari, lingue anche nel sito, CV corretto, C++ tolto, MedTransit eliminato.
+- Sito: campo `architecture` in `projects.data.ts`; pagina del progetto con «Tecnologie» e «Architettura» dopo la descrizione; stack del profilo diviso per categoria e sezione «Lingue»; schede di JobFlow (0.1.0) e AccessDesk (concluso) riscritte leggendo il codice; immagine della scheda Portfolio rifatta perché mostrava ancora MySQL. Nessun redesign.
+- MedTransit tolto da schede, rotte, traduzioni, sitemap, `vercel.json` e allowlist. Finché resta nell'allowlist, `update-repository-commits.yml` non aggiorna nessun progetto: lo script si ferma se un repository non risponde.
+- CV: italiano `19037128`, inglese `7a7827ff`, generati con Career Ops nel cloud. Una pagina A4, ATS 81 e 85/100, link e testo verificati; controllo dei fatti di Career Ops non eseguito (manca `cv.md`). Archivio nel repository del curriculum in PR separata; il tag `cv-2026-12-24` va creato dal PC di Fabio.
+- Verificati: 179 test Angular, `cv:check`, test degli script, Prettier, build statica, prerender (14 pagine e la 404, `llms.txt` con 40 voci), 17 test privacy in Chromium, pagine cambiate viste in chiaro e scuro a 390 e 1280 px, nessuno scorrimento orizzontale da 320 px in su nelle due lingue. Suite di JobFlow: 66 test superati con PostgreSQL 16 temporaneo.
+- Non verificati: produzione dopo il merge, telefoni reali, screen reader, deploy online di JobFlow 0.1.0.
+- La PR #140 (scheda JobFlow 0.1.0, da un'altra sessione) è confluita in questo branch. Resta la sua regola «Notion non si usa più»; per la scheda di JobFlow vale il testo di questo branch, che collega soltanto il tag esistente `v0.1.0-alpha.1`: non serve aspettare il tag `v0.1.0`.
+- Aperto: il README dice in apertura che il portfolio è concluso dal 1° dicembre 2026, gli altri documenti e il sito dicono 21 novembre 2026. Sceglie Fabio.
+
+## JobFlow v0.1.0 — 2026-12-24
+
+- Branch `feature/jobflow-v0.1.0`. Scheda, storico e testi inglesi di JobFlow allineati alla v0.1.0; stato lasciato «In sviluppo» perché Fabio valuta una v0.2.
+- Prima del merge deve esistere su GitHub il tag `v0.1.0` di `job-flow`, altrimenti il link della versione dà 404.
+- CV non modificato: la voce JobFlow dice «Autonomo, in sviluppo», ancora vero.
+
+## Aggiornamento quotidiano dei repository — 2026-12-24
+
+- Su richiesta di Fabio, `update-repository-commits.yml` passa da lunedì, mercoledì e venerdì a ogni giorno (`17 6 * * *`, UTC), con avvio manuale invariato. GitHub può avviare in ritardo le esecuzioni programmate. Il commit, e quindi il deploy Vercel, parte solo se i dati cambiano.
+- README e `docs/CONTEXT.md` aggiornati.
+- La CI su `master` falliva dal 22 dicembre per la formattazione di `README.md` e `en-data.ts`: applicato Prettier, senza cambiare i testi. Elenco dei repository, dati, script, stile e CV invariati.
+
+## Collaborazioni e Nocturna Parfumes — 2026-12-15
+
+- Branch `agent/gracious-heisenberg-u7pxd6`. Contatti: seconda frase sulle collaborazioni su singoli progetti (IT/EN), senza partita IVA. Progetti: scheda «Nocturna Parfumes» sopra Expense Tracker in Full Stack, solo dettagli tecnici, codice privato senza link. Rotta, `vercel.json` (rewrite e header `Link`) e `sitemap.xml` aggiornati.
+- Verificati: 164 test, build statica, prerender e file per agenti (15 pagine), Prettier, screenshot di scheda e Contatti.
+- CV: rigenerati IT (`82e71f86`) e EN (`fc78e0eb`) con Career Ops nel cloud (Chromium locale tramite `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH`, perché la rete blocca il download di Playwright). MedTransit tolto su richiesta di Fabio. Una pagina A4, ATS 81 e 85/100, link verificati; controllo dei fatti di Career Ops non eseguito (manca `cv.md`). Archiviazione nel repository del curriculum in PR separata.
+- Notion: scheda del portfolio aggiornata.
+
+## Header e accessibilità delle schede — 2026-12-01
+
+## Audit privacy del 10 dicembre 2026
+
+- Aggiornata l’informativa bilingue, rimossi gli iframe scollegati e l’inizializzazione Vercel Analytics, aggiunta la regressione in Chromium per tutte le pagine canoniche e per le preferenze.
+- [Audit privacy](docs/PRIVACY.md) contiene fonti, verifiche e punti da confermare nel progetto Vercel prima di riattivare la misurazione.
+
+- Header compatto sotto 85 em. Sopra la soglia le voci rimangono su una riga, con iniziali maiuscole nelle parole principali in italiano e inglese.
+- Il badge «Commit recente» è visibile accanto al titolo e separato dall’intestazione. NVDA in Chrome ha annunciato «Expense Tracker, intestazione, livello 3» nella build locale.
+- Verificati 166 test, build statica e prerendering. Header verificato in Chrome a sei larghezze in entrambe le lingue. La prova sul telefono del sito pubblico è stata confermata da Fabio.
+
 ## AI-ready, prima fase — 2026-12-01
 
 - Branch `feat/ai-ready-representations` da `master` (`c2c12be`). Fatto: Markdown di ogni pagina, `llms.txt` e `llms-full.txt` generati dall'HTML prerenderizzato; discovery con `<link>` e header `Link`; `data-agent-skip` sul badge relativo; `data-link-kind` su demo, documentazione API e repository; test di parità `check-ai-files.mjs`; `docs/AI-READY.md`.
 - Decisioni di Fabio: rappresentazioni solo in italiano; turndown come dipendenza di sviluppo. Unita con la PR #119 (merge `96e2785`) e verificata in produzione: `.md` in `text/markdown` con `noindex`, `llms.txt` e `llms-full.txt` senza `noindex`, header `Link` sulle pagine.
 - `robots.txt` per categoria (branch `feat/robots-ai-policy`): ricerca AI, fetcher utente e addestramento permessi per scelta esplicita di Fabio, con test in `seo-files.spec.ts`.
-- Aperta: Playwright in CI per i test con l'accessibility tree. Prossime fasi: semantica di competenze ed esperienze (classificazione della pagina «Chi sono», approvata da Fabio), JSON-LD dei progetti, WebMCP sperimentale, test agentici nel browser.
+- Aperta: Playwright in CI per i test con l'accessibility tree. Prossime fasi: semantica di competenze ed esperienze (classificazione da Fabio), JSON-LD dei progetti, WebMCP sperimentale, test agentici nel browser.
 
 ## Manutenzione tecnica — 2026-12-01
 

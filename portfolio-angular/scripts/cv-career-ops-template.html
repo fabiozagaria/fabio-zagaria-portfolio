@@ -19,7 +19,7 @@
     /* Matches generate-pdf.mjs's PDF_PAGE_MARGIN — the actual PDF page margin
        comes from the later @page rule injectPrintPageCss appends (which reads
        this same variable), so this default must match it exactly. */
-    --page-margin: 0.6in;
+    --page-margin: 0.5in;
     /* #3242: unchanged default — a role may still flow across a page break to
        keep the CV compact (see #1145). Override via config/profile.yml
        `style.job_break_inside: avoid` for "a role is one unit, never split". */
@@ -86,7 +86,7 @@
   .header {
     position: relative;
     padding-right: 190px;
-    margin-bottom: 20px;
+    margin-bottom: 16px;
   }
 
   .header h1 {
@@ -173,7 +173,7 @@
 
   /* === SECTIONS === */
   .section {
-    margin-bottom: 18px;
+    margin-bottom: 12px;
   }
 
   .section-title {
@@ -185,14 +185,14 @@
     color: var(--accent-color);
     border-bottom: 1.5px solid #e2e2e2;
     padding-bottom: 4px;
-    margin-bottom: 10px;
+    margin-bottom: 7px;
     line-height: 1.2;
   }
 
   /* === PROFESSIONAL SUMMARY === */
   .summary-text {
     font-size: var(--font-size);
-    line-height: 1.7;
+    line-height: 1.55;
     color: #2f2f2f;
   }
 
@@ -288,7 +288,7 @@
 
   /* === PROJECTS === */
   .project {
-    margin-bottom: 12px;
+    margin-bottom: 8px;
   }
 
   .project-title {
@@ -317,17 +317,25 @@
     margin-left: 6px;
   }
 
+  .project-title a[href="https://gestionale-spese.vercel.app/"] + .project-badge,
+  .project-title a[href="https://github.com/fabiozagaria/accessdesk-api"] + .project-badge {
+    color: #255e40;
+    background: #e2f2e8;
+  }
+
   .project-desc {
     font-size: 10.5px;
     color: #444;
-    margin-top: 3px;
-    line-height: 1.55;
+    margin-top: 2px;
+    line-height: 1.5;
+    /* What it does, then how it is built: one line each, split by "\n" in the payload. */
+    white-space: pre-line;
   }
 
   .project-tech {
-    font-size: 9.5px;
-    color: #888;
-    margin-top: 3px;
+    font-size: 10.5px;
+    color: #444;
+    line-height: 1.5;
   }
 
   /* === EDUCATION === */
@@ -450,30 +458,26 @@
     color: #444;
   }
 
-  /* === GDPR / RODO CONSENT (footer) === */
-  /* Opt-in footer slot filled from payload.consent. Empty by default — the
-     :empty rule hides the div (and its border-top) when no consent text is
-     set, so existing CVs render byte-identical to a pre-consent layout.
-     Mirrors the {{PHOTO}} opt-in slot pattern (#264). */
-  .cv-consent {
-    margin-top: 14px;
-    padding-top: 8px;
-    border-top: 1px solid #ddd;
+  /* Privacy consent and revision date, both in the optional footer field. */
+  .cv-update {
+    position: fixed;
+    bottom: 0;
+    left: 0;
     font-size: 8.5px;
     line-height: 1.4;
-    color: #777;
-    text-align: left;
+    color: #555;
   }
-  .cv-consent:empty { display: none; }
+  .cv-update:empty { display: none; }
 
   /* === SKILLS === */
   .skills-grid {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px 14px;
+    gap: 3px 14px;
   }
 
   .skill-item {
+    flex-basis: 100%;
     font-size: 10.5px;
     color: #444;
   }
@@ -813,8 +817,8 @@
 
   <!-- END -->
 
-  <!-- GDPR / RODO consent -->
-  <div class="cv-consent">{{CONSENT}}</div>
+  <!-- Privacy consent and revision date -->
+  <div class="cv-update">{{CONSENT}}</div>
 
 </div>
 </body>

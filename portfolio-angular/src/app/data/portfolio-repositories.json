@@ -12,10 +12,6 @@
     "kind": "Backend"
   },
   {
-    "repository": "med-transit-msa",
-    "kind": "Backend"
-  },
-  {
     "repository": "accessdesk-api",
     "kind": "Backend"
   },

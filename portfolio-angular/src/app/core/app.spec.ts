@@ -44,9 +44,9 @@ describe('App', () => {
     );
     expect(links.map((link) => link.textContent?.replace(/\s+/g, ' ').trim())).toEqual([
       'Home',
-      'Profilo professionale',
-      'Percorso professionale',
-      'Progetti software',
+      'Profilo Professionale',
+      'Percorso Professionale',
+      'Progetti Software',
       'Intelligenza Umana',
       'Idle Project Blackhole',
       'Contatti',
@@ -189,7 +189,7 @@ describe('App', () => {
     );
     const markdown = document.querySelector('link[rel="alternate"][type="text/markdown"]');
     expect(markdown?.getAttribute('href')).toBe('/projects.md');
-    expect(markdown?.getAttribute('hreflang')).toBe('it');
+    expect(markdown?.getAttribute('hreflang')).toBeNull();
   });
 
   it('shows a dedicated not-found page instead of redirecting unknown addresses home', async () => {

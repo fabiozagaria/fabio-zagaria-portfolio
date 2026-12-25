@@ -12,7 +12,7 @@ import { RecentBadgeComponent } from '../../shared/recent-badge/recent-badge.com
 import { VersionTagsComponent } from '../../shared/version-tags/version-tags.component';
 import { RichTextPipe } from '../../shared/rich-text/rich-text.pipe';
 import { ProjectCardComponent } from './project-card/project-card.component';
-import { latestRepositoryUpdate } from '../../data/repository-updates.data';
+import { latestRepositoryUpdate, repositoryVersionTags } from '../../data/repository-updates.data';
 
 type ProjectsSection =
   | {
@@ -47,6 +47,8 @@ type ProjectsSection =
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProjectsComponent {
+  readonly repositoryVersionTags = repositoryVersionTags;
+
   repositoryUpdate(
     repositories: PortfolioCollectionItem['repositories'],
     previousUpdate: PortfolioCollectionItem['latestUpdate'],

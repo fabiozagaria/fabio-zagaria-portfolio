@@ -1,9 +1,38 @@
 export const enUi: Readonly<Record<string, string>> = {
+  'Ricerca e collaborazione open source': 'Open-source research and collaboration',
+  'Che cos’è': 'What it is',
+  'Ho fondato Intelligenza Umana per costruire software insieme. È un laboratorio indipendente di ricerca e ingegneria open source.':
+    'I founded Intelligenza Umana to build software together. It is an independent lab for open-source research and engineering.',
+  'Perché esiste': 'Why it exists',
+  'L’AI può dare una mano. A noi restano le domande, le scelte e la responsabilità di quello che costruiamo.':
+    'AI can lend a hand. The questions, choices and responsibility for what we build remain ours.',
+  'Come lavoriamo': 'How we work',
+  'Partiamo da problemi reali. Studiamo le alternative, rendiamo visibili i limiti e verifichiamo il codice con test riproducibili e revisione umana.':
+    'We start with real problems. We study alternatives, make limitations visible, and verify code through reproducible tests and human review.',
+  'Cosa ci interessa': 'What interests us',
+  'Ci interessano la sicurezza, l’affidabilità del software e degli agenti AI, e le informazioni che possiamo ricondurre a fonti verificabili.':
+    'We care about security, reliable software and AI agents, and information traceable to verifiable sources.',
+  'A che punto siamo': 'Where we are',
+  'Tre direzioni di punta sono in esplorazione iniziale. Per ora sono progetti di ricerca e documentazione, senza prodotti distribuiti.':
+    'Three leading directions are in early exploration. For now, they are research and documentation projects with no products released.',
+  'Studia come aiutare i piccoli team a leggere i rischi legati a vulnerabilità e dipendenze.':
+    'Explores how to help small teams understand risks from vulnerabilities and dependencies.',
+  'Esplora verifiche ripetibili del comportamento degli agenti AI e delle prove a supporto.':
+    'Explores repeatable verification of AI agent behavior and supporting evidence.',
+  'Esplora informazioni con fonti verificabili e revisione editoriale umana, partendo da scienza e tecnologia.':
+    'Explores information with verifiable sources and human editorial review, starting with science and technology.',
+  'Su Discord possiamo seguire l’iniziativa e confrontarci con altre persone.':
+    'On Discord, we can follow the initiative and exchange ideas with others.',
+  'Perché ha una pagina sua': 'Why it has its own page',
+  'Dai progetti personali al lavoro condiviso': 'From personal projects to building together',
+  'L’organizzazione open source che ho fondato per costruire progetti insieme.':
+    'The open-source organization I founded to build projects together.',
+  'Scopri Intelligenza Umana': 'Discover Intelligenza Umana',
   'Vai al contenuto principale': 'Skip to main content',
   'Navigazione principale': 'Main navigation',
-  'Profilo professionale': 'Professional profile',
-  'Percorso professionale': 'Career and training',
-  'Progetti software': 'Software projects',
+  'Profilo Professionale': 'Professional Profile',
+  'Percorso Professionale': 'Career and Training',
+  'Progetti Software': 'Software Projects',
   Contatti: 'Contact',
   'Stato di disponibilità': 'Availability status',
   'Caricamento pagina…': 'Loading page…',
@@ -25,19 +54,25 @@ export const enUi: Readonly<Record<string, string>> = {
     "I'm Fabio Zagaria. I completed a {b}650-hour Full Stack Web program{/b} and am developing my backend skills with {b}Java, Spring Boot, REST APIs, and PostgreSQL{/b}.",
   'Nel lavoro in ambito ospedaliero ho sviluppato {b}precisione, affidabilità{/b} e capacità di gestire responsabilità e ritmi intensi: {i}qualità che porto anche nello sviluppo software{/i}.':
     'Working in a hospital taught me {b}attention to detail, reliability{/b}, and how to handle responsibility and a demanding pace, {i}skills I also bring to software development{/i}.',
-  "Cerco un'{b}opportunità junior{/b} in cui contribuire a progetti concreti, ricevere feedback da sviluppatori esperti e crescere scrivendo {i}codice leggibile e ben organizzato{/i}.":
-    "I'm looking for a {b}junior role{/b} where I can contribute to real projects, get feedback from experienced developers, and grow by writing {i}readable, well-organized code{/i}.",
+  'Cerco un {b}ruolo junior, Java backend o full stack{/b}, in cui contribuire a progetti concreti, ricevere feedback da sviluppatori esperti e crescere scrivendo {i}codice leggibile e ben organizzato{/i}.':
+    "I'm looking for a {b}junior Java backend or full-stack role{/b} where I can contribute to real projects, get feedback from experienced developers, and grow by writing {i}readable, well-organized code{/i}.",
   'Stack tecnologico': 'Tech stack',
-  'PostgreSQL · autodidatta': 'PostgreSQL · self-taught',
-  'Studiato da autodidatta e applicato, con migrazioni Flyway, in Expense Tracker (demo online su Neon), AccessDesk e JobFlow. MySQL resta quello del percorso LabForWeb e dei primi progetti.':
-    'I learned PostgreSQL independently and use it with Flyway migrations in Expense Tracker (live demo on Neon), AccessDesk, and JobFlow. I used MySQL during the LabForWeb program and in my first projects.',
+  Linguaggi: 'Programming languages',
+  'Framework backend': 'Backend frameworks',
+  'Framework frontend': 'Frontend frameworks',
+  Architettura: 'Architecture',
+  'Livelli controller, service e repository con DTO; API REST documentate con OpenAPI; sicurezza stateless con JWT; eventi interni e worker asincroni in JobFlow, cache Redis in Expense Tracker.':
+    'Layered controller, service, and repository structure with DTOs; REST APIs documented with OpenAPI; stateless security with JWT; internal events and asynchronous workers in JobFlow, a Redis cache in Expense Tracker.',
+  Database: 'Databases',
+  'PostgreSQL, studiato da autodidatta e usato con migrazioni Flyway in Expense Tracker (demo online su Neon), AccessDesk e JobFlow; Redis per la cache; MySQL nel percorso LabForWeb e nei primi progetti.':
+    'PostgreSQL, self-taught and used with Flyway migrations in Expense Tracker (live demo on Neon), AccessDesk, and JobFlow; Redis for caching; MySQL in the LabForWeb program and in my first projects.',
   'Altri studi autonomi': 'Other self-directed study',
-  "Utilizzo dell'AI nello sviluppo e architettura software; prossimo approfondimento: C++.":
-    'AI-assisted development and software architecture. C++ is next on my study list.',
+  "Utilizzo dell'AI nello sviluppo e architettura software.":
+    'AI-assisted development and software architecture.',
   Test: 'Testing',
   'JUnit, Mockito, Testcontainers, test di integrazione con Spring Boot':
     'JUnit, Mockito, Testcontainers, and Spring Boot integration testing',
-  Strumenti: 'Tools',
+  'Strumenti e DevOps': 'Tools and DevOps',
   'Sviluppo assistito da AI': 'AI-assisted development',
   'Claude Code e Codex, con skill, plugin e integrazioni MCP, anche realizzati in proprio (vedi Progetti).':
     'Claude Code and Codex, with skills, plugins, and MCP integrations, including some I built myself (see Projects).',
@@ -48,10 +83,14 @@ export const enUi: Readonly<Record<string, string>> = {
     "I use AI agents such as {b}Claude Code and Codex{/b}, with skills, plugins, and MCP integrations, to {b}generate and review code{/b} when I'm working with concepts I already understand.",
   'Quando apprendo un nuovo concetto, un’architettura o una specifica, non delego agli agenti la generazione e la verifica del codice: le svolgo in prima persona per costruire {i}comprensione e autonomia{/i}.':
     'When learning a new concept, architecture, or specification, I write and verify the code myself to build {i}understanding and independence{/i}.',
+  Lingue: 'Languages',
+  'Italiano madrelingua, inglese B1.': 'Italian (native), English (B1).',
   'Ritratto di Fabio Zagaria': 'Portrait of Fabio Zagaria',
   'Progetti e laboratorio': 'Projects and lab',
   'Ore di formazione': 'Hours of training',
   'Focus professionale': 'Professional focus',
+  'Accetto anche {b}collaborazioni su singoli progetti{/b}: sviluppo di {b}applicazioni web su misura{/b}, dal backend in {b}Java e Spring Boot{/b} con API REST al frontend in {b}Angular{/b}. Scrivimi per raccontarmi cosa ti serve.':
+    "I'm also open to {b}project-based collaborations{/b}: building {b}custom web applications{/b}, from {b}Java and Spring Boot{/b} backends with REST APIs to {b}Angular{/b} frontends. Email me to tell me what you need.",
   'Sono disponibile per ruoli {b}Junior Backend o Full Stack{/b}, a {b}Roma{/b} oppure in modalità {i}ibrida e da remoto in Italia{/i}.':
     "I'm available for {b}junior backend or full-stack roles{/b} in {b}Rome{/b}, or for {i}hybrid or remote work in Italy{/i}.",
   'Scrivimi una email': 'Email me',
@@ -88,8 +127,8 @@ export const enUi: Readonly<Record<string, string>> = {
   'Approfondimento autodidatta': 'Self-directed study',
   'PostgreSQL e sicurezza backend': 'PostgreSQL and backend security',
   'In corso': 'Ongoing',
-  "Studio PostgreSQL da autodidatta e lo applico, con {b}migrazioni Flyway{/b}, in Expense Tracker, AccessDesk e JobFlow. In Expense Tracker lavoro su {b}refresh token con rotazione{/b} e limite di richieste; in AccessDesk applico {b}JWT{/b}, un filtro di autenticazione personalizzato e autorizzazioni con Spring Security, insieme a JPA/Hibernate e MapStruct. Studio anche l'utilizzo dell'AI nello sviluppo e l'architettura software; {i}il prossimo approfondimento sarà C++{/i}.":
-    "I'm learning PostgreSQL independently and applying it with {b}Flyway migrations{/b} in Expense Tracker, AccessDesk, and JobFlow. In Expense Tracker I work on {b}refresh token rotation{/b} and rate limiting. In AccessDesk I use {b}JWT{/b}, a custom authentication filter, and Spring Security authorization, alongside JPA/Hibernate and MapStruct. I also study AI-assisted development and software architecture. {i}C++ is next on my list{/i}.",
+  "Studio PostgreSQL da autodidatta e lo applico, con {b}migrazioni Flyway{/b}, in Expense Tracker, AccessDesk e JobFlow. In Expense Tracker lavoro su {b}refresh token con rotazione{/b} e limite di richieste; in AccessDesk applico {b}JWT{/b}, un filtro di autenticazione personalizzato e autorizzazioni con Spring Security, insieme a JPA/Hibernate e MapStruct. Studio anche l'utilizzo dell'AI nello sviluppo e l'architettura software.":
+    "I'm learning PostgreSQL independently and applying it with {b}Flyway migrations{/b} in Expense Tracker, AccessDesk, and JobFlow. In Expense Tracker I work on {b}refresh token rotation{/b} and rate limiting. In AccessDesk I use {b}JWT{/b}, a custom authentication filter, and Spring Security authorization, alongside JPA/Hibernate and MapStruct. I also study AI-assisted development and software architecture.",
   'Percorso Full Stack Web': 'Full Stack Web program',
   '19 gennaio 2026 - 7 agosto 2026': 'January 19, 2026 – August 7, 2026',
   '{b}Corso pratico Full Stack Web di 650 ore{/b} completato, dedicato a HTML, CSS, JavaScript, TypeScript, Angular, MySQL, Java, Java EE, Spring e Spring Boot, con sviluppo di applicazioni CRUD e progetti frontend e backend.':
@@ -175,6 +214,7 @@ export const enUi: Readonly<Record<string, string>> = {
   'File generati': 'Generated files',
   'Stato reale': 'Current status',
   'Cosa manca': 'Remaining work',
+  Tecnologie: 'Technologies',
   'Tecnologie utilizzate': 'Technologies used',
   'Apri i dettagli': 'View details',
   'Implementazioni importanti': 'Major implementations',
@@ -195,9 +235,10 @@ export const enUi: Readonly<Record<string, string>> = {
   'Indice dei progetti ↑': 'Project index ↑',
   '(si apre in una nuova scheda)': '(opens in a new tab)',
   'Repository principali': 'Main repositories',
-  'Post in evidenza': 'Featured posts',
   'Apri il post su LinkedIn': 'Open the post on LinkedIn',
   'Ultimo aggiornamento': 'Latest update',
+  'Ultima release': 'Latest release',
+  'Tag di versione': 'Version tag',
   'Fonti dell’aggiornamento': 'Update sources',
   'Commit recente': 'Recent commit',
   'Tag e versioni': 'Tags and versions',
@@ -212,13 +253,16 @@ export const enUi: Readonly<Record<string, string>> = {
   'Fino al 6 settembre 2026': 'Through September 6, 2026',
   'Disponibile di nuovo dal 7 settembre.': 'Available again from September 7.',
   'Pausa scorrimento loghi': 'Pause scrolling logos',
-  'C++ (studio previsto)': 'C++ (planned study)',
   'Fai muovere il cielo': 'Resume sky motion',
   'Ferma il cielo': 'Pause sky motion',
   'Caricamento in corso…': 'Loading…',
   'Anteprima non disponibile. Apri l’immagine originale in una nuova scheda.':
     'Preview unavailable. Open the original image in a new tab.',
   'Indirizzo copiato': 'Email address copied',
+  'Nome utente copiato': 'Username copied',
+  'Copia il nome utente Discord negli appunti': 'Copy Discord username to clipboard',
+  'Non sono riuscito a copiare: ho selezionato il nome, copialo a mano':
+    'Could not copy: I selected the name, copy it by hand',
   'Non sono riuscito a copiare: ho selezionato l’indirizzo, copialo a mano':
     'Could not copy automatically. The address is selected for manual copying.',
   'CV aggiornato il': 'CV updated on',

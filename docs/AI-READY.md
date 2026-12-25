@@ -19,7 +19,7 @@ template Angular (profilo, percorso, IU, contatti) ───┘                 
 
 - Nessun file Markdown o JSON si scrive a mano. `llms.txt` non è più un sorgente: si genera dall'HTML prerenderizzato a ogni build, su Vercel (`npm run build:static`) e su Netlify (`npm run ai:generate` dopo la build).
 - Il Markdown di una pagina contiene ciò che la pagina espone all'accessibility tree. Sono esclusi `aria-hidden="true"`, `hidden`, immagini con `alt=""`, `nav`, pulsanti, canvas, SVG, iframe e video. Il nome dei link è il loro nome accessibile, senza l'avviso «nuova scheda».
-- `data-agent-skip` esclude contenuti veri solo nel momento della build o puramente di interfaccia. Oggi lo usa il badge «Commit recente · N giorni fa», la cui età è calcolata durante il prerender (decisione nella scheda Notion del 1 dicembre 2026). La data assoluta dell'ultimo aggiornamento resta nel Markdown.
+- `data-agent-skip` esclude contenuti veri solo nel momento della build o puramente di interfaccia. Oggi lo usa il badge «Commit recente · N giorni fa», la cui età è calcolata durante il prerender (decisione del 1 dicembre 2026 in `docs/DECISIONS.md`). La data assoluta dell'ultimo aggiornamento resta nel Markdown.
 - `data-link-kind` (`demo`, `api-docs`, `repository`) e `data-status` sulle schede progetto rendono esplicita la semantica che `llms.txt` riporta.
 
 ## Cosa trova un agente
@@ -30,7 +30,7 @@ template Angular (profilo, percorso, IU, contatti) ───┘                 
 | Testo pulito di una pagina                    | `/<pagina>.md`, `/index.html.md` per la home                                                                                                                               | Convenzione llmstxt.org. Servito come `text/markdown; charset=utf-8` con `X-Robots-Tag: noindex`, per non duplicare le pagine nei motori di ricerca.                     |
 | Mappa del sito                                | `/llms.txt`                                                                                                                                                                | Riassunto, contatto pubblico, pagine e progetti con lo stato mostrato nelle pagine, demo, documentazione API, repository, documenti, profili. Ogni voce ha un solo link. |
 | Tutto il contesto in una richiesta            | `/llms-full.txt`                                                                                                                                                           | `llms.txt` seguito dal Markdown di ogni pagina, con il commento della fonte.                                                                                             |
-| Scoperta da una pagina                        | `<link rel="alternate" type="text/markdown" hreflang="it">` e `<link rel="describedby" href="/llms.txt">` nell'HTML; le stesse relazioni nell'header HTTP `Link` su Vercel | L'header è elencato pagina per pagina in `vercel.json`. Un test impone che ogni pagina canonica abbia il suo.                                                            |
+| Scoperta da una pagina                        | `<link rel="alternate" type="text/markdown">` e `<link rel="describedby" href="/llms.txt">` nell'HTML; le stesse relazioni nell'header HTTP `Link` su Vercel | L'header è elencato pagina per pagina in `vercel.json`. Un test impone che ogni pagina canonica abbia il suo.                                                            |
 | Dati strutturati                              | JSON-LD `WebSite`, `Person`, `ProfilePage` (solo `/about`)                                                                                                                 | Invariati in questa fase.                                                                                                                                                |
 
 Le rappresentazioni sono in italiano, come l'HTML prerenderizzato. L'inglese esiste solo nel browser, con il selettore della lingua, sugli stessi indirizzi.
@@ -79,6 +79,6 @@ Le bozze ARD descrivono un manifest `application/ard+json` con voci tipizzate da
 
 ## Prossime fasi
 
-1. Semantica esplicita di competenze (effettive, in studio, previste), esperienze e ruolo in Intelligenza Umana; JSON-LD dei progetti generato dagli stessi dati. Classificazione approvata da Fabio: quella della pagina «Chi sono» pubblicata.
+1. Semantica esplicita di competenze (effettive e in studio), esperienze e ruolo in Intelligenza Umana; JSON-LD dei progetti generato dagli stessi dati. La classificazione delle competenze la decide Fabio.
 2. Strumenti WebMCP read-only con `document.modelContext.registerTool()`, `readOnlyHint` e rilevamento della funzione: il sito resta identico senza supporto.
 3. Test di navigazione agentica con l'accessibility tree in un browser reale (decisione aperta su Playwright in CI).

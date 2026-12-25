@@ -11,7 +11,6 @@ I percorsi sono relativi a `portfolio-angular/src/assets`. I marchi identificano
 | `stack/angular.svg` | [Sorgente](https://raw.githubusercontent.com/devicons/devicon/master/icons/angular/angular-original.svg) |
 | `stack/claude-code.svg` | [Sorgente](https://raw.githubusercontent.com/lobehub/lobe-icons/master/packages/static-svg/icons/claudecode-color.svg) |
 | `stack/codex.svg` | [Sorgente](https://raw.githubusercontent.com/lobehub/lobe-icons/master/packages/static-svg/icons/codex-color.svg) |
-| `stack/cpp.svg` | [Sorgente](https://raw.githubusercontent.com/devicons/devicon/master/icons/cplusplus/cplusplus-original.svg) |
 | `stack/css.svg` | [Sorgente](https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/css.svg) |
 | `stack/docker.svg` | [Sorgente](https://raw.githubusercontent.com/devicons/devicon/master/icons/docker/docker-original.svg) |
 | `stack/flyway.svg` | [Sorgente](https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/flyway.svg) |
@@ -91,6 +90,9 @@ Lo sfondo `img/gioco-sfondo.webp` (tessera 320×640 senza cuciture, sfondo trasp
 
 - `icons/linkedin-brand.png` e `icons/linkedin-brand-dark.png`: simboli ufficiali blu e bianco dal [pacchetto LinkedIn](https://brand.linkedin.com/downloads).
 - `icons/github-brand.png` e `icons/github-brand-dark.png`: simboli ufficiali Invertocat nero e bianco dal [GitHub Brand Toolkit](https://brand.github.com/).
+- `icons/instagram-brand.svg`, `icons/threads-brand.svg`, `icons/tiktok-brand.svg` e le varianti `-dark`: glifi dei marchi dal catalogo [Simple Icons](https://github.com/simple-icons/simple-icons) (`icons/instagram.svg`, `threads.svg`, `tiktok.svg`, licenza CC0), riempiti con un colore piatto: Instagram nel colore del marchio `#E4405F` in entrambi i temi, Threads e TikTok nero (tema chiaro) e bianco (tema scuro). Instagram, Threads e TikTok restano marchi dei rispettivi titolari.
+- `icons/youtube-brand.svg` e `icons/youtube-brand-dark.svg`: glifo YouTube da [Simple Icons](https://github.com/simple-icons/simple-icons) (`youtube.svg`, CC0), rosso `#FF0000` in entrambi i temi. YouTube è un marchio di Google LLC.
+- Nella scheda Discord della pagina Contatti si riusa `img/discord-symbol.svg` (vedi la tabella sopra), senza modifiche.
 
 ## Ritratto in dimensioni ridotte
 

@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { PROJECTS } from '../data/projects.data';
+import { repositoryVersionTags } from '../data/repository-updates.data';
 import { NOT_FOUND_BUILD_PATH } from './portfolio-url-serializer';
 
 const notFoundRoute = {
@@ -12,9 +13,15 @@ const notFoundRoute = {
 const projectVersionSummary = PROJECTS.filter((project) =>
   ['gestionale-spese', 'jobflow', 'accessdesk'].includes(project.id),
 )
-  .map(
-    (project) =>
-      `${project.title} ${'versionTags' in project ? project.versionTags.map((version) => version.tag).join(' / ') : ''}`,
+  .map((project) =>
+    [
+      project.title,
+      repositoryVersionTags(project.repositories, undefined)
+        .map(({ tag }) => tag)
+        .join(' / '),
+    ]
+      .filter(Boolean)
+      .join(' '),
   )
   .join(' · ');
 

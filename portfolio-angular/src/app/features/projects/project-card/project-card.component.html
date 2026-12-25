@@ -3,26 +3,21 @@
 <article class="c-card" [class.c-card--summary]="!detail" [id]="project.id">
   <div class="c-card__content">
     <div class="c-card__heading">
-      @if (detail) {
-        <h1 class="c-card__title" tabindex="-1">
-          {{ project.title }}
-          <app-recent-badge [update]="repositoryUpdate(project)" />
-        </h1>
-      } @else {
-        <h3 class="c-card__title">
-          {{ project.title }}
-          <app-recent-badge [update]="repositoryUpdate(project)" />
-        </h3>
-      }
+      <div class="c-card__title-group">
+        @if (detail) {
+          <h1 class="c-card__title" tabindex="-1">{{ project.title }}</h1>
+        } @else {
+          <h3 class="c-card__title">{{ project.title }}</h3>
+        }
+        <app-recent-badge [update]="repositoryUpdate(project)" />
+      </div>
       <span class="c-card__status" [attr.data-status]="project.status">
         {{ project.status | translate }}
       </span>
     </div>
 
     <p class="c-card__focus">{{ project.focus | translate }}</p>
-    @if (project.versionTags; as tags) {
-      <app-version-tags [tags]="tags" />
-    }
+    <app-version-tags [tags]="repositoryVersionTags(project.repositories, project.versionTags)" />
     @let shots = screenshotsToShow(project);
     @if (shots.length) {
       <div class="c-shots" [class.c-shots--multi]="shots.length > 1">
@@ -60,6 +55,30 @@
       <app-project-flow [flow]="flow" />
     }
     <p class="c-card__description" [innerHTML]="project.description | translate | rich"></p>
+
+    @if (detail) {
+      <h2 class="c-card__section-label" [id]="project.id + '-tech-title'">
+        {{ 'Tecnologie' | translate }}
+      </h2>
+    }
+    <div
+      class="c-card__tags"
+      role="group"
+      [attr.aria-label]="detail ? null : ('Tecnologie utilizzate' | translate)"
+      [attr.aria-labelledby]="detail ? project.id + '-tech-title' : null"
+    >
+      @for (tech of project.technologies; track tech) {
+        <span class="c-card__tag">{{ tech | translate }}</span>
+      }
+    </div>
+    @if (detail && project.architecture; as architecture) {
+      <h2 class="c-card__section-label">{{ 'Architettura' | translate }}</h2>
+      <ul class="c-card__highlights">
+        @for (part of architecture; track part) {
+          <li [innerHTML]="part | translate | rich"></li>
+        }
+      </ul>
+    }
 
     @if (detail && project.video; as video) {
       <section class="c-video" [attr.aria-labelledby]="project.id + '-video-title'">
@@ -139,12 +158,14 @@
     }
 
     @if (detail && project.category !== 'Frontend') {
-      <h2 class="c-card__section-label">{{ 'Responsabilità e scelte tecniche' | translate }}</h2>
-      <ul class="c-card__highlights">
-        @for (highlight of project.highlights; track highlight) {
-          <li [innerHTML]="highlight | translate | rich"></li>
-        }
-      </ul>
+      @if (project.highlights.length) {
+        <h2 class="c-card__section-label">{{ 'Responsabilità e scelte tecniche' | translate }}</h2>
+        <ul class="c-card__highlights">
+          @for (highlight of project.highlights; track highlight) {
+            <li [innerHTML]="highlight | translate | rich"></li>
+          }
+        </ul>
+      }
 
       @if (project.decision; as decision) {
         <div class="c-card__decision">
@@ -189,12 +210,6 @@
         }
       </div>
     }
-
-    <div class="c-card__tags" role="group" [attr.aria-label]="'Tecnologie utilizzate' | translate">
-      @for (tech of project.technologies; track tech) {
-        <span class="c-card__tag">{{ tech | translate }}</span>
-      }
-    </div>
 
     @if (!detail || project.liveLink || project.apiDocsLink || project.repositories?.length) {
       <div class="c-card__actions">

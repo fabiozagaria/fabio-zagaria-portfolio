@@ -1,15 +1,23 @@
 [
   {
     "repository": "expense-tracker-angular",
-    "datetime": "2026-11-28T18:31:00Z",
-    "dateLabel": "28 novembre 2026",
+    "datetime": "2026-12-13T12:10:12Z",
+    "dateLabel": "13 dicembre 2026",
     "items": [
       {
         "kind": "Frontend",
-        "hash": "1428573",
-        "message": "Add an English overview and project links",
-        "dateLabel": "28 novembre 2026",
-        "url": "https://github.com/fabiozagaria/expense-tracker-angular/commit/1428573e2c5cffc136c83ff48d498eeb480fb728"
+        "release": {
+          "name": "v1.2.0",
+          "url": "https://github.com/fabiozagaria/expense-tracker-angular/releases/tag/v1.2.0"
+        },
+        "versionTag": {
+          "name": "v1.2.0",
+          "url": "https://github.com/fabiozagaria/expense-tracker-angular/tree/v1.2.0"
+        },
+        "hash": "63b4522",
+        "message": "Fix clipped amounts in mobile dashboard (#47)",
+        "dateLabel": "13 dicembre 2026",
+        "url": "https://github.com/fabiozagaria/expense-tracker-angular/commit/63b45229b5f2bc93f0810ba98bd96e21afc4bcea"
       }
     ]
   },
@@ -20,6 +28,14 @@
     "items": [
       {
         "kind": "API",
+        "release": {
+          "name": "v1.3.0",
+          "url": "https://github.com/fabiozagaria/expense-tracker-api/releases/tag/v1.3.0"
+        },
+        "versionTag": {
+          "name": "v1.3.0",
+          "url": "https://github.com/fabiozagaria/expense-tracker-api/tree/v1.3.0"
+        },
         "hash": "1c255f4",
         "message": "Add an English overview and project links",
         "dateLabel": "28 novembre 2026",
@@ -29,43 +45,41 @@
   },
   {
     "repository": "job-flow",
-    "datetime": "2026-11-28T18:30:47Z",
-    "dateLabel": "28 novembre 2026",
+    "datetime": "2026-12-24T07:30:50Z",
+    "dateLabel": "24 dicembre 2026",
     "items": [
       {
         "kind": "Backend",
-        "hash": "dcea99d",
-        "message": "Add an English overview and project links",
-        "dateLabel": "28 novembre 2026",
-        "url": "https://github.com/fabiozagaria/job-flow/commit/dcea99d5bc0d45a91fc0dfe6226041914ee8742e"
-      }
-    ]
-  },
-  {
-    "repository": "med-transit-msa",
-    "datetime": "2026-11-28T18:32:01Z",
-    "dateLabel": "28 novembre 2026",
-    "items": [
-      {
-        "kind": "Backend",
-        "hash": "1be99d1",
-        "message": "Add an English overview and project links",
-        "dateLabel": "28 novembre 2026",
-        "url": "https://github.com/fabiozagaria/med-transit-msa/commit/1be99d13508147ef29e4764428dedec0e6f43118"
+        "versionTag": {
+          "name": "v0.1.0-alpha.1",
+          "url": "https://github.com/fabiozagaria/job-flow/tree/v0.1.0-alpha.1"
+        },
+        "hash": "1cd0065",
+        "message": "JobFlow v0.1.0: ProcessorRegistry, job immagine e audio (#12)",
+        "dateLabel": "24 dicembre 2026",
+        "url": "https://github.com/fabiozagaria/job-flow/commit/1cd0065f02a983729cfb2c5a43025125e3288333"
       }
     ]
   },
   {
     "repository": "accessdesk-api",
-    "datetime": "2026-11-30T09:03:10Z",
-    "dateLabel": "30 novembre 2026",
+    "datetime": "2026-12-03T14:55:06Z",
+    "dateLabel": "3 dicembre 2026",
     "items": [
       {
         "kind": "Backend",
-        "hash": "89a8407",
-        "message": "docs: add .env.example for Docker setup (#11)",
-        "dateLabel": "30 novembre 2026",
-        "url": "https://github.com/fabiozagaria/accessdesk-api/commit/89a8407c5714e9427a7dedad407e8b082545ce73"
+        "release": {
+          "name": "v0.1.0",
+          "url": "https://github.com/fabiozagaria/accessdesk-api/releases/tag/v0.1.0"
+        },
+        "versionTag": {
+          "name": "v0.1.0",
+          "url": "https://github.com/fabiozagaria/accessdesk-api/tree/v0.1.0"
+        },
+        "hash": "b90c9c0",
+        "message": "Merge pull request #15 from fabiozagaria/docs/consegna-finale-v010",
+        "dateLabel": "3 dicembre 2026",
+        "url": "https://github.com/fabiozagaria/accessdesk-api/commit/b90c9c0cf98fc312836fd7a4836a23cae101aa7a"
       }
     ]
   },

@@ -1,5 +1,6 @@
 import { PortfolioProject, PROJECTS } from './projects.data';
 import { EXPERIMENTAL_PROJECTS } from './project-collections.data';
+import repositories from './portfolio-repositories.json';
 import { PROJECT_HISTORY } from './project-history.data';
 
 /** Ultimi commit noti che non entrano nello storico (documentazione o testi). */
@@ -64,40 +65,81 @@ describe('project history', () => {
     }
   });
 
-  it('records the move of the production database to Neon as the latest JobFlow update', () => {
+  /** Primi commit dello storico di un progetto, con l'hash abbreviato. */
+  const commits = (id: string, count: number) =>
+    PROJECT_HISTORY[id]
+      .slice(0, count)
+      .map((entry) => entry.sources[0].url.split('/').at(-1)?.slice(0, 7));
+
+  it('records JobFlow v0.1.0 as its latest update, above the earlier implementations', () => {
     const jobFlow = projects.find((project) => project.id === 'jobflow');
 
-    expect(jobFlow?.latestUpdate?.datetime).toBe('2026-11-19');
-    expect(jobFlow?.latestUpdate?.items?.[0].hash).toBe('7d4e50e');
-    expect(PROJECT_HISTORY['jobflow'][0].datetime.slice(0, 10)).toBe('2026-11-19');
-    expect(PROJECT_HISTORY['jobflow'][0].sources[0].url).toContain('7d4e50e');
-    expect(PROJECT_HISTORY['jobflow'][1].sources[0].url).toContain('bd51a42');
-    expect(PROJECT_HISTORY['jobflow'][2].sources[0].url).toContain('2c1c42d');
+    expect(jobFlow?.latestUpdate?.datetime).toBe('2026-12-24');
+    expect(jobFlow?.latestUpdate?.items?.[0].hash).toBe('1cd0065');
+    expect(commits('jobflow', 4)).toEqual(['1cd0065', '567b383', '7d4e50e', 'bd51a42']);
+  });
+
+  it('records the v0.1.0 delivery of AccessDesk on 3 December 2026', () => {
+    const accessDesk = projects.find((project) => project.id === 'accessdesk');
+
+    expect(accessDesk?.latestUpdate?.datetime).toBe('2026-12-03');
+    expect(commits('accessdesk', 2)).toEqual(['d0a6d55', 'c88fe30']);
+    expect(PROJECT_HISTORY['accessdesk'][0].version).toBe('v0.1.0');
   });
 });
 
 describe('portfolio projects', () => {
-  it('includes the active JobFlow project', () => {
-    const jobFlow = PROJECTS.find((project) => project.id === 'jobflow');
-    expect(jobFlow?.status).toBe('In sviluppo');
+  it('explains the architecture of every project', () => {
+    for (const project of PROJECTS as readonly PortfolioProject[]) {
+      expect(project.architecture?.length, project.id).toBeGreaterThan(0);
+    }
   });
 
-  it('lists MedTransit as a backend project still in design, without code claims', () => {
-    const medTransit = PROJECTS.find((project) => project.id === 'medtransit');
-
-    expect(medTransit?.category).toBe('Backend');
-    expect(medTransit?.status).toBe('In progettazione');
-    expect(medTransit?.flow?.steps.every((step) => step.pending)).toBe(true);
-    expect(medTransit?.technologies.every((tech) => tech.includes('(previsto)'))).toBe(true);
-    expect(medTransit?.repositories?.[0].url).toBe(
-      'https://github.com/fabiozagaria/med-transit-msa',
+  it('presents the JobFlow cycle as complete and its processing as simulated', () => {
+    const jobFlow = (PROJECTS as readonly PortfolioProject[]).find(
+      (project) => project.id === 'jobflow',
     );
+
+    expect(jobFlow?.status).toBe('In sviluppo');
+    expect(jobFlow?.flow?.steps.at(-1)?.label).toBe('COMPLETED · FAILED');
+    expect(jobFlow?.flow?.steps.some((step) => step.pending)).toBe(false);
+    // Chi legge soltanto la descrizione breve deve sapere che i file non vengono elaborati davvero.
+    expect(jobFlow?.description).toMatch(/simulat/);
   });
 
-  it('no longer lists Transport Tickets', () => {
-    const ids: readonly string[] = EXPERIMENTAL_PROJECTS.map((project) => project.id);
+  it('presents AccessDesk as a concluded study project and keeps its limits visible', () => {
+    const accessDesk = (PROJECTS as readonly PortfolioProject[]).find(
+      (project) => project.id === 'accessdesk',
+    );
+
+    expect(accessDesk?.status).toBe('Concluso');
+    expect(accessDesk?.statusDetail.summary).toContain('3 dicembre 2026');
+    expect(accessDesk?.statusDetail.pending?.join(' ')).toMatch(/PostgreSQL.*concorrenti/);
+    expect(JSON.stringify(accessDesk)).not.toMatch(/ancora da completare|restano da completare/);
+  });
+
+  it('lists Nocturna Parfumes as private full-stack work, with only technical details', () => {
+    const nocturna = PROJECTS.find((project) => project.id === 'nocturna-parfumes');
+
+    expect(nocturna?.category).toBe('Full stack');
+    expect(nocturna?.status).toBe('In sviluppo');
+    expect(nocturna?.repositories).toEqual([]);
+    expect((nocturna as PortfolioProject | undefined)?.liveLink).toBeUndefined();
+    expect(nocturna?.flow?.steps.every((step) => step.pending)).toBe(true);
+    // Niente di rilasciato: l'architettura va dichiarata come prevista, non come fatta.
+    expect((nocturna as PortfolioProject | undefined)?.architecture?.[0]).toContain('prevista');
+    expect(JSON.stringify(nocturna)).not.toMatch(/€|euro|VIP|Martina|vercel\.app/i);
+  });
+
+  it('no longer lists deleted projects, nor queries their repositories', () => {
+    const ids: readonly string[] = [...PROJECTS, ...EXPERIMENTAL_PROJECTS].map(
+      (project) => project.id,
+    );
 
     expect(ids).not.toContain('transport-tickets');
+    expect(ids).not.toContain('medtransit');
+    // Lo script giornaliero si ferma se un repository dell'elenco risponde 404.
+    expect(repositories.map(({ repository }) => repository)).not.toContain('med-transit-msa');
   });
 
   it('includes Spring Scaffold CLI among the experimental Java tools', () => {
@@ -148,9 +190,9 @@ describe('portfolio projects', () => {
 
   it('keeps the project order intentional', () => {
     expect(PROJECTS.map((project) => project.id)).toEqual([
+      'nocturna-parfumes',
       'gestionale-spese',
       'jobflow',
-      'medtransit',
       'accessdesk',
       'labtv',
       'fakeflix',

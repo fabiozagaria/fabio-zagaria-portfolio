@@ -17,6 +17,7 @@ La versione Node consigliata per sviluppo e CI è indicata nel file [`.nvmrc`](.
 | `npm run build`          | Genera gli HTML e i bundle Angular                                   |
 | `npm run build:static`   | Prepara gli HTML interni e l’output statico per Vercel               |
 | `npm run test:ci`        | Esegue i test una volta e termina il processo                        |
+| `npm run test:privacy`   | Verifica rete, cookie e storage con Chromium dopo la build           |
 | `npm run test:prerender` | Verifica contenuti e metadati degli HTML dopo la build               |
 | `npm run format:check`   | Controlla la formattazione di TypeScript, HTML, CSS e configurazioni |
 | `npm run watch`          | Ricompila in modalità development a ogni modifica                    |
@@ -52,3 +53,5 @@ npm run test:prerender
 ```
 
 I controlli vengono replicati dal workflow GitHub Actions presente in `.github/workflows/ci.yml`.
+
+Per installare Chromium e riprodurre le verifiche di privacy, vedi [audit privacy](../docs/PRIVACY.md).

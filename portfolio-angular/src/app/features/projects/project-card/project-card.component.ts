@@ -9,7 +9,10 @@ import { ProjectFlowComponent } from '../../../shared/project-flow/project-flow.
 import { ProjectUpdateComponent } from '../../../shared/project-update/project-update.component';
 import { VersionTagsComponent } from '../../../shared/version-tags/version-tags.component';
 import { RecentBadgeComponent } from '../../../shared/recent-badge/recent-badge.component';
-import { latestRepositoryUpdate } from '../../../data/repository-updates.data';
+import {
+  latestRepositoryUpdate,
+  repositoryVersionTags,
+} from '../../../data/repository-updates.data';
 
 /**
  * Scheda di un progetto principale (full stack o backend, oppure frontend del corso).
@@ -43,6 +46,8 @@ export class ProjectCardComponent {
     const shots = project.screenshots ?? [];
     return this.mode() === 'detail' ? shots : shots.slice(0, 1);
   }
+
+  readonly repositoryVersionTags = repositoryVersionTags;
 
   repositoryUpdate(project: PortfolioProject) {
     return latestRepositoryUpdate(project.repositories, project.latestUpdate);

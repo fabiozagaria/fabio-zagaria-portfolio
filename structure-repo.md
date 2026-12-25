@@ -1,6 +1,6 @@
 # Struttura dei repository del portfolio
 
-Aggiornato: 29 novembre 2026.
+Aggiornato: 24 dicembre 2026.
 
 Il repository `curriculum-vitae-fabio-zagaria` va aggiornato con ogni nuova versione del CV (vedi `docs/CV-DA-RIGENERARE.md`).
 
@@ -19,19 +19,19 @@ I tre progetti principali restano, nell’ordine: **Expense Tracker**, **JobFlow
 
 ## Full Stack
 
-| Progetto        | Repository                                                                                                                                                      |
-| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Expense Tracker | [expense-tracker-angular](https://github.com/fabiozagaria/expense-tracker-angular) · [expense-tracker-api](https://github.com/fabiozagaria/expense-tracker-api) |
+| Progetto          | Repository                                                                                                                                                      |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Nocturna Parfumes | Codice privato, nessun link                                                                                                                                     |
+| Expense Tracker   | [expense-tracker-angular](https://github.com/fabiozagaria/expense-tracker-angular) · [expense-tracker-api](https://github.com/fabiozagaria/expense-tracker-api) |
 
-Expense Tracker ha una sola scheda, con collegamenti distinti a frontend e backend.
+Nocturna Parfumes (dal 15 dicembre 2026) è la prima scheda di Full Stack: e-commerce con codice privato e V1 prevista con Angular 21 e Shopify Headless, quindi solo dettagli tecnici, senza repository, demo né dati commerciali. Expense Tracker ha una sola scheda, con collegamenti distinti a frontend e backend e resta il progetto mostrato nella Home.
 
 ## Backend
 
-| Progetto   | Repository                                                         |
-| ---------- | ------------------------------------------------------------------ |
-| JobFlow    | [job-flow](https://github.com/fabiozagaria/job-flow)               |
-| MedTransit | [med-transit-msa](https://github.com/fabiozagaria/med-transit-msa) |
-| AccessDesk | [accessdesk-api](https://github.com/fabiozagaria/accessdesk-api)   |
+| Progetto   | Repository                                                       |
+| ---------- | ---------------------------------------------------------------- |
+| JobFlow    | [job-flow](https://github.com/fabiozagaria/job-flow)             |
+| AccessDesk | [accessdesk-api](https://github.com/fabiozagaria/accessdesk-api) |
 
 ## Progetti Frontend del Corso
 
@@ -45,14 +45,14 @@ Il portfolio è concluso dal 21 novembre 2026: la sua scheda dichiara lo stato �
 
 ## Intelligenza Umana (fuori dal portfolio)
 
-| Progetto                 | Repository                                                                                          | Stato registrato                                                                 |
-| ------------------------ | ---------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| Learning Ledger          | [iu-learning-ledger](https://github.com/Intelligenza-Umana/iu-learning-ledger)                             | Pubblico, MIT; test Python automatizzati                                         |
-| Spring Security Advisor  | [iu-spring-security-advisor](https://github.com/Intelligenza-Umana/iu-spring-security-advisor)             | Pubblico, MIT; test Python automatizzati                                         |
-| Project Lifecycle Skill  | [iu-project-lifecycle-skill](https://github.com/Intelligenza-Umana/iu-project-lifecycle-skill)             | Pubblico, MIT, v0.3.0. Test e funzionamento confermati da Fabio                           |
-| Model Router          | [iu-model-router](https://github.com/Intelligenza-Umana/iu-model-router)                                   | Pubblico, MIT, v0.1.0; comportamento negli host da verificare                    |
+| Progetto                | Repository                                                                                     | Stato registrato                                                |
+| ----------------------- | ---------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| Learning Ledger         | [iu-learning-ledger](https://github.com/Intelligenza-Umana/iu-learning-ledger)                 | Pubblico, MIT; test Python automatizzati                        |
+| Spring Security Advisor | [iu-spring-security-advisor](https://github.com/Intelligenza-Umana/iu-spring-security-advisor) | Pubblico, MIT; test Python automatizzati                        |
+| Project Lifecycle Skill | [iu-project-lifecycle-skill](https://github.com/Intelligenza-Umana/iu-project-lifecycle-skill) | Pubblico, MIT, v0.3.0. Test e funzionamento confermati da Fabio |
+| Model Router            | [iu-model-router](https://github.com/Intelligenza-Umana/iu-model-router)                       | Pubblico, MIT, v0.1.0; comportamento negli host da verificare   |
 
-La foundation è [pubblica e MIT](https://github.com/Intelligenza-Umana/intelligenza-umana). La foundation e le quattro repository di strumenti sono state trasferite nell’organizzazione GitHub [Intelligenza-Umana](https://github.com/Intelligenza-Umana), che ha un profilo pubblico e modelli condivisi per issue e pull request. I repository restano in questo catalogo di riferimento, ma non sono più elencati nella pagina del portfolio: la loro presentazione è affidata al [sito ufficiale di Intelligenza Umana](https://intelligenza-umana-web.vercel.app/). La pagina del portfolio include anche il collegamento al [server Discord](https://discord.gg/Zt85ZYEXAA) e il widget ufficiale del server incorporato in un iframe (`portfolio-angular/src/app/shared/discord-widget/`). Il [registro ufficiale](https://github.com/Intelligenza-Umana/intelligenza-umana/blob/main/docs/PROJECT_REGISTRY.md) e il profilo pubblico riportano ancora link con il vecchio owner `fabiozagaria`; GitHub li reindirizza, ma le fonti vanno riallineate. Il repository del sito è privato e non viene collegato.
+La foundation è [pubblica e MIT](https://github.com/Intelligenza-Umana/intelligenza-umana). La foundation e le quattro repository di strumenti sono state trasferite nell’organizzazione GitHub [Intelligenza-Umana](https://github.com/Intelligenza-Umana), che ha un profilo pubblico e modelli condivisi per issue e pull request. I repository restano in questo catalogo di riferimento, ma non sono più elencati nella pagina del portfolio: la loro presentazione è affidata al [sito ufficiale di Intelligenza Umana](https://intelligenza-umana-web.vercel.app/). La pagina del portfolio include anche il collegamento al [server Discord](https://discord.gg/Zt85ZYEXAA). Il [registro ufficiale](https://github.com/Intelligenza-Umana/intelligenza-umana/blob/main/docs/PROJECT_REGISTRY.md) e il profilo pubblico riportano ancora link con il vecchio owner `fabiozagaria`; GitHub li reindirizza, ma le fonti vanno riallineate. Il repository del sito è privato e non viene collegato.
 
 ## Sperimentale con AI
 
@@ -89,7 +89,7 @@ I due repository C++ sono raccolti in una sola scheda, con collegamenti distinti
 - [curriculum-vitae-fabio-zagaria](https://github.com/fabiozagaria/curriculum-vitae-fabio-zagaria)
 - [about-me](https://github.com/fabiozagaria/about-me)
 
-La pagina Progetti mostra **11 repository dichiarati** in **10 schede**. I sette repository di esercizi, i quattro repository di Intelligenza Umana e i quattro repository esclusi non vengono mostrati nelle schede; gli altri repository pubblici restano raggiungibili dal collegamento al profilo GitHub.
+La pagina Progetti mostra **10 repository dichiarati** in **10 schede**: Expense Tracker ne ha due, Nocturna Parfumes nessuno perché il codice è privato. I sette repository di esercizi, i quattro repository di Intelligenza Umana e i quattro repository esclusi non vengono mostrati nelle schede; gli altri repository pubblici restano raggiungibili dal collegamento al profilo GitHub.
 
 ## Aggiornamento della struttura
 
@@ -106,6 +106,5 @@ Le descrizioni tecniche e gli stati dei singoli progetti sono mantenuti nei dati
 L’elenco esplicito dei repository interrogati da GitHub Actions è `portfolio-angular/src/app/data/portfolio-repositories.json`. Ogni voce identifica un repository e il tipo di chip da mostrare. Il flusso esegue un GET dei commit per ciascuna voce e non scopre automaticamente altri repository del profilo. Un nuovo repository entra solo quando viene aggiunto a questo elenco e ai dati della scheda. Il portfolio, gli esercizi e i repository di Intelligenza Umana restano fuori.
 
 La pagina Progetti include un indice collegato alle quattro sezioni e un pulsante fisso per tornare all’indice. Il comportamento è limitato alla route `/projects`; ogni progetto ha anche la sua pagina `/projects/<id>` (componente `project-detail`, rotte generate da `PROJECTS`); per gli altri repository c’è un link diretto all’elenco GitHub.
-
 
 I testi inglesi delle schede, a parità di identificatori e percorsi, si trovano in `portfolio-angular/src/app/core/locales/en-data.ts`. Quando si aggiorna un testo presente nella UI, allineare anche il catalogo inglese.

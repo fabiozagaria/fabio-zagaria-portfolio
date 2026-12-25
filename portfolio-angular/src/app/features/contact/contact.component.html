@@ -14,6 +14,14 @@
               | rich
           "
         ></p>
+        <p
+          class="c-contact__lead"
+          [innerHTML]="
+            'Accetto anche {b}collaborazioni su singoli progetti{/b}: sviluppo di {b}applicazioni web su misura{/b}, dal backend in {b}Java e Spring Boot{/b} con API REST al frontend in {b}Angular{/b}. Scrivimi per raccontarmi cosa ti serve.'
+              | translate
+              | rich
+          "
+        ></p>
 
         <div class="c-contact__actions">
           <a class="c-btn c-btn--primary" [href]="'mailto:' + email">{{
@@ -100,6 +108,121 @@
                 <span aria-hidden="true">@fabiozagaria</span>
               </span>
             </a>
+          </li>
+          <li>
+            <a href="https://www.instagram.com/zagariafabio.dev/">
+              <span class="c-contact__brand">
+                <img
+                  class="c-contact__brand-light"
+                  src="/assets/icons/instagram-brand.svg"
+                  width="28"
+                  height="28"
+                  alt=""
+                />
+                <img
+                  class="c-contact__brand-dark"
+                  src="/assets/icons/instagram-brand-dark.svg"
+                  width="28"
+                  height="28"
+                  alt=""
+                />
+              </span>
+              <span class="c-contact__profile">
+                <strong>Instagram</strong>
+                <span aria-hidden="true">@zagariafabio.dev</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.threads.com/@zagariafabio.java">
+              <span class="c-contact__brand">
+                <img
+                  class="c-contact__brand-light"
+                  src="/assets/icons/threads-brand.svg"
+                  width="28"
+                  height="28"
+                  alt=""
+                />
+                <img
+                  class="c-contact__brand-dark"
+                  src="/assets/icons/threads-brand-dark.svg"
+                  width="28"
+                  height="28"
+                  alt=""
+                />
+              </span>
+              <span class="c-contact__profile">
+                <strong>Threads</strong>
+                <span aria-hidden="true">@zagariafabio.java</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.tiktok.com/@fabiozagaria.dev">
+              <span class="c-contact__brand">
+                <img
+                  class="c-contact__brand-light"
+                  src="/assets/icons/tiktok-brand.svg"
+                  width="28"
+                  height="28"
+                  alt=""
+                />
+                <img
+                  class="c-contact__brand-dark"
+                  src="/assets/icons/tiktok-brand-dark.svg"
+                  width="28"
+                  height="28"
+                  alt=""
+                />
+              </span>
+              <span class="c-contact__profile">
+                <strong>TikTok</strong>
+                <span aria-hidden="true">@fabiozagaria.dev</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.youtube.com/@fabiozagaria">
+              <span class="c-contact__brand">
+                <img
+                  class="c-contact__brand-light"
+                  src="/assets/icons/youtube-brand.svg"
+                  width="28"
+                  height="28"
+                  alt=""
+                />
+                <img
+                  class="c-contact__brand-dark"
+                  src="/assets/icons/youtube-brand-dark.svg"
+                  width="28"
+                  height="28"
+                  alt=""
+                />
+              </span>
+              <span class="c-contact__profile">
+                <strong>YouTube</strong>
+                <span aria-hidden="true">@fabiozagaria</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <button
+              type="button"
+              class="c-contact__copy-card"
+              (click)="copyDiscord()"
+              [attr.aria-label]="'Copia il nome utente Discord negli appunti' | translate"
+            >
+              <span class="c-contact__brand">
+                <img src="/assets/img/discord-symbol.svg" width="28" height="28" alt="" />
+              </span>
+              <span class="c-contact__profile">
+                <strong>Discord</strong>
+                <span #discord>{{ discordUser }}</span>
+                <span class="c-contact__status" role="status">{{
+                  discordMessage() | translate
+                }}</span>
+              </span>
+            </button>
           </li>
         </ul>
 

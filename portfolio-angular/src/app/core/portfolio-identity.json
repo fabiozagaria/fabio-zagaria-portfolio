@@ -48,16 +48,24 @@
         "https://github.com/fabiozagaria",
         "https://linkedin.com/in/fabiozagaria",
         "https://x.com/fabiozagariadev",
-        "https://www.instagram.com/zagariafabio.dev/"
+        "https://www.instagram.com/zagariafabio.dev/",
+        "https://www.threads.com/@zagariafabio.java",
+        "https://www.tiktok.com/@fabiozagaria.dev",
+        "https://www.youtube.com/@fabiozagaria"
       ],
+      "knowsLanguage": ["it", "en"],
       "knowsAbout": [
         "Java",
         "Spring Boot",
         "Spring Security",
         "Spring Data JPA",
+        "Hibernate",
         "REST API",
         "PostgreSQL",
+        "Flyway",
+        "Redis",
         "MySQL",
+        "Docker",
         "Angular",
         "TypeScript"
       ]

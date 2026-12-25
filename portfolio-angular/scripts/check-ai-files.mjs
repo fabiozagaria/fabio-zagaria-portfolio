@@ -124,7 +124,7 @@ for (const document of documents) {
     markdownPath(document.path),
     `alternate Markdown in ${document.path}`,
   );
-  assert.equal(alternate?.getAttribute('hreflang'), 'it');
+  assert.equal(alternate?.getAttribute('hreflang'), null);
   assert.equal(head.querySelector('link[rel="describedby"]')?.getAttribute('href'), '/llms.txt');
   window.close();
 
@@ -132,7 +132,7 @@ for (const document of documents) {
   const link = rule?.headers.find(({ key }) => key === 'Link')?.value;
   assert.equal(
     link,
-    `<${markdownPath(document.path)}>; rel="alternate"; type="text/markdown"; hreflang="it", </llms.txt>; rel="describedby"`,
+    `<${markdownPath(document.path)}>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"`,
     `Header Link di ${document.path}`,
   );
 }
