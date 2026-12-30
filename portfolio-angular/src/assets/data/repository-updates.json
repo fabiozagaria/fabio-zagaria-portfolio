@@ -1,8 +1,8 @@
 [
   {
     "repository": "expense-tracker-angular",
-    "datetime": "2026-12-13T12:10:12Z",
-    "dateLabel": "13 dicembre 2026",
+    "datetime": "2026-12-30T08:14:24Z",
+    "dateLabel": "30 dicembre 2026",
     "items": [
       {
         "kind": "Frontend",
@@ -14,17 +14,17 @@
           "name": "v1.2.0",
           "url": "https://github.com/fabiozagaria/expense-tracker-angular/tree/v1.2.0"
         },
-        "hash": "63b4522",
-        "message": "Fix clipped amounts in mobile dashboard (#47)",
-        "dateLabel": "13 dicembre 2026",
-        "url": "https://github.com/fabiozagaria/expense-tracker-angular/commit/63b45229b5f2bc93f0810ba98bd96e21afc4bcea"
+        "hash": "8f26b1b",
+        "message": "chore: update displayed year to 2027",
+        "dateLabel": "30 dicembre 2026",
+        "url": "https://github.com/fabiozagaria/expense-tracker-angular/commit/8f26b1bb2c51ece215dc3ecabc4e411394542bdc"
       }
     ]
   },
   {
     "repository": "expense-tracker-api",
-    "datetime": "2026-11-28T18:30:41Z",
-    "dateLabel": "28 novembre 2026",
+    "datetime": "2026-12-30T08:14:26Z",
+    "dateLabel": "30 dicembre 2026",
     "items": [
       {
         "kind": "API",
@@ -36,17 +36,17 @@
           "name": "v1.3.0",
           "url": "https://github.com/fabiozagaria/expense-tracker-api/tree/v1.3.0"
         },
-        "hash": "1c255f4",
-        "message": "Add an English overview and project links",
-        "dateLabel": "28 novembre 2026",
-        "url": "https://github.com/fabiozagaria/expense-tracker-api/commit/1c255f42e1cee777d7a5a56476dfb5367bc835f0"
+        "hash": "2a793ca",
+        "message": "chore: update displayed year to 2027",
+        "dateLabel": "30 dicembre 2026",
+        "url": "https://github.com/fabiozagaria/expense-tracker-api/commit/2a793cadcca67d49dbfd5d071053200efc8bbe10"
       }
     ]
   },
   {
     "repository": "job-flow",
-    "datetime": "2026-12-24T07:30:50Z",
-    "dateLabel": "24 dicembre 2026",
+    "datetime": "2026-12-30T08:14:31Z",
+    "dateLabel": "30 dicembre 2026",
     "items": [
       {
         "kind": "Backend",
@@ -54,17 +54,17 @@
           "name": "v0.1.0-alpha.1",
           "url": "https://github.com/fabiozagaria/job-flow/tree/v0.1.0-alpha.1"
         },
-        "hash": "1cd0065",
-        "message": "JobFlow v0.1.0: ProcessorRegistry, job immagine e audio (#12)",
-        "dateLabel": "24 dicembre 2026",
-        "url": "https://github.com/fabiozagaria/job-flow/commit/1cd0065f02a983729cfb2c5a43025125e3288333"
+        "hash": "05e9066",
+        "message": "chore: update displayed year to 2027",
+        "dateLabel": "30 dicembre 2026",
+        "url": "https://github.com/fabiozagaria/job-flow/commit/05e9066b6958f7ed974e4d2a993b8b459efca253"
       }
     ]
   },
   {
     "repository": "accessdesk-api",
-    "datetime": "2026-12-03T14:55:06Z",
-    "dateLabel": "3 dicembre 2026",
+    "datetime": "2026-12-30T08:14:22Z",
+    "dateLabel": "30 dicembre 2026",
     "items": [
       {
         "kind": "Backend",
@@ -76,24 +76,24 @@
           "name": "v0.1.0",
           "url": "https://github.com/fabiozagaria/accessdesk-api/tree/v0.1.0"
         },
-        "hash": "b90c9c0",
-        "message": "Merge pull request #15 from fabiozagaria/docs/consegna-finale-v010",
-        "dateLabel": "3 dicembre 2026",
-        "url": "https://github.com/fabiozagaria/accessdesk-api/commit/b90c9c0cf98fc312836fd7a4836a23cae101aa7a"
+        "hash": "1895be9",
+        "message": "chore: update displayed year to 2027",
+        "dateLabel": "30 dicembre 2026",
+        "url": "https://github.com/fabiozagaria/accessdesk-api/commit/1895be90b8b576ac118b39f2f21266dad8df60d1"
       }
     ]
   },
   {
     "repository": "labtv-angular",
-    "datetime": "2026-11-28T18:30:16Z",
-    "dateLabel": "28 novembre 2026",
+    "datetime": "2026-12-30T08:14:36Z",
+    "dateLabel": "30 dicembre 2026",
     "items": [
       {
         "kind": "Frontend",
-        "hash": "7c54157",
-        "message": "Add an English overview and project links",
-        "dateLabel": "28 novembre 2026",
-        "url": "https://github.com/fabiozagaria/labtv-angular/commit/7c54157db9b86f713e48363d7fb1cafd927054cc"
+        "hash": "a28b7fc",
+        "message": "chore: update displayed year to 2027",
+        "dateLabel": "30 dicembre 2026",
+        "url": "https://github.com/fabiozagaria/labtv-angular/commit/a28b7fc8d1fe3749a71934d40ead5032ea1e0dce"
       }
     ]
   },
