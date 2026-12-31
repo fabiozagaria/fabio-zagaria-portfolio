@@ -1,8 +1,8 @@
 [
   {
     "repository": "expense-tracker-angular",
-    "datetime": "2026-12-30T08:14:24Z",
-    "dateLabel": "30 dicembre 2026",
+    "datetime": "2026-12-31T10:53:37Z",
+    "dateLabel": "31 dicembre 2026",
     "items": [
       {
         "kind": "Frontend",
@@ -14,10 +14,10 @@
           "name": "v1.2.0",
           "url": "https://github.com/fabiozagaria/expense-tracker-angular/tree/v1.2.0"
         },
-        "hash": "8f26b1b",
-        "message": "chore: update displayed year to 2027",
-        "dateLabel": "30 dicembre 2026",
-        "url": "https://github.com/fabiozagaria/expense-tracker-angular/commit/8f26b1bb2c51ece215dc3ecabc4e411394542bdc"
+        "hash": "e24f225",
+        "message": "Merge pull request #49 from liufei53434-ai/fix/44-applied-filters",
+        "dateLabel": "31 dicembre 2026",
+        "url": "https://github.com/fabiozagaria/expense-tracker-angular/commit/e24f225a79f793ba4e8f29fba386fcd777942bb9"
       }
     ]
   },
